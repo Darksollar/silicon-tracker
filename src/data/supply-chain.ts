@@ -159,17 +159,25 @@ export const profiles: Record<string, AssetProfile> = {
     milestones: [{ date: 'Oct. 30, 2026', description: 'Foxconn chairman Young Liu said the company’s AI-server production capacity was booked for at least 18 months; this is company-wide management commentary.', source: { label: 'CNBC · Foxconn AI-server interview', url: 'https://www.cnbc.com/2026/10/30/hon-hai-technology-group-foxconn-ai-server-young-liu-.html' }, guidance: true }],
     notes: ['This marker identifies Hon Hai’s headquarters in Tucheng, New Taipei City. It is not an AI-server factory pin; production locations are distributed across Foxconn’s network.'],
   },
-  'oracle-abilene': {
-    operator: 'Oracle Cloud Infrastructure',
-    technology: 'OCI AI data-center campus · Abilene, Texas',
-    inputs: ['GPUs, custom accelerators, power, cooling and networking'],
-    outputs: ['AI cloud capacity for OpenAI and other customers', 'The first campus phase was operating by September 2025, with further expansion underway. Individual building capacity is not fully disclosed.'],
-  },
-  'openai-abilene': {
-    operator: 'OpenAI with Oracle and Crusoe',
-    technology: 'Stargate AI training campus',
-    inputs: ['NVIDIA and custom accelerators, power, cooling and networking'],
-    outputs: ['AI training and inference capacity', 'OpenAI’s compute commitments are announced as multi-gigawatt contracts. They are not owned assets or current revenue.'],
+  'stargate-abilene': {
+    owner: 'Lancium · owner and master developer of the Clean Campus; individual building and equipment ownership may differ',
+    operator: 'Crusoe · lessee and data-center developer/builder; Oracle Cloud Infrastructure · tenant and cloud platform',
+    address: 'Lancium Clean Campus, Abilene, Texas · campus-level reference',
+    status: 'First phase operational; Oracle said the campus was nearly complete on Nov. 20, 2026',
+    technology: 'Stargate I · multi-building AI data-center campus · Oracle Cloud Infrastructure · NVIDIA GB200',
+    inputs: ['AI accelerator systems, networking, power and cooling infrastructure'],
+    outputs: ['Oracle Cloud Infrastructure capacity', 'OpenAI Stargate training and inference workloads; OpenAI says GPT-5.5 was trained at this campus'],
+    milestones: [
+      { date: '2025', description: 'The Development Corporation of Abilene identifies Lancium as Clean Campus owner/master developer; part of the campus is leased to Crusoe, which is constructing data centers for Oracle, the tenant.', source: { label: 'Development Corporation of Abilene · Stargate 1 project roles', url: 'https://texasedc.org/assets/main/awards/CEDA2025/abilene-2025-ceda.pdf' } },
+      { date: 'Sep. 30, 2025', description: 'Crusoe says the first phase of Stargate’s flagship Abilene campus is live on Oracle Cloud Infrastructure; Oracle began delivering NVIDIA GB200 racks.', source: { label: 'Crusoe · Abilene first phase live', url: 'https://www.crusoe.ai/resources/newsroom/crusoe-announces-flagship-abilene-data-center-is-live' } },
+      { date: 'Apr. 29, 2026', description: 'OpenAI identifies Abilene as its flagship Stargate site and says GPT-5.5 was trained there on OCI with NVIDIA GB200 systems.', source: { label: 'OpenAI · Abilene infrastructure', url: 'https://openai.com/index/building-the-compute-infrastructure-for-the-intelligence-age/' } },
+      { date: 'Nov. 20, 2026', description: 'Oracle says its Abilene campus, where Astra-6 was trained, is nearly complete.', source: { label: 'Oracle · Nov. 20, 2026 statement', url: 'https://www.oracle.com/news/announcement/oracle-statement-2026-11-20/' } },
+    ],
+    notes: [
+      'Oracle’s Abilene campus and OpenAI’s Stargate I site refer to the same physical campus. The records are consolidated because the sources identify the same campus and roles, not because the coordinates match.',
+      'OpenAI is the Stargate project sponsor and compute user, not an identified land or building owner. The local development source identifies Lancium as owner/master developer of Clean Campus and Crusoe as lessee and data-center builder for Oracle. Ownership of individual structures and IT equipment is not assigned here.',
+      'Planned campus capacity, energized capacity, and OpenAI’s site-specific GPU allocation are separate measures; the cited sources do not disclose a complete site-level inventory.',
+    ],
   },
   'coreweave-plano': {
     owner: 'CoreWeave, Inc.', operator: 'CoreWeave',
@@ -627,11 +635,25 @@ export const relationships: ChainRelationship[] = [
     basis: 'Market estimate', asOf: '2026-10-28',
   },
   {
-    id: 'oracle-openai-stargate', from: 'oracle-abilene', to: 'openai-abilene', kind: 'Partnership', scope: 'Facility',
-    title: 'Stargate Abilene operates on Oracle Cloud Infrastructure',
-    detail: 'Crusoe announced that the first phase of its Abilene campus was live on Oracle Cloud Infrastructure in September 2025. OpenAI says it uses the campus; subsequent phases have continued to expand.',
-    sources: [{ label: 'Crusoe · Abilene first phase', url: 'https://www.crusoe.ai/resources/newsroom/crusoe-announces-flagship-abilene-data-center-is-live' }, { label: 'OpenAI · Abilene infrastructure', url: 'https://openai.com/index/building-the-compute-infrastructure-for-the-intelligence-age/' }],
-    basis: 'Reported agreement',
+    id: 'stargate-abilene-oracle-oci', from: 'stargate-abilene', to: 'oracle', kind: 'Cloud availability', scope: 'Site',
+    title: 'Oracle Cloud Infrastructure serves Stargate I Abilene',
+    detail: 'Crusoe says the first phase of the Stargate flagship campus is live on OCI and that Oracle began delivering NVIDIA GB200 racks. OpenAI independently identifies Abilene as its Stargate site and says it runs on OCI. This records Oracle’s tenant/cloud role at one campus; it does not assign Oracle ownership of the land or buildings.',
+    sources: [
+      { label: 'Crusoe · Abilene first phase live', url: 'https://www.crusoe.ai/resources/newsroom/crusoe-announces-flagship-abilene-data-center-is-live', asOf: '2025-09-30' },
+      { label: 'OpenAI · Abilene infrastructure', url: 'https://openai.com/index/building-the-compute-infrastructure-for-the-intelligence-age/', asOf: '2026-04-29' },
+      { label: 'Oracle · Nov. 20, 2026 statement', url: 'https://www.oracle.com/news/announcement/oracle-statement-2026-11-20/', asOf: '2026-11-20' },
+    ],
+    basis: 'Reported', asOf: '2026-11-20',
+  },
+  {
+    id: 'openai-stargate-abilene', from: 'stargate-abilene', to: 'openai', kind: 'Customer', scope: 'Site',
+    title: 'OpenAI uses Abilene as its Stargate site',
+    detail: 'OpenAI identifies Abilene as its flagship Stargate site and says GPT-5.5 was trained there; Oracle separately says Astra-6 was trained at its Abilene campus. These sources identify the same site and OpenAI’s project/workload role, not OpenAI ownership or a separate facility.',
+    sources: [
+      { label: 'OpenAI · Abilene infrastructure', url: 'https://openai.com/index/building-the-compute-infrastructure-for-the-intelligence-age/', asOf: '2026-04-29' },
+      { label: 'Oracle · Nov. 20, 2026 statement', url: 'https://www.oracle.com/news/announcement/oracle-statement-2026-11-20/', asOf: '2026-11-20' },
+    ],
+    basis: 'Reported', asOf: '2026-11-20',
   },
   {
     id: 'samsung-taylor-tesla', from: 'samsung', to: 'tesla', kind: 'Supply', scope: 'Company',
@@ -762,7 +784,7 @@ export const traces: SupplyTrace[] = [
       { label: 'ABF substrate', shortLabel: 'Substrate', site: 'semco-sejong', symbol: 'packaging', detail: 'Samsung Electro-Mechanics is dedicating Sejong and Busan lines to NVIDIA ABF substrates under a multi-year agreement beginning in 2026.' },
       { label: 'GPU platform', shortLabel: 'Rubin', site: 'rubin', symbol: 'accelerator', detail: 'Vera Rubin NVL72 pairs Rubin GPUs with Vera CPUs and HBM4. NVIDIA says the platform has shipped.' },
       { label: 'Rack assembly', shortLabel: 'Rack', site: 'foxconn-taipei', symbol: 'accelerator', detail: 'Foxconn is the largest AI server provider and assembles NVIDIA rack systems. Foxconn says capacity is booked for at least 18 months.' },
-      { label: 'Cloud deployment', shortLabel: 'Cloud', site: 'oracle-abilene', symbol: 'compute', detail: 'NVIDIA says Vera Rubin is running at Oracle Cloud Infrastructure and other clouds. Rack counts and building addresses are undisclosed.' },
+      { label: 'Cloud deployment', shortLabel: 'Cloud', site: 'stargate-abilene', symbol: 'compute', detail: 'NVIDIA says Vera Rubin is running at Oracle Cloud Infrastructure and other clouds. Rack counts and building addresses are undisclosed.' },
       { label: 'Contracted power', shortLabel: 'Power', site: 'constellation-baltimore', symbol: 'power', detail: 'Google signed a 3.6 GW, 20-year power agreement with Constellation, including at least 890 MW from nuclear. This is a company-level power contract, not a site-specific link to the Abilene campus.' },
       { label: 'Retirement and reuse', shortLabel: 'End of life', symbol: 'retirement', detail: 'The cited sources do not identify retired Rubin racks, resale recipients or recycling facilities.' },
     ],
@@ -781,15 +803,15 @@ export const traces: SupplyTrace[] = [
     ],
   },
   {
-    id: 'openai-compute', name: 'OpenAI compute contracts', mainSite: 'openai-abilene',
+    id: 'openai-compute', name: 'OpenAI compute contracts', mainSite: 'stargate-abilene',
     summary: 'OpenAI’s compute buildout spans NVIDIA GPUs, AMD accelerators, Broadcom custom silicon, reported Google TPUs and Oracle’s Abilene campus. The contracts are multi-gigawatt commitments, not owned assets.',
-    relationships: ['amd-openai-6gw', 'broadcom-openai-jalapeno', 'google-openai-tpu', 'oracle-openai-stargate', 'tsmc-openai-investment', 'nvidia-oracle-rubin'],
+    relationships: ['amd-openai-6gw', 'broadcom-openai-jalapeno', 'google-openai-tpu', 'stargate-abilene-oracle-oci', 'openai-stargate-abilene', 'tsmc-openai-investment', 'nvidia-oracle-rubin'],
     stages: [
       { label: 'NVIDIA GPUs', shortLabel: 'NVIDIA', site: 'gb200', symbol: 'accelerator', detail: 'NVIDIA says OpenAI’s current and planned commitments total about 12 GW of its computing.' },
       { label: 'AMD accelerators', shortLabel: 'AMD', site: 'amd-santa-clara', symbol: 'accelerator', detail: 'AMD and OpenAI announced a 6 GW agreement across multiple GPU generations.' },
       { label: 'Custom accelerators', shortLabel: 'Custom', site: 'broadcom-san-jose', symbol: 'accelerator', detail: 'OpenAI and Broadcom unveiled Jalapeño, a custom inference processor. Reported plans also link OpenAI to Google TPUs.' },
       { label: 'Foundry and packaging', shortLabel: 'Fab', site: 'hsinchu', symbol: 'foundry', detail: 'TSMC is the likely foundry for several of these designs, and its board approved up to $1 billion of investment in OpenAI and Anthropic. Specific wafer allocations are undisclosed.' },
-      { label: 'Cloud campus', shortLabel: 'Stargate', site: 'oracle-abilene', symbol: 'compute', detail: 'The first Abilene campus phase is operating on Oracle Cloud Infrastructure, with expansion underway. Building-level GPU counts and energization dates are not fully disclosed.' },
+      { label: 'Cloud campus', shortLabel: 'Stargate', site: 'stargate-abilene', symbol: 'compute', detail: 'The first Abilene campus phase is operating on Oracle Cloud Infrastructure, with expansion underway. Building-level GPU counts and energization dates are not fully disclosed.' },
       { label: 'Grid', shortLabel: 'Power', site: 'ercot-austin', symbol: 'power', detail: 'The Abilene campus sits in the ERCOT grid. On-site and contracted power arrangements are not fully disclosed.' },
       { label: 'Retirement and reuse', shortLabel: 'End of life', symbol: 'retirement', detail: 'The cited sources do not identify retired accelerators or recycling paths for these contracts.' },
     ],
@@ -827,11 +849,11 @@ export const supplementalSources: Record<string, Source[]> = {
     { label: 'Hon Hai · headquarters address', url: 'https://www.foxconn.com/en-us/contact' },
     { label: 'CNBC · Foxconn AI-server interview', url: 'https://www.cnbc.com/2026/10/30/hon-hai-technology-group-foxconn-ai-server-young-liu-.html' },
   ],
-  'oracle-abilene': [
-    { label: 'OpenAI · Stargate partnership with Oracle', url: 'https://openai.com/index/stargate-advances-with-partnership-with-oracle/' },
-  ],
-  'openai-abilene': [
-    { label: 'OpenAI · Stargate partnership with Oracle', url: 'https://openai.com/index/stargate-advances-with-partnership-with-oracle/' },
+  'stargate-abilene': [
+    { label: 'Development Corporation of Abilene · Stargate 1 project roles', url: 'https://texasedc.org/assets/main/awards/CEDA2025/abilene-2025-ceda.pdf' },
+    { label: 'Crusoe · Abilene first phase live', url: 'https://www.crusoe.ai/resources/newsroom/crusoe-announces-flagship-abilene-data-center-is-live' },
+    { label: 'Oracle · Abilene data center', url: 'https://www.oracle.com/data-centers/abilene/' },
+    { label: 'OpenAI · Abilene infrastructure', url: 'https://openai.com/index/building-the-compute-infrastructure-for-the-intelligence-age/' },
   ],
   'coreweave-plano': [
     { label: 'CoreWeave · SEC 2026 Q3 filing', url: 'https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm' },

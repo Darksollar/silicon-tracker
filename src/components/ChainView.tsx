@@ -134,7 +134,7 @@ export function ChainView({ facilities, relationships, sites, corporations, onSe
 
         <section className="chain-panel chain-ledger" aria-label="Relationship ledger">
           <div className="research-panel-title"><h2>Relationship ledger</h2><span>{filteredRelationships.length} links</span></div>
-          <p className="chain-note">Each row names the two mapped references, the disclosure scope and at least one source. Company links are not site-level material movements. Source tier reflects the strongest available evidence: primary filing or release, secondary reporting, market estimate, or explicit industry-structure inference.</p>
+          <p className="chain-note">Each row names the linked site or organization, its disclosure scope and at least one source. A site-to-company link documents a named company’s role at a location; it does not create a second facility or imply a route between map pins. Company-level links are not site-level material movements. Source tier reflects the strongest available evidence: primary filing or release, secondary reporting, market estimate, or explicit industry-structure inference.</p>
           <ol className="chain-relation-list">
             {filteredRelationships.map(edge => {
               const from = byId.get(edge.from) ?? sites.get(edge.from);

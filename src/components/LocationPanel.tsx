@@ -15,6 +15,7 @@ interface Props {
   profile?: AssetProfile;
   related: ChainRelationship[];
   sites: Map<string, Facility>;
+  corporations: Corporation[];
   stage: Stage | null;
   company?: Corporation;
   series: MetricSeries[];
@@ -42,7 +43,7 @@ function SourceList({ sources }: { sources: Source[] }) {
   );
 }
 
-export function LocationPanel({ site, profile, related, sites, stage, company, series, onCompany, onSelect, onClose, onBrowse }: Props) {
+export function LocationPanel({ site, profile, related, sites, corporations, stage, company, series, onCompany, onSelect, onClose, onBrowse }: Props) {
   const [view, setView] = useState<InspectorView>('asset');
   const [shareStatus, setShareStatus] = useState('');
   if (!site) {
@@ -59,6 +60,7 @@ export function LocationPanel({ site, profile, related, sites, stage, company, s
   }
 
   const layer = layerById[site.layer];
+  const corporationById = new Map(corporations.map(item => [item.id, item] as const));
   const observations = siteObservations[site.id] ?? [];
   const tabs: { id: InspectorView; label: string }[] = [
     { id: 'asset', label: 'Asset' }, { id: 'metrics', label: 'Metrics' }, { id: 'connections', label: 'Connections' }, { id: 'sources', label: 'Sources' },
@@ -153,14 +155,16 @@ export function LocationPanel({ site, profile, related, sites, stage, company, s
             {related.length === 0 && <p className="location-summary">No named upstream or downstream counterparty is documented for this asset in the current dataset.</p>}
             {related.map(edge => {
               const incoming = edge.to === site.id;
-              const other = sites.get(incoming ? edge.from : edge.to);
-              if (!other) return null;
+              const otherId = incoming ? edge.from : edge.to;
+              const other = sites.get(otherId);
+              const otherCompany = corporationById.get(otherId);
+              if (!other && !otherCompany) return null;
               return <article className="connection-card" key={edge.id}>
-                <div className="connection-meta"><span>{incoming ? 'Upstream' : 'Downstream'} · {edge.kind}</span><span>{edge.scope}</span></div>
+                <div className="connection-meta"><span>{otherCompany ? 'Related company' : incoming ? 'Upstream' : 'Downstream'} · {edge.kind}</span><span>{edge.scope}</span></div>
                 <h3>{edge.title}</h3>
-                <button className="counterparty" onClick={() => onSelect(other)}>
+                <button className="counterparty" onClick={() => other ? onSelect(other) : onCompany(otherCompany!.id)}>
                   {incoming ? <ArrowDownLeft size={15} /> : <ArrowUpRight size={15} />}
-                  <span>{other.name}</span>
+                  <span>{other?.name ?? otherCompany?.name}</span>
                 </button>
                 <p>{edge.detail}</p>
                 <SourceList sources={edge.sources} />

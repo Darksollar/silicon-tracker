@@ -849,15 +849,9 @@ const groups: SiteSeed[] = [
   },
   {
     company: 'Oracle', layer: 'compute', kind: 'AI data center campus',
-    source: { label: 'Crusoe · Abilene campus', url: 'https://www.crusoe.ai/resources/newsroom/crusoe-announces-flagship-abilene-data-center-is-live' },
-    inputs: ['NVIDIA GPUs, power, cooling and networking'], outputs: ['OCI AI cloud capacity'],
-    sites: [['oracle-abilene', 'Oracle Abilene', 'Abilene, Texas, United States', 'north-america', [-99.73, 32.45], 'The first phase of the Abilene Stargate campus went live on Oracle Cloud Infrastructure in 2025; expansion has continued.', 'OCI AI', 'Operating and expanding']],
-  },
-  {
-    company: 'OpenAI', layer: 'compute', kind: 'AI data center and Stargate buildout',
-    source: { label: 'OpenAI · Abilene infrastructure', url: 'https://openai.com/index/building-the-compute-infrastructure-for-the-intelligence-age/' },
-    inputs: ['GPUs, power, cooling and networking'], outputs: ['AI training and inference capacity'],
-    sites: [['openai-abilene', 'OpenAI Stargate Abilene', 'Abilene, Texas, United States', 'north-america', [-99.73, 32.45], 'Stargate’s Abilene campus operates on Oracle Cloud Infrastructure. Its first phase is online and the campus is expanding.', 'Stargate', 'Operating and expanding']],
+    source: { label: 'Development Corporation of Abilene · Stargate 1 project roles', url: 'https://texasedc.org/assets/main/awards/CEDA2025/abilene-2025-ceda.pdf' },
+    inputs: ['AI compute systems, power, cooling and networking'], outputs: ['Oracle Cloud Infrastructure capacity and OpenAI Stargate workloads'],
+    sites: [['stargate-abilene', 'Stargate I · Abilene campus', 'Abilene, Texas, United States', 'north-america', [-99.73, 32.45], 'One shared physical campus: Lancium owns and master-develops the Clean Campus; Crusoe leases a portion and builds data centers for Oracle as tenant; OpenAI uses the same site for Stargate workloads. This is one campus record, not two facilities inferred from matching coordinates.', 'Oracle OCI · OpenAI Stargate', 'Operating; Oracle said nearly complete on Nov. 20, 2026']],
   },
   {
     company: 'OpenAI', layer: 'compute', kind: 'AI data center and Stargate buildout',

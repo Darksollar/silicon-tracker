@@ -222,7 +222,7 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
 
   const detailPanel = inspector && <LocationPanel
     key={route.site ?? 'none'} site={selected} profile={selected ? dataset?.profiles[selected.id] : undefined}
-    stage={stage} related={linked} sites={byId} onSelect={site => selectSite(site, 'connection')}
+    stage={stage} related={linked} sites={byId} corporations={corporations} onSelect={site => selectSite(site, 'connection')}
     company={assetCompany} series={series?.filter(item => item.company === assetCompany?.id) ?? []}
     onCompany={openCompany} onClose={closeInspector} onBrowse={() => changeView('locations')}
   />;
