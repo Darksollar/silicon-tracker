@@ -64,8 +64,13 @@ const groups: SiteSeed[] = [
     sites: [
       ['tsmc-phoenix-n3', 'TSMC Arizona Second Fab', 'Phoenix, Arizona, United States', 'north-america', [-112.135, 33.77], 'TSMC reports that the fab structure was completed in 2025. The pin is a campus-area reference.', 'N3 planned', 'High-volume production targeted for H2 2027'],
       ['tsmc-phoenix-n2', 'TSMC Arizona Third Fab', 'Phoenix, Arizona, United States', 'north-america', [-112.15, 33.795], 'TSMC reports breaking ground in April 2025. The pin is a campus-area reference.', 'N2 and A16 planned', 'Production targeted by decade end'],
-      ['tsmc-brazos', 'TSMC Brazos County', 'Brazos County, Texas, United States', 'north-america', [-96.33, 30.67], 'TSMC filed plans for a $22.6 billion 2 nm fab in Brazos County, Texas, with construction proposed from 2027 to 2031. The site is a filed plan, not an operating fab.', '2 nm planned', 'Filed plan; construction 2027–2031'],
     ],
+  },
+  {
+    company: 'TSMC', layer: 'foundry', kind: 'Proposed wafer fab',
+    source: { label: 'Brazos County · potential semiconductor project', url: 'https://brazoscountytx.gov/potential-semiconductor-project-in-brazos-county/' },
+    inputs: ['Planned wafer fabrication equipment and infrastructure'], outputs: ['Proposed advanced logic wafers'],
+    sites: [['tsmc-brazos', 'TSMC Brazos County proposal', 'Brazos County, Texas, United States', 'north-america', [-96.33, 30.67], 'TSMC is evaluating a proposed $22.6 billion facility in Brazos County. The project remains subject to approvals and a final investment decision; this pin is a regional reference.', '2 nm or more advanced, proposed', 'Proposed; not approved or operating']],
   },
   {
     company: 'ASML', layer: 'equipment', kind: 'Lithography supply chain',
@@ -908,7 +913,7 @@ for (const group of groups) {
   for (const [id, name, locality, region, coordinates, summary, technology, status] of group.sites) {
     globalFacilities.push({
       id, name, label: name, locality, region, coordinates, summary, organization: group.company,
-      layer: group.layer, kind: group.kind, precision: companyReferenceSites.has(id) ? 'Company reference' : 'City', sources: [group.source],
+      layer: group.layer, kind: group.kind, precision: companyReferenceSites.has(id) ? 'Company reference' : id === 'tsmc-brazos' ? 'Regional' : 'City', sources: [group.source],
     });
     globalProfiles[id] = { operator: group.company, technology, status, inputs: group.inputs, outputs: group.outputs };
   }

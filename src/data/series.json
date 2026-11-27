@@ -896,15 +896,14 @@
     "cadence": "annual",
     "kind": "Revenue",
     "scope": "Consolidated ASML",
-    "definition": "Annual total net sales under US GAAP, from ASML’s fourth-quarter results. The 2026 value is the midpoint of management’s guided range and is not reported revenue.",
+    "definition": "Annual reported total net sales under US GAAP, from ASML’s fourth-quarter results. Management guidance is excluded from this historical revenue series.",
     "points": [
       {"year": 2020, "value": 13.979, "source": "https://investor.asml.com/news-releases/news-release-details/asml-reports-eu18.6-billion-net-sales-and-eu5.9-billion-net-income-2021"},
       {"year": 2021, "value": 18.611, "source": "https://investor.asml.com/news-releases/news-release-details/asml-reports-eu18.6-billion-net-sales-and-eu5.9-billion-net-income-2021"},
       {"year": 2022, "value": 21.173, "source": "https://investor.asml.com/news-releases/news-release-details/asml-reports-eu21.2-billion-net-sales-and-eu5.6-billion-net-income-2022"},
       {"year": 2023, "value": 27.558, "source": "https://investor.asml.com/news-releases/news-release-details/asml-reports-eu27.6-billion-net-sales-and-eu7.8-billion-net-income-2023"},
       {"year": 2024, "value": 28.263, "source": "https://investor.asml.com/news-releases/news-release-details/q4-2024-financial-results"},
-      {"year": 2025, "value": 32.667, "source": "https://investor.asml.com/news-releases/news-release-details/q4-2025-financial-results"},
-      {"year": 2026, "value": 44.5, "source": "https://live.euronext.com/sites/default/files/company_press_releases/attachments/2026/10/14/cpr01_notified_Press%20Release%20Financial%20Results%20Q3%202026.pdf"}
+      {"year": 2025, "value": 32.667, "source": "https://investor.asml.com/news-releases/news-release-details/q4-2025-financial-results"}
     ]
   }
 ]
