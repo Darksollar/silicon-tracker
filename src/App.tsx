@@ -257,7 +257,7 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
           <ResearchDesk company={company} series={series ?? []} pending={!series && !seriesError} error={seriesError}
             sites={sites} relationships={dataset.relationships} onCompany={openCompany} onAsset={site => selectSite(site, 'research')} />
         ) : route.view === 'chain' ? (
-          <ChainView facilities={sites} relationships={dataset.relationships} sites={byId} onSelect={site => selectSite(site, 'research')} />
+          <ChainView facilities={sites} relationships={dataset.relationships} sites={byId} corporations={corporations} onSelect={site => selectSite(site, 'research')} onCompany={openCompany} />
         ) : route.view === 'methodology' ? (
           <section className="methodology">
             <h1>Atlas methodology</h1>

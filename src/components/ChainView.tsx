@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { layerById } from '../data/catalog';
 import { relationshipVerification } from '../data/verification';
+import type { Corporation } from '../data/research-schema';
 import type { ChainRelationship, EvidenceTier, Facility, LayerId } from '../data/schema';
 
 const chainOrder: LayerId[] = ['materials', 'equipment', 'foundry', 'memory', 'packaging', 'accelerator', 'compute', 'power'];
@@ -11,7 +12,9 @@ interface Props {
   facilities: Facility[];
   relationships: ChainRelationship[];
   sites: Map<string, Facility>;
+  corporations: Corporation[];
   onSelect: (site: Facility) => void;
+  onCompany: (id: string) => void;
 }
 
 function StageButton({ id, active, count, onClick }: { id: LayerId | 'all'; active: boolean; count: number; onClick: () => void }) {
@@ -23,13 +26,14 @@ function StageButton({ id, active, count, onClick }: { id: LayerId | 'all'; acti
   );
 }
 
-export function ChainView({ facilities, relationships, sites, onSelect }: Props) {
+export function ChainView({ facilities, relationships, sites, corporations, onSelect, onCompany }: Props) {
   const [stage, setStage] = useState<LayerId | 'all'>('all');
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState('all');
   const [tier, setTier] = useState<EvidenceTier | 'all' | 'unverified'>('all');
 
   const byId = useMemo(() => new Map(facilities.map(site => [site.id, site])), [facilities]);
+  const corporationById = useMemo(() => new Map(corporations.map(corporation => [corporation.id, corporation])), [corporations]);
   const stageCounts = useMemo(() => Object.fromEntries(chainOrder.map(id => [id, facilities.filter(site => site.layer === id).length])) as Record<LayerId, number>, [facilities]);
   const kinds = useMemo(() => [...new Set(relationships.map(edge => edge.kind))].sort(), [relationships]);
   const totalSources = useMemo(() => new Set(relationships.flatMap(edge => edge.sources.map(source => source.url))).size, [relationships]);
@@ -55,13 +59,15 @@ export function ChainView({ facilities, relationships, sites, onSelect }: Props)
       .filter(edge => {
         const from = byId.get(edge.from);
         const to = byId.get(edge.to);
+        const fromName = from?.name ?? corporationById.get(edge.from)?.name ?? '';
+        const toName = to?.name ?? corporationById.get(edge.to)?.name ?? '';
         const inStage = stage === 'all' || from?.layer === stage || to?.layer === stage;
         const inKind = kind === 'all' || edge.kind === kind;
-        const matches = !needle || (edge.title + ' ' + edge.detail + ' ' + (from?.name ?? '') + ' ' + (to?.name ?? '')).toLowerCase().includes(needle);
+        const matches = !needle || (edge.title + ' ' + edge.detail + ' ' + fromName + ' ' + toName).toLowerCase().includes(needle);
         return inStage && inKind && matches;
       })
       .sort((a, b) => (b.asOf ?? '').localeCompare(a.asOf ?? ''));
-  }, [byId, kind, query, relationships, stage]);
+  }, [byId, corporationById, kind, query, relationships, stage]);
 
   return (
     <div className="chain-workspace">
@@ -133,7 +139,9 @@ export function ChainView({ facilities, relationships, sites, onSelect }: Props)
             {filteredRelationships.map(edge => {
               const from = byId.get(edge.from) ?? sites.get(edge.from);
               const to = byId.get(edge.to) ?? sites.get(edge.to);
-              if (!from || !to) return null;
+              const fromCompany = corporationById.get(edge.from);
+              const toCompany = corporationById.get(edge.to);
+              if ((!from && !fromCompany) || (!to && !toCompany)) return null;
               return <li key={edge.id} className="chain-relation">
                 <div className="chain-relation-head">
                   <span className="chain-relation-kind">{edge.kind} · {edge.scope}</span>
@@ -142,9 +150,9 @@ export function ChainView({ facilities, relationships, sites, onSelect }: Props)
                   {edge.asOf && <span className="chain-date">{edge.asOf}</span>}
                 </div>
                 <div className="chain-relation-route">
-                  <button onClick={() => onSelect(from)}>{from.name}</button>
+                  {from ? <button onClick={() => onSelect(from)}>{from.name}</button> : <button onClick={() => onCompany(fromCompany!.id)}>{fromCompany!.name}</button>}
                   <ArrowRight size={14} aria-hidden="true" />
-                  <button onClick={() => onSelect(to)}>{to.name}</button>
+                  {to ? <button onClick={() => onSelect(to)}>{to.name}</button> : <button onClick={() => onCompany(toCompany!.id)}>{toCompany!.name}</button>}
                 </div>
                 <h3>{edge.title}</h3>
                 <p>{edge.detail}</p>

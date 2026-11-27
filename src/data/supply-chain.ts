@@ -634,14 +634,13 @@ export const relationships: ChainRelationship[] = [
     basis: 'Reported agreement',
   },
   {
-    id: 'samsung-taylor-tesla', from: 'samsung-taylor', to: 'tesla-austin', kind: 'Supply', scope: 'Site',
-    title: 'Samsung Taylor linked to Tesla AI6 chips',
-    detail: 'Samsung is preparing trial operations at Taylor for December 2026, with mass production planned for 2027. Reports link the plant to Tesla’s AI6 chips under a multi-year agreement. The contract value and volumes have not been confirmed in a joint filing.',
+    id: 'samsung-taylor-tesla', from: 'samsung', to: 'tesla', kind: 'Supply', scope: 'Company',
+    title: 'Samsung disclosed a company-level semiconductor contract with Tesla',
+    detail: 'Samsung’s official disclosure identifies Tesla, Inc. as the counterparty to a semiconductor contract-manufacturing supply agreement effective July 24, 2025 through December 31, 2033. Samsung disclosed an approximate US$16.54 billion contract value, while warning that the amount and terms may vary. Product, quantities, delivery status, and the manufacturing site are withheld or undisclosed; the filing does not establish Taylor or Tesla AI6 as the production route.',
     sources: [
-      { label: 'Economic Times · Samsung Taylor trial run', url: 'https://cio.economictimes.indiatimes.com/news/investments/samsungs-us-chip-plant-nears-trial-run-in-december-mass-production-planned-for-2027/135669412', asOf: '2026-11-08' },
-      { label: 'Rappler · Tesla and Samsung $16.5B deal', url: 'https://www.rappler.com/technology/tesla-samsung-ai6-chip-deal-july-2025/', asOf: '2025-07-29' },
+      { label: 'Samsung Electronics · single sale and supply contract disclosure', url: 'https://www.samsung.com/global/ir/reports-disclosures/public-disclosure-view.84447/', asOf: '2025-07-31' },
     ],
-    basis: 'Market estimate', asOf: '2026-11-08',
+    basis: 'Reported agreement', asOf: '2025-07-31',
   },
   {
     id: 'nvidia-coreweave-rubin', from: 'rubin', to: 'coreweave-plano', kind: 'Supply', scope: 'Company',
@@ -651,10 +650,13 @@ export const relationships: ChainRelationship[] = [
     basis: 'Reported', asOf: '2026-11-17',
   },
   {
-    id: 'nvidia-oracle-rubin', from: 'rubin', to: 'oracle-abilene', kind: 'Supply', scope: 'Company',
-    title: 'Oracle Cloud Infrastructure offers Vera Rubin',
-    detail: 'NVIDIA says Vera Rubin NVL72 is running at Oracle Cloud Infrastructure and that OCI announced general availability of Vera Rubin systems and Vera CPUs. Rack volumes are undisclosed.',
-    sources: [{ label: 'NVIDIA · Q3 FY2027 results', url: 'https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027', asOf: '2026-11-17' }],
+    id: 'nvidia-oracle-rubin', from: 'nvidia', to: 'oracle', kind: 'Cloud availability', scope: 'Company',
+    title: 'NVIDIA Vera Rubin available on Oracle Cloud Infrastructure',
+    detail: 'NVIDIA reports Vera Rubin NVL72 racks running at Oracle Cloud Infrastructure and says Vera Rubin NVL72 systems and Vera CPUs are generally available on OCI. This is a company-level cloud-availability relationship: no Oracle region, campus, rack count, or hardware route is identified.',
+    sources: [
+      { label: 'NVIDIA · Vera Rubin and OCI collaboration', url: 'https://nvidianews.nvidia.com/news/nvidia-and-oracle-expand-nvidia-vera-rubin-to-multi-gigawatt-scale-and-bring-nvidia-vera-cpu-to-oracle-cloud-infrastructure', asOf: '2026-10-27' },
+      { label: 'NVIDIA · Q3 FY2027 results', url: 'https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/', asOf: '2026-11-17' },
+    ],
     basis: 'Reported', asOf: '2026-11-17',
   },
   {
