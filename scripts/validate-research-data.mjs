@@ -4,6 +4,7 @@ import { dirname, resolve } from 'node:path';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const series = JSON.parse(readFileSync(resolve(root, 'src/data/series.json'), 'utf8'));
+const estimates = JSON.parse(readFileSync(resolve(root, 'src/data/third-party-estimates.json'), 'utf8'));
 const hbmEvents = JSON.parse(readFileSync(resolve(root, 'src/data/hbm-disclosures.json'), 'utf8'));
 const memorySignals = JSON.parse(readFileSync(resolve(root, 'src/data/memory-signals.json'), 'utf8'));
 const projects = JSON.parse(readFileSync(resolve(root, 'src/data/data-center-projects.json'), 'utf8'));
@@ -44,6 +45,7 @@ for (const metric of series) {
     observationCount += 1;
     const label = metric.id + ' ' + point.year + (point.quarter ? ' Q' + point.quarter : '');
     if (!evidenceTypes.has(point.evidenceType)) errors.push(label + ' has an invalid evidence type.');
+    if (point.evidenceType === 'estimate') errors.push(label + ' is an estimate: use the separate third-party estimate register.');
     if (!point.unit || !point.scope) errors.push(label + ' is missing its unit or scope.');
     if (!validDate(point.sourceDate)) errors.push(label + ' has an invalid source date.');
     if (!validUrl(point.sourceUrl)) errors.push(label + ' has an invalid source URL.');
@@ -60,6 +62,24 @@ for (const metric of series) {
       errors.push(label + ' has an invalid comparison source or source date.');
     }
   }
+}
+
+if (!Array.isArray(estimates)) errors.push('Third-party estimates must be an array.');
+const estimateIds = new Set();
+for (const row of estimates) {
+  if (!row.id || estimateIds.has(row.id)) errors.push('Missing or duplicate estimate id: ' + row.id);
+  estimateIds.add(row.id);
+  if (row.evidenceType !== 'estimate') errors.push(row.id + ' must be labeled estimate.');
+  for (const field of ['companyId', 'subject', 'publisher', 'methodology', 'period', 'scope', 'unit']) {
+    if (typeof row[field] !== 'string' || !row[field].trim()) errors.push(row.id + ' is missing ' + field + '.');
+  }
+  if (!validDate(row.sourceDate) || !validUrl(row.sourceUrl)) errors.push(row.id + ' has an invalid publication date or URL.');
+  if (!['global', 'company', 'product', 'facility'].includes(row.scopeLevel)) errors.push(row.id + ' has an invalid scope level.');
+  if (row.scopeLevel === 'facility' && !row.facilitySourceEvidence?.trim()) errors.push(row.id + ' needs explicit source evidence for facility-level scope.');
+  if (row.value !== null && (!Number.isFinite(row.value) || row.value < 0)) errors.push(row.id + ' has an invalid estimate value.');
+  if (row.range !== null && (!Number.isFinite(row.range?.low) || !Number.isFinite(row.range?.high) || row.range.low < 0 || row.range.low > row.range.high)) errors.push(row.id + ' has an invalid range.');
+  if (row.value === null && row.range === null) errors.push(row.id + ' needs a value or a range.');
+  if (row.value !== null && row.range !== null && (row.value < row.range.low || row.value > row.range.high)) errors.push(row.id + ' has a value outside its range.');
 }
 
 if (!Array.isArray(hbmEvents) || !hbmEvents.length) errors.push('HBM disclosure data must be a non-empty array.');

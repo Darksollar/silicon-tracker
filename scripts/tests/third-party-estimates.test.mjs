@@ -1,0 +1,31 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, copyFileSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+function validate(estimates, alterSeries = false) {
+  const dir = mkdtempSync(join(tmpdir(), 'silicon-estimates-'));
+  try {
+    mkdirSync(join(dir, 'src/data'), { recursive: true });
+    mkdirSync(join(dir, 'scripts'), { recursive: true });
+    for (const file of ['series.json', 'hbm-disclosures.json', 'memory-signals.json', 'data-center-projects.json', 'spending-disclosures.json']) copyFileSync(resolve('src/data', file), join(dir, 'src/data', file));
+    if (alterSeries) {
+      const data = JSON.parse((awaitRead(join(dir, 'src/data/series.json'))));
+      data[0].points[0].evidenceType = 'estimate';
+      writeFileSync(join(dir, 'src/data/series.json'), JSON.stringify(data));
+    }
+    writeFileSync(join(dir, 'src/data/third-party-estimates.json'), JSON.stringify(estimates));
+    copyFileSync(resolve('scripts/validate-research-data.mjs'), join(dir, 'scripts/validate-research-data.mjs'));
+    return spawnSync(process.execPath, [join(dir, 'scripts/validate-research-data.mjs')], { encoding: 'utf8' });
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+import { readFileSync as awaitRead } from 'node:fs';
+const sample = { id: 'example', companyId: 'nvidia', subject: 'Accelerator shipments', evidenceType: 'estimate', publisher: 'Research publisher', sourceDate: '2026-01-12', sourceUrl: 'https://example.org/report', methodology: 'Publisher model based on supply checks', period: '2025', scope: 'Global shipments of specified products', scopeLevel: 'product', unit: 'units', value: 110, range: { low: 100, high: 120 } };
+test('accepts a sourced range and empty register', () => { assert.equal(validate([]).status, 0); assert.equal(validate([sample]).status, 0); });
+test('rejects missing publisher, methodology, date and invalid ranges', () => {
+  for (const patch of [{ publisher: '' }, { methodology: '' }, { sourceDate: '2026-02-30' }, { range: { low: 120, high: 100 } }, { value: 200 }]) assert.notEqual(validate([{ ...sample, ...patch }]).status, 0);
+});
+test('requires explicit source attribution for facility scope', () => { assert.notEqual(validate([{ ...sample, scopeLevel: 'facility' }]).status, 0); assert.equal(validate([{ ...sample, scopeLevel: 'facility', facilitySourceEvidence: 'Publisher expressly names the facility.' }]).status, 0); });
+test('rejects estimates in reported series', () => { assert.notEqual(validate([], true).status, 0); });

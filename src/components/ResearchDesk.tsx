@@ -7,6 +7,7 @@ import { HbmTimeline } from './HbmTimeline';
 import { MemorySignals } from './MemorySignals';
 import { MetricChart } from './MetricChart';
 import { SpendingDisclosures } from './SpendingDisclosures';
+import { ThirdPartyEstimates } from './ThirdPartyEstimates';
 
 interface Props {
   company: Corporation;
@@ -78,6 +79,7 @@ export function ResearchDesk({ company, series, pending, error, sites, relations
           </div>
         </div>
         <SpendingDisclosures companyId={company.id} />
+        <ThirdPartyEstimates companyId={company.id} />
         <HbmTimeline />
         <MemorySignals />
       </section>

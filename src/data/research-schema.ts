@@ -21,6 +21,26 @@ export interface Corporation {
  */
 export type EvidenceType = 'reported' | 'derived' | 'guidance' | 'announced' | 'estimate';
 
+/** Independent publisher estimates belong in their own register, never in reported series. */
+export interface ThirdPartyEstimate {
+  id: string;
+  companyId: string;
+  subject: string;
+  evidenceType: 'estimate';
+  publisher: string;
+  sourceDate: string;
+  sourceUrl: string;
+  methodology: string;
+  period: string;
+  scope: string;
+  scopeLevel: 'global' | 'company' | 'product' | 'facility';
+  /** Required at facility scope: source must explicitly attribute the estimate to this facility. */
+  facilitySourceEvidence?: string;
+  unit: string;
+  value: number | null;
+  range: { low: number; high: number } | null;
+}
+
 export interface MetricPoint {
   year: number;
   quarter?: number;
