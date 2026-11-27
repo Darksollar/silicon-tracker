@@ -177,7 +177,7 @@ const groups: SiteSeed[] = [
   },
   {
     company: 'Meta', layer: 'compute', kind: 'AI data center buildout',
-    source: { label: 'Meta · Richland Parish expansion', url: 'https://datacenters.atmeta.com/2026/07/deepening-our-investment-in-richland-parish-louisiana/' },
+    source: { label: 'Meta · Richland Parish data center', url: 'https://datacenters.atmeta.com/richland-parish-data-center/' },
     inputs: ['Planned AI servers, power and cooling infrastructure'], outputs: ['Planned training compute capacity'],
     sites: [['meta-hyperion', 'Meta Hyperion', 'Richland Parish, Louisiana, United States', 'north-america', [-91.75, 32.47], 'Meta identifies Richland Parish as the location of its Hyperion AI training cluster. The site’s 5 GW figure is an announced buildout target.', 'Planned 5 GW compute campus', 'Expansion announced']],
   },
@@ -849,16 +849,21 @@ const groups: SiteSeed[] = [
   },
   {
     company: 'Oracle', layer: 'compute', kind: 'AI data center campus',
-    source: { label: 'Oracle · contact', url: 'https://www.oracle.com/corporate/contact/' },
+    source: { label: 'Crusoe · Abilene campus', url: 'https://www.crusoe.ai/resources/newsroom/crusoe-announces-flagship-abilene-data-center-is-live' },
     inputs: ['NVIDIA GPUs, power, cooling and networking'], outputs: ['OCI AI cloud capacity'],
-    sites: [['oracle-abilene', 'Oracle Abilene', 'Abilene, Texas, United States', 'north-america', [-99.73, 32.45], 'Oracle is building a large OCI AI data-center campus in Abilene.', 'OCI AI', 'Buildout']],
+    sites: [['oracle-abilene', 'Oracle Abilene', 'Abilene, Texas, United States', 'north-america', [-99.73, 32.45], 'The first phase of the Abilene Stargate campus went live on Oracle Cloud Infrastructure in 2025; expansion has continued.', 'OCI AI', 'Operating and expanding']],
+  },
+  {
+    company: 'OpenAI', layer: 'compute', kind: 'AI data center and Stargate buildout',
+    source: { label: 'OpenAI · Abilene infrastructure', url: 'https://openai.com/index/building-the-compute-infrastructure-for-the-intelligence-age/' },
+    inputs: ['GPUs, power, cooling and networking'], outputs: ['AI training and inference capacity'],
+    sites: [['openai-abilene', 'OpenAI Stargate Abilene', 'Abilene, Texas, United States', 'north-america', [-99.73, 32.45], 'Stargate’s Abilene campus operates on Oracle Cloud Infrastructure. Its first phase is online and the campus is expanding.', 'Stargate', 'Operating and expanding']],
   },
   {
     company: 'OpenAI', layer: 'compute', kind: 'AI data center and Stargate buildout',
     source: { label: 'OpenAI · Stargate', url: 'https://openai.com/index/announcing-the-stargate-project/' },
     inputs: ['GPUs, custom accelerators, power, cooling and networking'], outputs: ['AI training and inference capacity'],
     sites: [
-      ['openai-abilene', 'OpenAI Stargate Abilene', 'Abilene, Texas, United States', 'north-america', [-99.73, 32.45], 'Stargate’s Abilene campus is being built with Oracle and Crusoe.', 'Stargate', 'Buildout'],
       ['openai-shackelford', 'OpenAI Stargate Shackelford', 'Shackelford County, Texas, United States', 'north-america', [-99.30, 32.70], 'OpenAI announced a Stargate site in Shackelford County, Texas.', 'Stargate', 'Announced'],
       ['openai-dona-ana', 'OpenAI Stargate Doña Ana', 'Doña Ana County, New Mexico, United States', 'north-america', [-106.80, 32.30], 'OpenAI announced a Stargate site in Doña Ana County, New Mexico.', 'Stargate', 'Announced'],
       ['openai-lordstown', 'OpenAI Stargate Lordstown', 'Lordstown, Ohio, United States', 'north-america', [-80.86, 41.16], 'OpenAI announced a Stargate site in Lordstown, Ohio.', 'Stargate', 'Announced'],

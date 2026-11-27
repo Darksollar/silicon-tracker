@@ -158,7 +158,7 @@ export const profiles: Record<string, AssetProfile> = {
     operator: 'Oracle Cloud Infrastructure',
     technology: 'OCI AI data-center campus · Abilene, Texas',
     inputs: ['GPUs, custom accelerators, power, cooling and networking'],
-    outputs: ['AI cloud capacity for OpenAI and other customers', 'The campus is being built with OpenAI and Crusoe. Building-level GPU counts and energization dates are not fully disclosed.'],
+    outputs: ['AI cloud capacity for OpenAI and other customers', 'The first campus phase was operating by September 2025, with further expansion underway. Individual building capacity is not fully disclosed.'],
   },
   'openai-abilene': {
     operator: 'OpenAI with Oracle and Crusoe',
@@ -596,9 +596,9 @@ export const relationships: ChainRelationship[] = [
   },
   {
     id: 'oracle-openai-stargate', from: 'oracle-abilene', to: 'openai-abilene', kind: 'Partnership', scope: 'Facility',
-    title: 'Oracle and OpenAI build the Stargate Abilene campus',
-    detail: 'Oracle, OpenAI and Crusoe are building a large Stargate campus in Abilene. Individual building power and GPU counts are not disclosed in the cited sources.',
-    sources: [{ label: 'OpenAI · Stargate', url: 'https://openai.com/index/announcing-the-stargate-project/' }],
+    title: 'Stargate Abilene operates on Oracle Cloud Infrastructure',
+    detail: 'Crusoe announced that the first phase of its Abilene campus was live on Oracle Cloud Infrastructure in September 2025. OpenAI says it uses the campus; subsequent phases have continued to expand.',
+    sources: [{ label: 'Crusoe · Abilene first phase', url: 'https://www.crusoe.ai/resources/newsroom/crusoe-announces-flagship-abilene-data-center-is-live' }, { label: 'OpenAI · Abilene infrastructure', url: 'https://openai.com/index/building-the-compute-infrastructure-for-the-intelligence-age/' }],
     basis: 'Reported agreement',
   },
   {
@@ -755,7 +755,7 @@ export const traces: SupplyTrace[] = [
       { label: 'AMD accelerators', shortLabel: 'AMD', site: 'amd-santa-clara', symbol: 'accelerator', detail: 'AMD and OpenAI announced a 6 GW agreement across multiple GPU generations.' },
       { label: 'Custom accelerators', shortLabel: 'Custom', site: 'broadcom-san-jose', symbol: 'accelerator', detail: 'OpenAI and Broadcom unveiled Jalapeño, a custom inference processor. Reported plans also link OpenAI to Google TPUs.' },
       { label: 'Foundry and packaging', shortLabel: 'Fab', site: 'hsinchu', symbol: 'foundry', detail: 'TSMC is the likely foundry for several of these designs, and its board approved up to $1 billion of investment in OpenAI and Anthropic. Specific wafer allocations are undisclosed.' },
-      { label: 'Cloud campus', shortLabel: 'Stargate', site: 'oracle-abilene', symbol: 'compute', detail: 'Oracle, OpenAI and Crusoe are building the Abilene Stargate campus. Building-level GPU counts and energization dates are not fully disclosed.' },
+      { label: 'Cloud campus', shortLabel: 'Stargate', site: 'oracle-abilene', symbol: 'compute', detail: 'The first Abilene campus phase is operating on Oracle Cloud Infrastructure, with expansion underway. Building-level GPU counts and energization dates are not fully disclosed.' },
       { label: 'Grid', shortLabel: 'Power', site: 'ercot-austin', symbol: 'power', detail: 'The Abilene campus sits in the ERCOT grid. On-site and contracted power arrangements are not fully disclosed.' },
       { label: 'Retirement and reuse', shortLabel: 'End of life', symbol: 'retirement', detail: 'The cited sources do not identify retired accelerators or recycling paths for these contracts.' },
     ],
