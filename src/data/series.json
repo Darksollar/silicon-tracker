@@ -204,7 +204,7 @@
     "points": [
       {"year": 2020, "quarter": 1, "value": 49, "source": "https://www.asml.com/news/press-releases/2020/q2-2020-financial-results"},
       {"year": 2020, "quarter": 2, "value": 57, "source": "https://www.asml.com/news/press-releases/2020/q2-2020-financial-results"},
-      {"year": 2020, "quarter": 3, "value": 57, "source": "https://www.globenewswire.com/news-release/2020/10/14/2108034/0/en/ASML-reports-4-0-billion-net-sales-at-47-5-gross-margin-in-Q3-2020.html"},
+      {"year": 2020, "quarter": 3, "value": 57, "source": "https://www.sec.gov/Archives/edgar/data/937966/000093796620000020/pressreleasequarterlyr.htm"},
       {"year": 2020, "quarter": 4, "value": 73, "source": "https://investor.asml.com/news-releases/news-release-details/asml-reports-eu4.4-billion-net-sales-and-eu1.3-billion-net-income-q1-2021"},
       {"year": 2021, "quarter": 1, "value": 73, "source": "https://investor.asml.com/news-releases/news-release-details/asml-reports-eu4.4-billion-net-sales-and-eu1.3-billion-net-income-q1-2021"},
       {"year": 2021, "quarter": 2, "value": 69, "source": "https://investor.asml.com/news-releases/news-release-details/asml-reports-eu4.0-billion-net-sales-and-eu1.0-billion-net-income-q2-2021"},
@@ -243,7 +243,7 @@
     "points": [
       {"year": 2020, "quarter": 1, "value": 8, "source": "https://www.asml.com/news/press-releases/2020/q2-2020-financial-results"},
       {"year": 2020, "quarter": 2, "value": 4, "source": "https://www.asml.com/news/press-releases/2020/q2-2020-financial-results"},
-      {"year": 2020, "quarter": 3, "value": 3, "source": "https://www.globenewswire.com/news-release/2020/10/14/2108034/0/en/ASML-reports-4-0-billion-net-sales-at-47-5-gross-margin-in-Q3-2020.html"},
+      {"year": 2020, "quarter": 3, "value": 3, "source": "https://www.sec.gov/Archives/edgar/data/937966/000093796620000020/pressreleasequarterlyr.htm"},
       {"year": 2020, "quarter": 4, "value": 7, "source": "https://investor.asml.com/news-releases/news-release-details/asml-reports-eu4.4-billion-net-sales-and-eu1.3-billion-net-income-q1-2021"},
       {"year": 2021, "quarter": 1, "value": 3, "source": "https://investor.asml.com/news-releases/news-release-details/asml-reports-eu4.4-billion-net-sales-and-eu1.3-billion-net-income-q1-2021"},
       {"year": 2021, "quarter": 2, "value": 3, "source": "https://investor.asml.com/news-releases/news-release-details/asml-reports-eu4.0-billion-net-sales-and-eu1.0-billion-net-income-q2-2021"},
