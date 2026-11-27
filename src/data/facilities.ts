@@ -1,10 +1,25 @@
 import { globalFacilities, globalProfiles } from './global-assets';
-import type { AtlasDataset } from './schema';
+import type { AssetProfile, AtlasDataset } from './schema';
 import { profiles, relationships, supplementalSources, traces } from './supply-chain';
+
+function mergeAssetProfiles(
+  defaults: Record<string, AssetProfile>,
+  specific: Record<string, AssetProfile>,
+): Record<string, AssetProfile> {
+  const merged: Record<string, AssetProfile> = { ...defaults };
+  // Generated profiles provide defaults; reviewed asset-specific fields take precedence.
+  // Merge each record so generic fields still fill gaps in the specific profile.
+  for (const [id, profile] of Object.entries(specific)) {
+    merged[id] = { ...(defaults[id] ?? { inputs: [], outputs: [] }), ...profile };
+  }
+  return merged;
+}
+
+const resolvedProfiles = mergeAssetProfiles(globalProfiles, profiles);
 
 const dataset: AtlasDataset = {
   id: 'atlas-research-2026-11',
-  profiles: { ...profiles, ...globalProfiles }, relationships, traces,
+  profiles: resolvedProfiles, relationships, traces,
   mode: 'preview',
   facilities: [
     ...globalFacilities,

@@ -610,7 +610,7 @@ const groups: SiteSeed[] = [
     source: { label: 'Foxconn · company contact', url: 'https://www.foxconn.com/en-us/contact' },
     inputs: ['NVIDIA GPUs, CPUs, memory, cooling and networking'], outputs: ['AI servers and integrated racks'],
     sites: [
-      ['foxconn-taipei', 'Foxconn Taipei', 'Taipei, Taiwan', 'east-asia', [121.56, 25.04], 'Foxconn is the world’s largest AI server provider and assembles NVIDIA rack systems.', 'AI servers and racks'],
+      ['foxconn-taipei', 'Hon Hai (Foxconn) headquarters', 'Tucheng, New Taipei City, Taiwan', 'east-asia', [121.44, 24.97], 'Hon Hai lists its global headquarters in Tucheng, New Taipei City. AI-server production is distributed across its manufacturing network; this pin is a corporate reference.', 'Company reference'],
       ['foxconn-guadalajara', 'Foxconn Guadalajara', 'Guadalajara, Jalisco, Mexico', 'north-america', [-103.35, 20.67], 'Foxconn operates AI server manufacturing in Jalisco.', 'AI servers'],
       ['foxconn-mount-pleasant', 'Foxconn Mount Pleasant', 'Mount Pleasant, Wisconsin, United States', 'north-america', [-87.90, 42.70], 'Foxconn operates a U.S. manufacturing campus in Mount Pleasant.', 'AI infrastructure'],
       ['foxconn-bac-giang', 'Foxconn Bắc Giang', 'Bắc Giang, Vietnam', 'east-asia', [106.20, 21.27], 'Foxconn operates electronics and server manufacturing in Bắc Giang.'],
@@ -737,10 +737,10 @@ const groups: SiteSeed[] = [
     sites: [['boyd-pleasanton', 'Boyd Pleasanton', 'Pleasanton, California, United States', 'north-america', [-121.87, 37.66], 'Boyd supplies thermal-management systems for AI infrastructure.', 'Cold plates and cooling']],
   },
   {
-    company: 'GE Vernova', layer: 'power', kind: 'Gas turbines and grid equipment',
-    source: { label: 'GE Vernova · contact', url: 'https://www.gevernova.com/contact' },
-    inputs: ['Turbine components, generators and grid equipment'], outputs: ['Gas turbines, grid and electrification equipment'],
-    sites: [['gevernova-schenectady', 'GE Vernova Schenectady', 'Schenectady, New York, United States', 'north-america', [-73.94, 42.81], 'GE Vernova builds and services gas turbines and grid equipment from Schenectady.', 'Gas turbines and grid']],
+    company: 'GE Vernova', layer: 'power', kind: 'Generator manufacturing and power services',
+    source: { label: 'GE Vernova · Schenectady manufacturing investment', url: 'https://www.gevernova.com/news/press-releases/ge-vernova-plans-new-22-million-investment-schenectady-facility' },
+    inputs: ['Generator and turbine components, manufacturing equipment and services'], outputs: ['Generators, steam-turbine services and power equipment'],
+    sites: [['gevernova-schenectady', 'GE Vernova Schenectady', 'Schenectady, New York, United States', 'north-america', [-73.94, 42.81], 'GE Vernova identifies Schenectady as a manufacturing and service location, including generator manufacturing. Company-wide backlog is not local production or site revenue.', 'Generator manufacturing and power services']],
   },
   {
     company: 'Siemens Energy', layer: 'power', kind: 'Gas turbines and grid equipment',
@@ -904,7 +904,7 @@ const groups: SiteSeed[] = [
 
 
 const companyReferenceSites = new Set([
-  'amd-santa-clara', 'broadcom-san-jose', 'marvell-santa-clara', 'alchip-taipei', 'mediatek-hsinchu',
+  'amd-santa-clara', 'broadcom-san-jose', 'foxconn-taipei', 'marvell-santa-clara', 'alchip-taipei', 'mediatek-hsinchu',
   'google-tpu', 'aws-trainium', 'meta-mtia', 'microsoft-maia', 'cerebras-sunnyvale', 'apple-cupertino',
   'huawei-shenzhen', 'tesla-austin', 'openai-sf', 'coreweave-plano',
   'constellation-baltimore', 'vistra-irving', 'talen-allentown', 'nextera-juno-beach', 'oklo-santa-clara',
