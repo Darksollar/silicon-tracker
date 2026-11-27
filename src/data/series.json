@@ -733,12 +733,12 @@
     "cadence": "annual",
     "kind": "Capital spending",
     "scope": "Consolidated Meta",
-    "definition": "Cash paid for property, plant and equipment as reported on annual cash flow statements. The company scope includes business infrastructure beyond AI and data centers. Finance leases are outside this cash-flow tag.",
+    "definition": "Cash purchases of property and equipment using the filings underlying the quarterly series. Some historical figures differ from later comparative presentations, which incorporate reclassifications or proceeds. Finance leases are excluded; totals cover more than AI.",
     "points": [
-      {"year": 2020, "value": 15.163, "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000013/0001326801-23-000013-index.html"},
-      {"year": 2021, "value": 18.69, "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000012/0001326801-24-000012-index.html"},
-      {"year": 2022, "value": 31.186, "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/0001326801-25-000017-index.html"},
-      {"year": 2023, "value": 27.045, "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/0001628280-26-003942-index.html"},
+      {"year": 2020, "value": 15.115, "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680122000015/fb-12312021xexhibit991.htm"},
+      {"year": 2021, "value": 18.567, "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680122000015/fb-12312021xexhibit991.htm"},
+      {"year": 2022, "value": 31.431, "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000010/meta-12312023xexhibit991.htm"},
+      {"year": 2023, "value": 27.266, "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000010/meta-12312023xexhibit991.htm"},
       {"year": 2024, "value": 37.256, "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/0001628280-26-003942-index.html"},
       {"year": 2025, "value": 69.691, "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/0001628280-26-003942-index.html"}
     ]
