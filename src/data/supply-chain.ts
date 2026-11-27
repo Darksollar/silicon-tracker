@@ -174,9 +174,9 @@ export const profiles: Record<string, AssetProfile> = {
   },
   'xai-memphis': {
     owner: 'xAI', operator: 'xAI',
-    technology: 'Colossus 2 GPU training cluster with on-site gas generation',
-    inputs: ['NVIDIA GPUs, on-site gas turbines, cooling and networking'],
-    outputs: ['AI training and inference capacity', 'Reporting found 59 unpermitted gas turbines at the Memphis-area site. The arrangement is under litigation and permit review.'],
+    technology: 'Colossus 2 GPU training cluster; separate gas plant in Southaven, Mississippi',
+    inputs: ['GPUs, electricity, cooling and networking'],
+    outputs: ['AI training and inference capacity', 'Turbine permitting at the separate Southaven power plant has been the subject of litigation.'],
   },
   'constellation-baltimore': {
     owner: 'Constellation Energy Corporation', operator: 'Constellation Energy',

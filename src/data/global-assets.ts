@@ -878,9 +878,9 @@ const groups: SiteSeed[] = [
   },
   {
     company: 'xAI', layer: 'compute', kind: 'AI training cluster',
-    source: { label: 'xAI · contact', url: 'https://x.ai/contact' },
-    inputs: ['NVIDIA GPUs, gas turbines, power, cooling and networking'], outputs: ['AI training and inference capacity'],
-    sites: [['xai-memphis', 'xAI Colossus 2', 'Memphis, Tennessee, United States', 'north-america', [-90.05, 35.15], 'xAI operates the Colossus 2 training cluster near Memphis with on-site gas generation.', 'Colossus 2', 'Operating']],
+    source: { label: 'Federal court · Colossus 2 and Southaven power plant', url: 'https://law.justia.com/cases/federal/district-courts/mississippi/msndce/3%3A2026cv00074/52261/139/' },
+    inputs: ['GPUs, electricity, cooling and networking'], outputs: ['AI training and inference capacity'],
+    sites: [['xai-memphis', 'xAI Colossus 2', 'Memphis, Tennessee, United States', 'north-america', [-90.05, 35.15], 'Colossus 2 is in Memphis. A separate gas plant that supplies the data center is across the state line in Southaven, Mississippi.', 'Colossus 2', 'Operating']],
   },
   {
     company: 'Stargate UAE', layer: 'compute', kind: 'AI data center buildout',
