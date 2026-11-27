@@ -334,26 +334,25 @@ export const relationships: ChainRelationship[] = [
     title: 'High-NA EUV enters high-volume logic at Intel Oregon',
     detail: 'Intel says Panther Lake, part of Core Ultra Series 3, uses ASML EXE High-NA EUV on specific 18A layers, dual-qualified in Oregon. The disclosure names the state and process, not a specific tool serial or fab allocation.',
     sources: [
-      { label: 'Intel · High-NA EUV high-volume logic', url: 'https://www.manilatimes.net/2026/07/15/tmt-newswire/globenewswire/high-na-euv-reaches-new-readiness-milestone-with-first-high-volume-logic-product/2384723', asOf: '2026-07-14' },
+      { label: 'ASML and Intel · High-NA EUV high-volume logic', url: 'https://investor.asml.com/news-releases/news-release-details/high-na-euv-reaches-new-readiness-milestone', asOf: '2026-07-15' },
       { label: 'ASML · Q3 2026 results', url: 'https://live.euronext.com/sites/default/files/company_press_releases/attachments/2026/10/14/cpr01_notified_Press%20Release%20Financial%20Results%20Q3%202026.pdf', asOf: '2026-10-14' },
     ],
-    basis: 'Reported', asOf: '2026-07-14',
+    basis: 'Reported', asOf: '2026-07-15',
   },
   {
     id: 'tsmc-asml-photomask', from: 'hsinchu', to: 'veldhoven', kind: 'Partnership', scope: 'Company',
     title: 'ASML and TSMC drive the transition to 12-inch High-NA photomasks',
     detail: 'ASML and TSMC announced a collaborative industry initiative to move High-NA EUV to larger-format photomasks. This is a technology and standards partnership, not a disclosed tool order.',
     sources: [
-      { label: 'Taiwan News · ASML and TSMC photomask initiative', url: 'https://www.taiwannews.com.tw/news/6435631', asOf: '2026-09-08' },
-      { label: 'Electronics Weekly · High-NA photomasks', url: 'https://www.electronicsweekly.com/news/asml-and-tsmc-to-lead-transition-to-12-inch-photomasks-for-high-na-euv-2026-09/', asOf: '2026-09-08' },
+      { label: 'ASML and TSMC · photomask initiative', url: 'https://www.investor.asml.com/news-releases/news-release-details/asml-and-tsmc-announce-initiative-pioneer-industry-transition-large-format-photomasks-high-na-euv', asOf: '2026-09-08' },
     ],
     basis: 'Reported agreement', asOf: '2026-09-08',
   },
   {
     id: 'trumpf-asml-laser', from: 'trumpf-ditzingen', to: 'veldhoven', kind: 'Supply', scope: 'Company',
     title: 'TRUMPF laser technology in ASML EUV systems',
-    detail: 'TRUMPF supplies laser technology used in ASML EUV systems. Digitimes describes TRUMPF as an ASML supplier; unit volumes and individual tool allocations are undisclosed.',
-    sources: [{ label: 'Digitimes · ASML supplier TRUMPF', url: 'https://www.digitimes.com/news/a20260717PD224/asml-high-na-euv-equipment-demand-taiwan.html', asOf: '2026-07-19' }],
+    detail: 'TRUMPF describes its collaboration with ASML and ZEISS on the drive laser used to generate EUV light. Unit volumes and individual tool allocations are undisclosed.',
+    sources: [{ label: 'TRUMPF · EUV drive laser', url: 'https://www.trumpf.com/en_INT/solutions/applications/euv-lithography/euv-drive-laser/' }],
     basis: 'Reported',
   },
   {
