@@ -762,10 +762,10 @@ const groups: SiteSeed[] = [
     sites: [['vistra-irving', 'Vistra Irving', 'Irving, Texas, United States', 'north-america', [-96.95, 32.81], 'Vistra is headquartered in Irving and operates nuclear and gas generation.', 'Nuclear and gas']],
   },
   {
-    company: 'Talen Energy', layer: 'power', kind: 'Nuclear generation',
-    source: { label: 'Talen · contact', url: 'https://www.talenenergy.com/contact/' },
-    inputs: ['Nuclear fuel and plant equipment'], outputs: ['Electricity and data-center PPAs'],
-    sites: [['talen-allentown', 'Talen Allentown', 'Allentown, Pennsylvania, United States', 'north-america', [-75.49, 40.60], 'Talen is headquartered in Allentown and supplies nuclear power to data centers.', 'Nuclear power']],
+    company: 'Talen Energy', layer: 'power', kind: 'Corporate office',
+    source: { label: 'Talen · corporate offices', url: 'https://www.talenenergy.com/contact-us/' },
+    inputs: ['Corporate operations'], outputs: ['Corporate management'],
+    sites: [['talen-allentown', 'Talen Allentown office', 'Allentown, Pennsylvania, United States', 'north-america', [-75.49, 40.60], 'Talen lists a corporate office in Allentown. Its principal executive offices are in Houston, Texas.', 'Corporate office']],
   },
   {
     company: 'NextEra Energy', layer: 'power', kind: 'Nuclear and renewable generation',
@@ -861,10 +861,10 @@ const groups: SiteSeed[] = [
     ],
   },
   {
-    company: 'CoreWeave', layer: 'compute', kind: 'AI cloud data center',
-    source: { label: 'CoreWeave · contact', url: 'https://www.coreweave.com/contact' },
-    inputs: ['NVIDIA GPUs, power, cooling and networking'], outputs: ['AI cloud compute capacity'],
-    sites: [['coreweave-plano', 'CoreWeave Plano', 'Plano, Texas, United States', 'north-america', [-96.70, 33.02], 'CoreWeave is headquartered in Plano and operates AI cloud data centers.', 'AI cloud']],
+    company: 'CoreWeave', layer: 'compute', kind: 'Corporate headquarters',
+    source: { label: 'CoreWeave · 2025 annual report', url: 'https://s205.q4cdn.com/133937190/files/doc_financials/2025/q4/CoreWeave-Inc-FY25-10-K-7.pdf' },
+    inputs: ['Corporate operations'], outputs: ['Corporate management'],
+    sites: [['coreweave-plano', 'CoreWeave headquarters', 'Livingston, New Jersey, United States', 'north-america', [-74.32, 40.79], 'CoreWeave is headquartered in Livingston. This company-reference pin does not represent a data center.', 'Corporate headquarters']],
   },
   {
     company: 'xAI', layer: 'compute', kind: 'AI training cluster',
@@ -913,3 +913,4 @@ for (const group of groups) {
     globalProfiles[id] = { operator: group.company, technology, status, inputs: group.inputs, outputs: group.outputs };
   }
 }
+

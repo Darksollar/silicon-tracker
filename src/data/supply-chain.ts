@@ -168,9 +168,9 @@ export const profiles: Record<string, AssetProfile> = {
   },
   'coreweave-plano': {
     owner: 'CoreWeave, Inc.', operator: 'CoreWeave',
-    technology: 'GPU cloud data centers',
-    inputs: ['NVIDIA Vera Rubin and other GPUs, power, cooling and networking'],
-    outputs: ['Contracted AI cloud capacity', 'CoreWeave reported 4.6 GW contracted and an 8 GW target. Contracted power is not energized capacity.'],
+    technology: 'Corporate headquarters; the pin is not a data center',
+    inputs: ['Corporate operations'],
+    outputs: ['Corporate management; company-wide cloud capacity is reported separately'],
   },
   'xai-memphis': {
     owner: 'xAI', operator: 'xAI',
@@ -613,21 +613,21 @@ export const relationships: ChainRelationship[] = [
     basis: 'Market estimate', asOf: '2026-11-08',
   },
   {
-    id: 'nvidia-coreweave-rubin', from: 'gb200', to: 'coreweave-plano', kind: 'Supply', scope: 'Company',
+    id: 'nvidia-coreweave-rubin', from: 'rubin', to: 'coreweave-plano', kind: 'Supply', scope: 'Company',
     title: 'CoreWeave runs NVIDIA Vera Rubin NVL72',
     detail: 'NVIDIA says Vera Rubin NVL72 racks are running at CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius. This is product availability, not a unit count.',
     sources: [{ label: 'NVIDIA · Q3 FY2027 results', url: 'https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027', asOf: '2026-11-17' }],
     basis: 'Reported', asOf: '2026-11-17',
   },
   {
-    id: 'nvidia-oracle-rubin', from: 'gb200', to: 'oracle-abilene', kind: 'Supply', scope: 'Company',
+    id: 'nvidia-oracle-rubin', from: 'rubin', to: 'oracle-abilene', kind: 'Supply', scope: 'Company',
     title: 'Oracle Cloud Infrastructure offers Vera Rubin',
     detail: 'NVIDIA says Vera Rubin NVL72 is running at Oracle Cloud Infrastructure and that OCI announced general availability of Vera Rubin systems and Vera CPUs. Rack volumes are undisclosed.',
     sources: [{ label: 'NVIDIA · Q3 FY2027 results', url: 'https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027', asOf: '2026-11-17' }],
     basis: 'Reported', asOf: '2026-11-17',
   },
   {
-    id: 'nvidia-microsoft-rubin', from: 'gb200', to: 'microsoft-quincy', kind: 'Supply', scope: 'Company',
+    id: 'nvidia-microsoft-rubin', from: 'rubin', to: 'microsoft-quincy', kind: 'Supply', scope: 'Company',
     title: 'Microsoft Azure runs NVIDIA Vera Rubin',
     detail: 'NVIDIA says Vera Rubin NVL72 is running at Microsoft Azure. The disclosure does not identify which Azure campuses or how many racks.',
     sources: [{ label: 'NVIDIA · Q3 FY2027 results', url: 'https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027', asOf: '2026-11-17' }],
@@ -771,7 +771,7 @@ export const traces: SupplyTrace[] = [
       { label: 'Grid and capacity', shortLabel: 'Grid', site: 'pjm', symbol: 'power', detail: 'PJM’s capacity auction cleared at its $325/MW-day cap and still left a 6,831 MW reliability gap. Data-center load has added $29.4 billion to capacity costs.' },
       { label: 'Gas turbines', shortLabel: 'Gas', site: 'gevernova-schenectady', symbol: 'power', detail: 'GE Vernova’s backlog reached $197 billion and gas-turbine prices are up about 50%. Customers are booking into 2032.' },
       { label: 'Data center', shortLabel: 'Data center', site: 'microsoft-quincy', symbol: 'compute', detail: 'Microsoft’s capital expenditures reached $45.2 billion in FY2027 Q1. Power and cooling are now a binding constraint on deployment.' },
-      { label: 'AI compute', shortLabel: 'Compute', site: 'gb200', symbol: 'accelerator', detail: 'NVIDIA’s Vera Rubin ramp depends on both advanced packaging and energized data-center capacity.' },
+      { label: 'AI compute', shortLabel: 'Compute', site: 'rubin', symbol: 'accelerator', detail: 'NVIDIA’s Vera Rubin ramp depends on both advanced packaging and energized data-center capacity.' },
       { label: 'Retirement and reuse', shortLabel: 'End of life', symbol: 'retirement', detail: 'The cited sources do not quantify decommissioned generation or data-center equipment retirement for this chain.' },
     ],
   },
@@ -787,3 +787,4 @@ export const supplementalSources: Record<string, Source[]> = {
   rubin: [evidence.veraRubin],
   'dalles-a5x': [evidence.googleRubin, evidence.cloudZone],
 };
+
