@@ -520,7 +520,7 @@ const groups: SiteSeed[] = [
   },
   {
     company: 'Samsung Electro-Mechanics', layer: 'packaging', kind: 'IC substrates',
-    source: { label: 'Samsung Electro-Mechanics · global network', url: 'https://www.samsungsem.com/global/company/network.do' },
+    source: { label: 'Samsung Electro-Mechanics · NVIDIA partnership', url: 'https://samsungsem.com/global/newsroom/news/view.do?id=10614' },
     inputs: ['Resins, copper foil and precision patterning equipment'], outputs: ['ABF substrates and package components'],
     sites: [
       ['semco-sejong', 'SEMCO Sejong', 'Sejong, South Korea', 'east-asia', [127.29, 36.48], 'Samsung Electro-Mechanics is expanding dedicated ABF substrate lines in Sejong for NVIDIA.', 'ABF substrates', 'Co-invested expansion'],
