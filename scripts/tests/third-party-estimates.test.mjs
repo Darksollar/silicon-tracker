@@ -22,7 +22,7 @@ function validate(estimates, alterSeries = false) {
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 import { readFileSync as awaitRead } from 'node:fs';
-const sample = { id: 'example', companyId: 'nvidia', subject: 'Accelerator shipments', evidenceType: 'estimate', publisher: 'Research publisher', sourceDate: '2026-01-12', sourceUrl: 'https://example.org/report', methodology: 'Publisher model based on supply checks', period: '2025', scope: 'Global shipments of specified products', scopeLevel: 'product', unit: 'units', value: 110, range: { low: 100, high: 120 } };
+const sample = { id: 'example', companyId: 'nvidia', subject: 'Accelerator shipments', evidenceType: 'estimate', estimateKind: 'historical', qualifier: null, publisher: 'Research publisher', sourceDate: '2026-01-12', sourceUrl: 'https://example.org/report', methodology: 'Publisher model based on supply checks', period: '2025', scope: 'Global shipments of specified products', scopeLevel: 'product', unit: 'units', value: 110, range: { low: 100, high: 120 } };
 test('accepts a sourced range and empty register', () => { assert.equal(validate([]).status, 0); assert.equal(validate([sample]).status, 0); });
 test('rejects missing publisher, methodology, date and invalid ranges', () => {
   for (const patch of [{ publisher: '' }, { methodology: '' }, { sourceDate: '2026-02-30' }, { range: { low: 120, high: 100 } }, { value: 200 }]) assert.notEqual(validate([{ ...sample, ...patch }]).status, 0);

@@ -70,6 +70,9 @@ for (const row of estimates) {
   if (!row.id || estimateIds.has(row.id)) errors.push('Missing or duplicate estimate id: ' + row.id);
   estimateIds.add(row.id);
   if (row.evidenceType !== 'estimate') errors.push(row.id + ' must be labeled estimate.');
+  if (!['historical', 'forecast'].includes(row.estimateKind)) errors.push(row.id + ' requires a historical or forecast label.');
+  if (![null, 'approximately', 'more than'].includes(row.qualifier)) errors.push(row.id + ' has an invalid estimate qualifier.');
+  if (row.range !== null && row.qualifier !== null) errors.push(row.id + ' cannot apply a qualifier to a range.');
   for (const field of ['companyId', 'subject', 'publisher', 'methodology', 'period', 'scope', 'unit']) {
     if (typeof row[field] !== 'string' || !row[field].trim()) errors.push(row.id + ' is missing ' + field + '.');
   }

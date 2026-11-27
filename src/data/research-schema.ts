@@ -27,6 +27,8 @@ export interface ThirdPartyEstimate {
   companyId: string;
   subject: string;
   evidenceType: 'estimate';
+  estimateKind: 'historical' | 'forecast';
+  qualifier: 'approximately' | 'more than' | null;
   publisher: string;
   sourceDate: string;
   sourceUrl: string;
