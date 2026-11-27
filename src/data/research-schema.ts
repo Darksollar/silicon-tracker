@@ -69,6 +69,59 @@ export interface HbmDisclosureEvent {
   sourceUrl: string;
 }
 
+export type MemorySignalKind = 'capacity_expansion' | 'customer_commitment';
+
+export interface MemorySignal {
+  id: string;
+  companyId: string;
+  companyName: string;
+  kind: MemorySignalKind;
+  headline: string;
+  period: string;
+  metric: { value: number; unit: string; qualifier?: string; label?: string } | null;
+  scope: string;
+  scopeLevel: 'company-wide' | 'facility' | 'site-program' | 'product-portfolio';
+  productScope: string;
+  hbmSpecific: boolean;
+  evidenceType: EvidenceType;
+  summary: string;
+  sourceDate: string;
+  sourceUrl: string;
+}
+
+export type DataCenterProjectStatus = 'announced' | 'permitted' | 'under construction' | 'energized' | 'operating';
+
+export interface DataCenterCapacityDisclosure {
+  /** Original disclosed number; null when a qualitative scale is disclosed without a numeric total. */
+  value: number | null;
+  unit: 'MW' | 'GW' | null;
+  label: string;
+  basis: string;
+  scope: string;
+  /** Optional source for this specific metric when it differs from the project source. */
+  sourceDate?: string;
+  sourceUrl?: string;
+}
+
+export interface DataCenterProject {
+  id: string;
+  name: string;
+  location: string;
+  country: string;
+  owner: string;
+  partners: string[];
+  scope: 'single campus' | 'campus expansion' | 'multi-campus program' | 'AI cluster';
+  capacities: DataCenterCapacityDisclosure[];
+  expectedDates: string;
+  status: DataCenterProjectStatus;
+  statusNote: string;
+  sourceDate: string;
+  sourceUrl: string;
+  statusSourceDate: string;
+  statusSourceUrl: string;
+  relatedAssetIds?: string[];
+}
+
 export interface MetricSeries {
   id: string;
   company: string;

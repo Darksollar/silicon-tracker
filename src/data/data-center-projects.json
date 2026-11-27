@@ -1,0 +1,1257 @@
+[
+  {
+    "id": "meta-hyperion",
+    "name": "Hyperion / Richland Parish",
+    "location": "Richland Parish, Louisiana, United States",
+    "country": "United States",
+    "owner": "Meta",
+    "partners": [
+      "Entergy Louisiana (power and grid infrastructure)",
+      "DPR Construction",
+      "Turner Construction",
+      "Mortenson"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 5,
+        "unit": "GW",
+        "label": "5 GW compute capacity target",
+        "basis": "compute capacity",
+        "scope": "Full Hyperion buildout; not measured operating power or utilization."
+      }
+    ],
+    "expectedDates": "Phased buildout; full completion date not disclosed.",
+    "status": "under construction",
+    "statusNote": "Meta said construction had begun and described the expansion to a 5 GW compute target in July 2026.",
+    "sourceDate": "2026-07-22",
+    "sourceUrl": "https://datacenters.atmeta.com/2026/07/deepening-our-investment-in-richland-parish-louisiana/",
+    "statusSourceDate": "2026-07-22",
+    "statusSourceUrl": "https://datacenters.atmeta.com/2026/07/deepening-our-investment-in-richland-parish-louisiana/",
+    "relatedAssetIds": [
+      "meta-hyperion"
+    ]
+  },
+  {
+    "id": "meta-el-paso",
+    "name": "El Paso Data Center",
+    "location": "El Paso, Texas, United States",
+    "country": "United States",
+    "owner": "Meta",
+    "partners": [
+      "JE Dunn",
+      "Hensel Phelps"
+    ],
+    "scope": "campus expansion",
+    "capacities": [
+      {
+        "value": 1,
+        "unit": "GW",
+        "label": "Up to 1 GW scale",
+        "basis": "data-center capacity; basis not further specified",
+        "scope": "Meta says the site will grow to 1 GW; it does not identify this as current energized load."
+      }
+    ],
+    "expectedDates": "Completion date not disclosed.",
+    "status": "under construction",
+    "statusNote": "Meta said the project broke ground in 2025 and confirmed the 1 GW scale in March 2026.",
+    "sourceDate": "2026-03-26",
+    "sourceUrl": "https://datacenters.atmeta.com/2026/03/big-things-are-happening-el-paso/",
+    "statusSourceDate": "2026-03-26",
+    "statusSourceUrl": "https://datacenters.atmeta.com/2026/03/big-things-are-happening-el-paso/"
+  },
+  {
+    "id": "meta-sturgeon-county",
+    "name": "Sturgeon County Data Centre",
+    "location": "Sturgeon County, Alberta, Canada",
+    "country": "Canada",
+    "owner": "Meta",
+    "partners": [
+      "Clark Builders",
+      "PCL Construction",
+      "SLB",
+      "Greenlight Limited Partnership",
+      "AltaLink",
+      "Capital Power",
+      "Pembina Pipelines",
+      "Alberta Electric System Operator"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 1,
+        "unit": "GW",
+        "label": "1 GW data centre",
+        "basis": "data-centre capacity; basis not further specified",
+        "scope": "Announced campus figure; not an operating load."
+      }
+    ],
+    "expectedDates": "Construction and service dates not disclosed.",
+    "status": "announced",
+    "statusNote": "Meta announced the new campus on July 8, 2026; the cited announcement does not establish a construction start.",
+    "sourceDate": "2026-07-08",
+    "sourceUrl": "https://datacenters.atmeta.com/2026/07/hello-sturgeon-county/",
+    "statusSourceDate": "2026-07-08",
+    "statusSourceUrl": "https://datacenters.atmeta.com/2026/07/hello-sturgeon-county/"
+  },
+  {
+    "id": "meta-prometheus",
+    "name": "Prometheus",
+    "location": "New Albany, Ohio, United States",
+    "country": "United States",
+    "owner": "Meta",
+    "partners": [],
+    "scope": "AI cluster",
+    "capacities": [],
+    "expectedDates": "Operating; no campus MW/GW figure disclosed.",
+    "status": "operating",
+    "statusNote": "Meta said Prometheus trained its frontier models and supports 300 operational jobs. The campus broke ground in 2017.",
+    "sourceDate": "2026-10-19",
+    "sourceUrl": "https://datacenters.atmeta.com/2026/10/new-albany-where-ohios-community-spirit-meets-the-frontier-of-ai/",
+    "statusSourceDate": "2026-10-19",
+    "statusSourceUrl": "https://datacenters.atmeta.com/2026/10/new-albany-where-ohios-community-spirit-meets-the-frontier-of-ai/"
+  },
+  {
+    "id": "google-west-memphis",
+    "name": "West Memphis Data Center",
+    "location": "West Memphis, Arkansas, United States",
+    "country": "United States",
+    "owner": "Google",
+    "partners": [
+      "Entergy Arkansas (power and grid infrastructure)"
+    ],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Google's Arkansas investment runs through 2027; campus completion date not disclosed.",
+    "status": "under construction",
+    "statusNote": "A September 2026 Arkansas legislative meeting record reports Google said construction was underway. Google disclosed a $4B Arkansas investment, which includes the data center and other infrastructure; it is not a campus-only cost.",
+    "sourceDate": "2025-10-02",
+    "sourceUrl": "https://blog.google/company-news/inside-google/company-announcements/google-american-innovation-arkansas/",
+    "statusSourceDate": "2026-09-15",
+    "statusSourceUrl": "https://arkleg.state.ar.us/Home/FTPDocument?path=%2FAssembly%2FMeeting+Attachments%2F510%2F28051%2FEXHIBIT+B+-+Meeting+Minutes+09-15-2026.pdf"
+  },
+  {
+    "id": "google-wilbarger",
+    "name": "Wilbarger County Data Center",
+    "location": "Wilbarger County, Texas, United States",
+    "country": "United States",
+    "owner": "Google",
+    "partners": [
+      "AES (co-located clean power development)"
+    ],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Not disclosed.",
+    "status": "under construction",
+    "statusNote": "Google's February 2026 update explicitly described the new data center as under construction; the 7,800 MW figure on that page is contracted Texas grid generation and capacity, not this campus.",
+    "sourceDate": "2026-02-24",
+    "sourceUrl": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/data-center-wilbarger-county/",
+    "statusSourceDate": "2026-02-24",
+    "statusSourceUrl": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/data-center-wilbarger-county/"
+  },
+  {
+    "id": "google-jackson-county",
+    "name": "Jackson County Campus Expansion",
+    "location": "Jackson County, Alabama, United States",
+    "country": "United States",
+    "owner": "Google",
+    "partners": [
+      "Tennessee Valley Authority (regional energy partnership)"
+    ],
+    "scope": "campus expansion",
+    "capacities": [],
+    "expectedDates": "Investment window: 2026–2027; additional capacity commissioning dates not disclosed.",
+    "status": "announced",
+    "statusNote": "Google announced a $1.5B expansion investment. The existing campus has operated since 2019; the disclosed dollar figure is investment, not added MW.",
+    "sourceDate": "2026-06-15",
+    "sourceUrl": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/alabama-investment-june-2026/",
+    "statusSourceDate": "2026-06-15",
+    "statusSourceUrl": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/alabama-investment-june-2026/"
+  },
+  {
+    "id": "google-wyoming",
+    "name": "Laramie County Data Center",
+    "location": "Southeast Wyoming / Laramie County, United States",
+    "country": "United States",
+    "owner": "Google",
+    "partners": [
+      "Crusoe (pre-development)",
+      "Tallgrass Energy",
+      "Black Hills Energy",
+      "American Electric Power",
+      "Related Digital",
+      "Bloom Energy"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 702,
+        "unit": "MW",
+        "label": "702 MW fuel-cell power development",
+        "basis": "associated energy generation, not data-center IT load",
+        "scope": "Power supply plan; Google has not disclosed campus IT capacity."
+      }
+    ],
+    "expectedDates": "Construction and operations dates not disclosed.",
+    "status": "permitted",
+    "statusNote": "Google announced the project November 5, 2026. Crusoe's November 6 update said governmental approvals and pre-construction work were complete. The 702 MW figure is a planned fuel-cell development, not campus IT load.",
+    "sourceDate": "2026-11-05",
+    "sourceUrl": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/wyoming-data-center/",
+    "statusSourceDate": "2026-11-06",
+    "statusSourceUrl": "https://www.crusoe.ai/resources/newsroom/crusoe-wyoming-data-center-campus-update"
+  },
+  {
+    "id": "google-armstrong-county",
+    "name": "Armstrong County AI Data Center",
+    "location": "Armstrong County, near Amarillo, Texas, United States",
+    "country": "United States",
+    "owner": "Google",
+    "partners": [
+      "Crusoe (developer)",
+      "Serena (adjacent Goodnight wind projects)"
+    ],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Not disclosed.",
+    "status": "under construction",
+    "statusNote": "Crusoe identified itself as developer of Google's campus under construction. Adjacent 265.5 MW wind projects are energy supply and are not campus capacity.",
+    "sourceDate": "2025-11-14",
+    "sourceUrl": "https://blog.google/company-news/inside-google/company-announcements/google-american-innovation-texas/",
+    "statusSourceDate": "2026-09-28",
+    "statusSourceUrl": "https://www.crusoe.ai/resources/newsroom/crusoe-developing-data-center-campus-in-armstrong-county-texas"
+  },
+  {
+    "id": "google-haskell-county",
+    "name": "Haskell County Data Center Campus",
+    "location": "Haskell County, Texas, United States",
+    "country": "United States",
+    "owner": "Google",
+    "partners": [
+      "Energy project partner not named in the campus announcement"
+    ],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Google's Texas investment program runs through 2027; campus completion date not disclosed.",
+    "status": "announced",
+    "statusNote": "Google named a new Haskell County campus in its 2025 Texas investment plan and said it would be built alongside solar and battery storage. Later sources do not allocate the statewide 6,200 MW energy figure to this site.",
+    "sourceDate": "2025-11-14",
+    "sourceUrl": "https://blog.google/company-news/inside-google/company-announcements/google-american-innovation-texas/",
+    "statusSourceDate": "2025-11-14",
+    "statusSourceUrl": "https://blog.google/company-news/inside-google/company-announcements/google-american-innovation-texas/"
+  },
+  {
+    "id": "google-meitner",
+    "name": "Meitner Energy Center Data Center",
+    "location": "Gray and Roberts Counties, Texas, United States",
+    "country": "United States",
+    "owner": "Google",
+    "partners": [
+      "Intersect"
+    ],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Not disclosed.",
+    "status": "announced",
+    "statusNote": "Google and Intersect announced an energy center that includes a co-located data center; no site-level MW figure or construction-start date was disclosed in the announcement.",
+    "sourceDate": "2026-06-04",
+    "sourceUrl": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/meitner-energy-center/",
+    "statusSourceDate": "2026-06-04",
+    "statusSourceUrl": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/meitner-energy-center/"
+  },
+  {
+    "id": "google-visakhapatnam",
+    "name": "Visakhapatnam AI Hub",
+    "location": "Visakhapatnam, Andhra Pradesh, India",
+    "country": "India",
+    "owner": "Google",
+    "partners": [
+      "AdaniConnex",
+      "Airtel",
+      "Government of India"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": null,
+        "unit": "GW",
+        "label": "Gigawatt-scale compute capacity",
+        "basis": "compute capacity",
+        "scope": "Exact GW value and site power/IT load not disclosed."
+      }
+    ],
+    "expectedDates": "Investment program: 2026–2030; campus service date not disclosed.",
+    "status": "announced",
+    "statusNote": "Google announced a gigawatt-scale compute campus as part of a wider AI hub. The wider $15B investment also covers energy, subsea cable and other infrastructure; it is not a campus-only amount.",
+    "sourceDate": "2025-10-14",
+    "sourceUrl": "https://blog.google/intl/en-in/company-news/our-first-ai-hub-in-india-powered-by-a-15-billion-investment/",
+    "statusSourceDate": "2025-10-14",
+    "statusSourceUrl": "https://blog.google/intl/en-in/company-news/our-first-ai-hub-in-india-powered-by-a-15-billion-investment/"
+  },
+  {
+    "id": "google-malaysia-expansion",
+    "name": "Malaysia New Campus Program",
+    "location": "Selangor and Negeri Sembilan, Malaysia; individual new sites not identified",
+    "country": "Malaysia",
+    "owner": "Google",
+    "partners": [],
+    "scope": "multi-campus program",
+    "capacities": [],
+    "expectedDates": "Construction-phase investment program: 2027–2028; campus-level commissioning dates not disclosed.",
+    "status": "announced",
+    "statusNote": "Google announced additional campuses in Selangor and Negeri Sembilan, but did not publish exact sites, campus count, or individual capacity. Its $15B commitment also covers energy, water and workforce initiatives.",
+    "sourceDate": "2026-11-04",
+    "sourceUrl": "https://blog.google/intl/en-my/company-news/inside-google/google-investment-malaysia-digital-infrastructure-november-2026/",
+    "statusSourceDate": "2026-11-04",
+    "statusSourceUrl": "https://blog.google/intl/en-my/company-news/inside-google/google-investment-malaysia-digital-infrastructure-november-2026/"
+  },
+  {
+    "id": "amazon-project-rainier",
+    "name": "Project Rainier",
+    "location": "Multi-site U.S. cluster; includes data centers in St. Joseph County, Indiana",
+    "country": "United States",
+    "owner": "Amazon Web Services",
+    "partners": [
+      "Anthropic (customer and compute partner)"
+    ],
+    "scope": "AI cluster",
+    "capacities": [
+      {
+        "value": 500000,
+        "unit": null,
+        "label": "Nearly 500,000 Trainium2 chips",
+        "basis": "accelerator count, not MW or IT load",
+        "scope": "Project Rainier cluster across multiple U.S. data centers."
+      }
+    ],
+    "expectedDates": "Operating since 2025; Amazon's page describes the cluster as fully operational.",
+    "status": "operating",
+    "statusNote": "Amazon reports nearly half a million Trainium2 chips and says the multi-site cluster is fully operational. It does not publish a project-level MW/GW figure.",
+    "sourceDate": "2025-06-24",
+    "sourceUrl": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster",
+    "statusSourceDate": "2025-06-24",
+    "statusSourceUrl": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster"
+  },
+  {
+    "id": "amazon-northern-indiana",
+    "name": "Northern Indiana Multi-Campus Expansion",
+    "location": "Northern Indiana, United States; individual new campus sites not named",
+    "country": "United States",
+    "owner": "Amazon Web Services",
+    "partners": [],
+    "scope": "multi-campus program",
+    "capacities": [
+      {
+        "value": 2.4,
+        "unit": "GW",
+        "label": "2.4 GW regional data-center capacity",
+        "basis": "regional capacity across new data centers",
+        "scope": "Regional project total; not a single campus and not allocated among sites."
+      }
+    ],
+    "expectedDates": "Not disclosed.",
+    "status": "announced",
+    "statusNote": "Amazon's $15B investment announcement says the regional project adds 2.4 GW across new data centers. It does not identify each campus or allocate capacity by site.",
+    "sourceDate": "2025-11-24",
+    "sourceUrl": "https://www.aboutamazon.com/news/company-news/amazon-15-billion-indiana-data-centers",
+    "statusSourceDate": "2025-11-24",
+    "statusSourceUrl": "https://www.aboutamazon.com/news/company-news/amazon-15-billion-indiana-data-centers"
+  },
+  {
+    "id": "crusoe-oracle-abilene",
+    "name": "Abilene AI Data Center / Stargate I",
+    "location": "Lancium Clean Campus, Abilene, Texas, United States",
+    "country": "United States",
+    "owner": "Ownership not specified in the cited campus disclosure; Crusoe is developer/operator",
+    "partners": [
+      "Oracle Cloud Infrastructure (tenant)",
+      "OpenAI (AI infrastructure sponsor)",
+      "Lancium"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 1.2,
+        "unit": "GW",
+        "label": "1.2 GW total campus power capacity",
+        "basis": "campus power capacity",
+        "scope": "Eight-building campus; first two buildings operational and six under construction as of June 2026."
+      }
+    ],
+    "expectedDates": "Crusoe expected the second phase to reach completion by the end of 2026; no later campus completion date was disclosed.",
+    "status": "under construction",
+    "statusNote": "Crusoe's June 2026 update says the first two buildings are operational and the remaining six are under construction. Oracle said in November the campus was nearly complete; this status describes the overall campus, not every phase.",
+    "sourceDate": "2025-03-18",
+    "sourceUrl": "https://www.crusoe.ai/resources/newsroom/crusoe-expands-ai-data-center-campus-in-abilene-to-1-2-gigawatts",
+    "statusSourceDate": "2026-11-20",
+    "statusSourceUrl": "https://www.oracle.com/news/announcement/oracle-statement-2026-11-20/"
+  },
+  {
+    "id": "crusoe-microsoft-abilene",
+    "name": "Abilene Microsoft AI Factory Campus",
+    "location": "Adjacent to Crusoe's existing Abilene campus, Texas, United States",
+    "country": "United States",
+    "owner": "Ownership not specified; Crusoe develops the campus for Microsoft",
+    "partners": [
+      "Microsoft (AI infrastructure customer)",
+      "Crusoe",
+      "Lancium"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 900,
+        "unit": "MW",
+        "label": "900 MW new campus power capacity",
+        "basis": "new campus power capacity",
+        "scope": "Crusoe's 2026 campus announcement."
+      },
+      {
+        "value": 336,
+        "unit": "MW",
+        "label": "336 MW critical IT load per building",
+        "basis": "critical IT load per building",
+        "scope": "Two buildings; the source does not state that this is the total campus IT load."
+      }
+    ],
+    "expectedDates": "First building expected to be energized in mid-2027.",
+    "status": "under construction",
+    "statusNote": "Crusoe said it broke ground on the 900 MW campus and that land clearing/site preparation had begun. Its 900 MW onsite generation figure and 336 MW per-building critical IT load are different measures.",
+    "sourceDate": "2026-03-27",
+    "sourceUrl": "https://www.crusoe.ai/resources/newsroom/crusoe-announces-new-900-mw-ai-factory-campus-in-abilene-texas-to-support-microsoft-ai-infrastructure",
+    "statusSourceDate": "2026-06-09",
+    "statusSourceUrl": "https://www.crusoe.ai/resources/newsroom/crusoes-contracted-ai-infrastructure-capacity-approaches-5-gigawatts-across-data-centers-and-cloud"
+  },
+  {
+    "id": "oracle-shackelford",
+    "name": "Shackelford County AI Data Center",
+    "location": "Shackelford County, Texas, United States",
+    "country": "United States",
+    "owner": "Oracle (campus developer); property ownership not specified in cited update",
+    "partners": [
+      "OpenAI",
+      "NVIDIA (systems supplier)"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": null,
+        "unit": "GW",
+        "label": "Gigawatt-scale; exact figure not disclosed",
+        "basis": "qualitative campus scale",
+        "scope": "Oracle describes it as its next gigawatt-scale campus; do not read this as an exact 1 GW figure."
+      }
+    ],
+    "expectedDates": "Oracle said NVIDIA Vera Rubin rack handover was on track for the weeks after November 20, 2026; site operations date not disclosed.",
+    "status": "permitted",
+    "statusNote": "Oracle said on November 20, 2026 that the campus was fully permitted. Rack handover timing is not the same as the campus being energized or operational.",
+    "sourceDate": "2026-01-26",
+    "sourceUrl": "https://www.oracle.com/news/announcement/blog/oracle-ai-infrastructure-in-2026-and-our-commitment-to-local-communities-2026-01-26/",
+    "statusSourceDate": "2026-11-20",
+    "statusSourceUrl": "https://www.oracle.com/news/announcement/oracle-statement-2026-11-20/"
+  },
+  {
+    "id": "oracle-dona-ana",
+    "name": "Project Jupiter",
+    "location": "Doña Ana County, New Mexico, United States",
+    "country": "United States",
+    "owner": "Data-center campus owner/operator not identified in Oracle's cited statement",
+    "partners": [
+      "Oracle",
+      "OpenAI",
+      "BorderPlex Digital Assets",
+      "Bloom Energy"
+    ],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Not disclosed.",
+    "status": "under construction",
+    "statusNote": "Oracle said data-center buildings were under construction as of September 14, 2026, and distinguished them from a separate, adjacent microgrid and its permitting process. No campus MW figure was disclosed.",
+    "sourceDate": "2026-04-27",
+    "sourceUrl": "https://www.oracle.com/news/announcement/oracle-borderplex-and-bloom-energy-to-power-project-jupiter-with-fuel-cell-technology-2026-04-27/",
+    "statusSourceDate": "2026-09-14",
+    "statusSourceUrl": "https://www.oracle.com/news/announcement/project-jupiter-statement-on-construction-permitting-2026-09-14/"
+  },
+  {
+    "id": "vantage-lighthouse",
+    "name": "Lighthouse Data Center Campus",
+    "location": "Port Washington, Wisconsin, United States",
+    "country": "United States",
+    "owner": "Vantage Data Centers",
+    "partners": [
+      "Oracle (cloud infrastructure partner)",
+      "OpenAI (Stargate partner/customer)",
+      "Wisconsin Building Trades Council"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 902,
+        "unit": "MW",
+        "label": "902 MW total campus capacity",
+        "basis": "planned campus capacity; disclosed as the four-building campus total",
+        "scope": "Four data centers across 2.5 million square feet."
+      }
+    ],
+    "expectedDates": "Scheduled completion in 2028.",
+    "status": "announced",
+    "statusNote": "Vantage described Lighthouse as a development and said construction would begin soon; the available company source did not confirm a construction start, so the stage remains announced pending a stronger dated status disclosure.",
+    "sourceDate": "2026-03-30",
+    "sourceUrl": "https://blog.vantage-dc.com/2026/03/30/vantage-data-centers-and-partners-host-career-expo-in-port-washington-wisconsin-to-connect-local-talent-with-lighthouse-opportunities/",
+    "statusSourceDate": "2026-03-30",
+    "statusSourceUrl": "https://blog.vantage-dc.com/2026/03/30/vantage-data-centers-and-partners-host-career-expo-in-port-washington-wisconsin-to-connect-local-talent-with-lighthouse-opportunities/"
+  },
+  {
+    "id": "openai-saline",
+    "name": "The Barn / Stargate Michigan",
+    "location": "Saline, Michigan, United States",
+    "country": "United States",
+    "owner": "Property owner not specified; OpenAI is Stargate program sponsor",
+    "partners": [
+      "Oracle",
+      "Related Digital",
+      "Walbridge",
+      "Blackstone"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 1,
+        "unit": "GW",
+        "label": "1 GW campus",
+        "basis": "announced data-center campus capacity",
+        "scope": "OpenAI's campus announcement."
+      }
+    ],
+    "expectedDates": "Completion date not disclosed.",
+    "status": "under construction",
+    "statusNote": "OpenAI said it broke ground on The Barn on June 1, 2026.",
+    "sourceDate": "2026-06-01",
+    "sourceUrl": "https://openai.com/index/stargate-michigan-data-center/",
+    "statusSourceDate": "2026-06-01",
+    "statusSourceUrl": "https://openai.com/index/stargate-michigan-data-center/"
+  },
+  {
+    "id": "microsoft-mount-pleasant",
+    "name": "Fairwater Data Center",
+    "location": "Mount Pleasant, Wisconsin, United States",
+    "country": "United States",
+    "owner": "Microsoft",
+    "partners": [
+      "OpenAI (compute customer/partner)"
+    ],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "First facility fully operational in June 2026; second facility date not disclosed.",
+    "status": "operating",
+    "statusNote": "Microsoft says the first Fairwater facility is fully operational. It does not publish a site-specific MW/GW capacity in that update.",
+    "sourceDate": "2026-06-23",
+    "sourceUrl": "https://news.microsoft.com/source/2026/06/23/microsoft-completes-construction-on-first-datacenter-facility-in-mount-pleasant-wisconsin/",
+    "statusSourceDate": "2026-06-23",
+    "statusSourceUrl": "https://news.microsoft.com/source/2026/06/23/microsoft-completes-construction-on-first-datacenter-facility-in-mount-pleasant-wisconsin/"
+  },
+  {
+    "id": "openai-stargate-norway",
+    "name": "Stargate Norway",
+    "location": "Narvik, Norway",
+    "country": "Norway",
+    "owner": "Planned 50/50 Nscale–Aker joint venture",
+    "partners": [
+      "Nscale (design/build)",
+      "Aker",
+      "OpenAI (initial offtaker)",
+      "NVIDIA"
+    ],
+    "scope": "AI cluster",
+    "capacities": [
+      {
+        "value": 230,
+        "unit": "MW",
+        "label": "230 MW planned initial capacity",
+        "basis": "planned data-center capacity",
+        "scope": "Initial campus plan."
+      },
+      {
+        "value": 290,
+        "unit": "MW",
+        "label": "Additional 290 MW expansion ambition",
+        "basis": "future expansion ambition, not committed initial capacity",
+        "scope": "Kept separate from the initial 230 MW plan."
+      }
+    ],
+    "expectedDates": "Target to deliver 100,000 NVIDIA GPUs by end-2026; no confirmed current service date in the cited announcement.",
+    "status": "announced",
+    "statusNote": "OpenAI announced the project in July 2025. A January 2026 OpenAI policy document called it under development; no company source located for this review confirmed that construction had begun.",
+    "sourceDate": "2025-07-31",
+    "sourceUrl": "https://openai.com/index/introducing-stargate-norway/",
+    "statusSourceDate": "2026-01-20",
+    "statusSourceUrl": "https://cdn.openai.com/pdf/openai-eu-economic-blueprint-jan-2026.pdf"
+  },
+  {
+    "id": "openai-stargate-uae",
+    "name": "Stargate UAE",
+    "location": "Abu Dhabi, United Arab Emirates",
+    "country": "United Arab Emirates",
+    "owner": "Consortium ownership not disclosed; OpenAI program sponsor",
+    "partners": [
+      "G42",
+      "Oracle",
+      "NVIDIA",
+      "Cisco",
+      "SoftBank"
+    ],
+    "scope": "AI cluster",
+    "capacities": [
+      {
+        "value": 1,
+        "unit": "GW",
+        "label": "1 GW planned cluster",
+        "basis": "cluster capacity",
+        "scope": "Total announced Stargate UAE cluster."
+      },
+      {
+        "value": 200,
+        "unit": "MW",
+        "label": "200 MW initial phase target",
+        "basis": "expected first phase",
+        "scope": "OpenAI forecast this portion would go live in 2026; current completion not confirmed by the cited announcement."
+      }
+    ],
+    "expectedDates": "OpenAI forecast 200 MW to go live in 2026; no current operational confirmation in the cited first-party source.",
+    "status": "announced",
+    "statusNote": "This remains at announced status in the tracker because the source's 2026 target date has passed without a current first-party status update in the reviewed sources.",
+    "sourceDate": "2025-05-22",
+    "sourceUrl": "https://openai.com/index/introducing-stargate-uae/",
+    "statusSourceDate": "2025-05-22",
+    "statusSourceUrl": "https://openai.com/index/introducing-stargate-uae/"
+  },
+  {
+    "id": "xai-colossus",
+    "name": "Colossus",
+    "location": "South Memphis, Tennessee, United States",
+    "country": "United States",
+    "owner": "xAI / SpaceXSI",
+    "partners": [
+      "NVIDIA (accelerator platform)"
+    ],
+    "scope": "AI cluster",
+    "capacities": [
+      {
+        "value": 200000,
+        "unit": null,
+        "label": "200,000 NVIDIA H100 GPUs reported by February 2025",
+        "basis": "accelerator count, not MW or facility IT load",
+        "scope": "Interconnected compute cluster."
+      }
+    ],
+    "expectedDates": "Operating; xAI describes a longer-term 1 million GPU roadmap, not installed capacity.",
+    "status": "operating",
+    "statusNote": "xAI's site reports Colossus built in 122 days and doubled to 200,000 GPUs by February 2025. The 1 million GPU figure is a roadmap and is not shown as delivered capacity.",
+    "sourceDate": "2025-02",
+    "sourceUrl": "https://x.ai/colossus",
+    "statusSourceDate": "2025-02",
+    "statusSourceUrl": "https://x.ai/colossus"
+  },
+  {
+    "id": "xai-southaven",
+    "name": "MACROHARDRR / Southaven Data Center",
+    "location": "Southaven, Mississippi, United States",
+    "country": "United States",
+    "owner": "xAI / SpaceXSI",
+    "partners": [],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 1.2,
+        "unit": "GW",
+        "label": "1.2 GW permanent power plant",
+        "basis": "separate power-generation project, not data-center IT load",
+        "scope": "Power plant under construction to supply the Southaven facility."
+      }
+    ],
+    "expectedDates": "xAI expected data-center operations to begin in February 2026; later official xAI updates indicate the facility was being powered in July 2026.",
+    "status": "operating",
+    "statusNote": "xAI's July 30, 2026 update said temporary turbines currently powered its Southaven facility while a separate 1.2 GW permanent power plant was under construction. The governor's earlier 'nearly 2 GW' figure described xAI's company-wide compute after completion, not this campus.",
+    "sourceDate": "2026-01-08",
+    "sourceUrl": "https://governorreeves.ms.gov/tech-leader-xai-investing-more-than-20-billion-in-southaven/",
+    "statusSourceDate": "2026-07-30",
+    "statusSourceUrl": "https://x.ai/memphis/updates"
+  },
+  {
+    "id": "crusoe-childress",
+    "name": "Childress AI Data Center Campus",
+    "location": "Childress, Texas, United States",
+    "country": "United States",
+    "owner": "Lancium owns the campus land; Crusoe develops and operates the AI data center",
+    "partners": [
+      "Crusoe",
+      "Lancium"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 1,
+        "unit": "GW",
+        "label": "1.0 GW grid-connected capacity",
+        "basis": "announced campus capacity",
+        "scope": "Crusoe's July 2026 project announcement."
+      }
+    ],
+    "expectedDates": "Construction was forecast to begin in Q3 2026; the cited primary source does not confirm whether that milestone occurred.",
+    "status": "announced",
+    "statusNote": "Crusoe and Lancium announced the project and Q3 2026 construction target. Because the target quarter has passed and no later first-party start confirmation was found, the tracker retains announced status.",
+    "sourceDate": "2026-07-15",
+    "sourceUrl": "https://www.crusoe.ai/resources/newsroom/crusoe-and-lancium-announce-1-gigawatt-ai-data-center-campus-in-childress-texas",
+    "statusSourceDate": "2026-07-15",
+    "statusSourceUrl": "https://www.crusoe.ai/resources/newsroom/crusoe-and-lancium-announce-1-gigawatt-ai-data-center-campus-in-childress-texas"
+  },
+  {
+    "id": "google-lea-county",
+    "name": "Lea County Potential Data Center",
+    "location": "Lea County, New Mexico, United States",
+    "country": "United States",
+    "owner": "Google",
+    "partners": [],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Not disclosed; Google described the site as under exploration.",
+    "status": "announced",
+    "statusNote": "This is an exploratory location signal, not a committed campus. Google has not disclosed a specific site, MW, investment, permit, or construction schedule.",
+    "sourceDate": "2026-09-14",
+    "sourceUrl": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/lea-county-new-mexico/",
+    "statusSourceDate": "2026-09-14",
+    "statusSourceUrl": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/lea-county-new-mexico/"
+  },
+  {
+    "id": "aws-canton-campus",
+    "name": "Canton Data Center Campus",
+    "location": "Canton, Madison County, Mississippi, United States",
+    "country": "United States",
+    "owner": "Amazon Web Services",
+    "partners": [
+      "Entergy Mississippi",
+      "Madison County Economic Development Authority"
+    ],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Five buildings were operating by June 2026; AWS said it planned to at least double its presence at the campus, but gave no schedule for the additional buildings.",
+    "status": "operating",
+    "statusNote": "AWS told Mississippi Today that five buildings were operational at Canton and that it planned to at least double its presence. The campus capacity in MW/GW was not disclosed.",
+    "sourceDate": "2026-06-09",
+    "sourceUrl": "https://mississippitoday.org/2026/06/09/amazon-data-centers-mississippi/",
+    "statusSourceDate": "2026-06-09",
+    "statusSourceUrl": "https://mississippitoday.org/2026/06/09/amazon-data-centers-mississippi/"
+  },
+  {
+    "id": "aws-ridgeland-campus",
+    "name": "Ridgeland Data Center Campus",
+    "location": "Ridgeland, Madison County, Mississippi, United States",
+    "country": "United States",
+    "owner": "Amazon Web Services",
+    "partners": [
+      "Entergy Mississippi",
+      "Madison County Economic Development Authority"
+    ],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Not disclosed.",
+    "status": "under construction",
+    "statusNote": "An AWS spokesperson told Mississippi Today that the Ridgeland site was in the early stages of construction as of June 2026. No MW/GW figure was disclosed.",
+    "sourceDate": "2026-06-09",
+    "sourceUrl": "https://mississippitoday.org/2026/06/09/amazon-data-centers-mississippi/",
+    "statusSourceDate": "2026-06-09",
+    "statusSourceUrl": "https://mississippitoday.org/2026/06/09/amazon-data-centers-mississippi/"
+  },
+  {
+    "id": "aws-madison-expansion",
+    "name": "Madison County Data Center Expansion",
+    "location": "Madison County, Mississippi, United States; existing campuses, allocation not disclosed",
+    "country": "United States",
+    "owner": "Amazon Web Services",
+    "partners": [
+      "Entergy Mississippi",
+      "Madison County Economic Development Authority"
+    ],
+    "scope": "multi-campus program",
+    "capacities": [],
+    "expectedDates": "Schedule and allocation among campuses not disclosed.",
+    "status": "announced",
+    "statusNote": "Amazon announced an additional $11 billion planned investment in its Madison County operations in April 2026. This is a capital investment, not an MW/GW capacity disclosure, and is not allocated to individual campuses.",
+    "sourceDate": "2026-04-09",
+    "sourceUrl": "https://www.aboutamazon.com/news/company-news/amazon-25-billion-mississippi-data-centers",
+    "statusSourceDate": "2026-04-09",
+    "statusSourceUrl": "https://www.aboutamazon.com/news/company-news/amazon-25-billion-mississippi-data-centers"
+  },
+  {
+    "id": "aws-vicksburg-campus",
+    "name": "Warren County / Vicksburg Data Center Campus",
+    "location": "Warren County near Vicksburg, Mississippi, United States",
+    "country": "United States",
+    "owner": "Amazon Web Services",
+    "partners": [
+      "Entergy Mississippi",
+      "Warren County",
+      "Mississippi Development Authority"
+    ],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Construction was expected to begin in 2026; no campus energization or completion date disclosed.",
+    "status": "announced",
+    "statusNote": "Amazon announced the campus in November 2025. A June 2026 report quoting an AWS spokesperson placed it in site preparation and pre-construction, so this record does not label it under construction. No MW/GW disclosed.",
+    "sourceDate": "2025-11-19",
+    "sourceUrl": "https://www.aboutamazon.com/news/company-news/amazon-3-billion-mississippi-data-center-investment",
+    "statusSourceDate": "2026-06-09",
+    "statusSourceUrl": "https://mississippitoday.org/2026/06/09/amazon-data-centers-mississippi/"
+  },
+  {
+    "id": "aws-clinton-delphi",
+    "name": "Clinton Former Delphi Plant Data Center",
+    "location": "Clinton, Hinds County, Mississippi, United States",
+    "country": "United States",
+    "owner": "Amazon Web Services",
+    "partners": [
+      "City of Clinton",
+      "Hinds County Economic Development Authority",
+      "Alston Construction"
+    ],
+    "scope": "campus expansion",
+    "capacities": [],
+    "expectedDates": "No building completion or energization date disclosed.",
+    "status": "announced",
+    "statusNote": "Amazon plans to retrofit the former Delphi manufacturing plant. A June 2026 report quoting an AWS spokesperson described the project as site preparation and pre-construction. The announced $1 billion is investment, not data-center capacity.",
+    "sourceDate": "2026-04-09",
+    "sourceUrl": "https://www.aboutamazon.com/news/company-news/amazon-25-billion-mississippi-data-centers",
+    "statusSourceDate": "2026-06-09",
+    "statusSourceUrl": "https://mississippitoday.org/2026/06/09/amazon-data-centers-mississippi/"
+  },
+  {
+    "id": "aws-georgia-campus-program",
+    "name": "Butts and Douglas County Data Center Program",
+    "location": "Butts and Douglas Counties, Georgia, United States; campus-level sites not allocated in the announcement",
+    "country": "United States",
+    "owner": "Amazon Web Services",
+    "partners": [
+      "Butts County",
+      "Douglas County",
+      "local development authorities"
+    ],
+    "scope": "multi-campus program",
+    "capacities": [],
+    "expectedDates": "Not disclosed.",
+    "status": "announced",
+    "statusNote": "AWS announced an estimated $11 billion infrastructure expansion supporting AI and cloud computing across Butts and Douglas counties. The investment amount is not MW/GW capacity, and the company did not allocate it to individual campuses.",
+    "sourceDate": "2025-01-07",
+    "sourceUrl": "https://www.aboutamazon.com/news/aws/aws-investment-georgia-ai-cloud-infrastructure",
+    "statusSourceDate": "2025-01-07",
+    "statusSourceUrl": "https://www.aboutamazon.com/news/aws/aws-investment-georgia-ai-cloud-infrastructure"
+  },
+  {
+    "id": "aws-pa-salem-township",
+    "name": "Salem Township Innovation Campus",
+    "location": "Salem Township, Luzerne County, Pennsylvania, United States",
+    "country": "United States",
+    "owner": "Amazon Web Services (project sponsor; asset ownership not disclosed)",
+    "partners": [],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Not disclosed.",
+    "status": "announced",
+    "statusNote": "Amazon named Salem Township as one of the first two Pennsylvania communities selected for future AI and cloud data-center campuses. No MW/GW or construction schedule was disclosed; the $20 billion figure applies to the statewide program.",
+    "sourceDate": "2025-06-09",
+    "sourceUrl": "https://www.aboutamazon.com/news/aws/amazon-pennsylvania-investment-cloud-infrastructure-ai-innovation",
+    "statusSourceDate": "2025-06-09",
+    "statusSourceUrl": "https://www.aboutamazon.com/news/aws/amazon-pennsylvania-investment-cloud-infrastructure-ai-innovation"
+  },
+  {
+    "id": "aws-pa-falls-township",
+    "name": "Falls Township Innovation Campus",
+    "location": "Falls Township, Bucks County, Pennsylvania, United States",
+    "country": "United States",
+    "owner": "Amazon Web Services (project sponsor; asset ownership not disclosed)",
+    "partners": [],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Not disclosed.",
+    "status": "announced",
+    "statusNote": "Amazon named Falls Township as one of the first two Pennsylvania communities selected for future AI and cloud data-center campuses. No MW/GW or construction schedule was disclosed; the $20 billion figure applies to the statewide program.",
+    "sourceDate": "2025-06-09",
+    "sourceUrl": "https://www.aboutamazon.com/news/aws/amazon-pennsylvania-investment-cloud-infrastructure-ai-innovation",
+    "statusSourceDate": "2025-06-09",
+    "statusSourceUrl": "https://www.aboutamazon.com/news/aws/amazon-pennsylvania-investment-cloud-infrastructure-ai-innovation"
+  },
+  {
+    "id": "aws-north-carolina-richmond",
+    "name": "Richmond County Data Center Campus",
+    "location": "Richmond County, North Carolina, United States",
+    "country": "United States",
+    "owner": "Amazon Web Services",
+    "partners": [
+      "Richmond County",
+      "North Carolina state and local partners"
+    ],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Not disclosed.",
+    "status": "under construction",
+    "statusNote": "Amazon ceremonially broke ground on the campus on October 30, 2025. The $10 billion is statewide planned investment, not a site-level MW/GW figure.",
+    "sourceDate": "2025-06-04",
+    "sourceUrl": "https://www.aboutamazon.com/news/aws/aws-investment-north-carolina-ai-cloud-infrastructure",
+    "statusSourceDate": "2025-10-30",
+    "statusSourceUrl": "https://www.aboutamazon.com/news/aws/amazon-data-centers-locations-news?p=amazon-breaks-ground-on-10-billion-data-center-project-in-north-carolina"
+  },
+  {
+    "id": "aws-louisiana-campus-program",
+    "name": "Northwest Louisiana Data Center Campus Program",
+    "location": "Caddo and Bossier Parishes, Louisiana, United States; third planned campus in Shreveport, individual site allocation not fully disclosed",
+    "country": "United States",
+    "owner": "STACK Infrastructure (developer and owner of all three campuses); Amazon Web Services (tenant)",
+    "partners": [
+      "Amazon Web Services",
+      "Southwestern Electric Power Company (utility)"
+    ],
+    "scope": "multi-campus program",
+    "capacities": [],
+    "expectedDates": "No campus-specific completion or energization dates disclosed.",
+    "status": "announced",
+    "statusNote": "Amazon’s August 2026 update describes three planned campuses and an $18 billion regional investment. It names Caddo and Bossier Parishes and adds a third planned campus in Shreveport. The $18 billion is investment, not data-center capacity; no site-level MW/GW was disclosed.",
+    "sourceDate": "2026-08-18",
+    "sourceUrl": "https://www.aboutamazon.com/news/company-news/amazon-data-center-louisiana-new-jobs",
+    "statusSourceDate": "2026-08-18",
+    "statusSourceUrl": "https://www.aboutamazon.com/news/company-news/amazon-data-center-louisiana-new-jobs"
+  },
+  {
+    "id": "aws-pecos-county",
+    "name": "Pecos County Data Center Campus",
+    "location": "Pecos County, Texas, United States; exact site not disclosed",
+    "country": "United States",
+    "owner": "Amazon Web Services",
+    "partners": [],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Not disclosed.",
+    "status": "announced",
+    "statusNote": "Amazon described a planned campus powered by new on-site generation and designed for eventual grid connection. It did not disclose the campus MW/GW or an expected construction date.",
+    "sourceDate": "2026-08-10",
+    "sourceUrl": "https://www.aboutamazon.com/news/company-news/amazon-pecos-county-texas-data-center-clean-energy-jobs",
+    "statusSourceDate": "2026-08-10",
+    "statusSourceUrl": "https://www.aboutamazon.com/news/company-news/amazon-pecos-county-texas-data-center-clean-energy-jobs"
+  },
+  {
+    "id": "aws-wharton-county",
+    "name": "Wharton County Data Center Campus",
+    "location": "Outside Boling, about 10 miles southeast of Wharton, Texas, United States",
+    "country": "United States",
+    "owner": "Amazon Web Services",
+    "partners": [],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Site preparation underway as of September 11, 2026; no shell completion or energization date disclosed.",
+    "status": "under construction",
+    "statusNote": "Amazon said site preparation was underway for a plan of 13 buildings. The announcement did not disclose MW/GW; the 13-building count is not an IT-load measure.",
+    "sourceDate": "2026-09-11",
+    "sourceUrl": "https://www.aboutamazon.com/news/aws/amazon-data-centers-locations-news?p=from-volunteer-to-lead-ambassador-my-journey-with-the-boardman-food-pantry",
+    "statusSourceDate": "2026-09-11",
+    "statusSourceUrl": "https://www.aboutamazon.com/news/aws/amazon-data-centers-locations-news?p=from-volunteer-to-lead-ambassador-my-journey-with-the-boardman-food-pantry"
+  },
+  {
+    "id": "aws-somervell-county",
+    "name": "Glen Rose Data Center Campus",
+    "location": "Unincorporated Somervell County near Glen Rose, Texas, United States",
+    "country": "United States",
+    "owner": "Amazon Web Services (campus project); Vistra Corp. (landowner and power counterparty)",
+    "partners": [
+      "Vistra Corp. (site landowner and power provider)"
+    ],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Site preparation underway as of November 5, 2026; no energization date disclosed.",
+    "status": "under construction",
+    "statusNote": "Amazon said site preparation is underway. The campus is on Vistra-owned land beside Comanche Peak; Amazon will take electricity directly from the plant through dedicated lines. No campus MW/GW was disclosed.",
+    "sourceDate": "2026-11-05",
+    "sourceUrl": "https://press.aboutamazon.com/2026/11/our-responsible-approach-to-investing-in-somervell-county-texas",
+    "statusSourceDate": "2026-11-05",
+    "statusSourceUrl": "https://press.aboutamazon.com/2026/11/our-responsible-approach-to-investing-in-somervell-county-texas"
+  },
+  {
+    "id": "sk-southwestern-korea-aidc",
+    "name": "Southwestern Region AI Data Center",
+    "location": "Southwestern Region, South Korea; exact site not specified",
+    "country": "South Korea",
+    "owner": "SK Group (planned campus owner/operator not specified)",
+    "partners": [],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 1,
+        "unit": "GW",
+        "label": "1 GW planned AI data-center capacity",
+        "basis": "Planned regional campus capacity; not an operating load.",
+        "scope": "Part of SK Group’s nationwide 15 GW blueprint, which is planned to begin with an initial 5 GW; no site or phase allocation beyond the regional 1 GW statement.",
+        "sourceDate": "2026-06-30",
+        "sourceUrl": "https://news.skhynix.com/en/fact-06/"
+      }
+    ],
+    "expectedDates": "Not disclosed.",
+    "status": "announced",
+    "statusNote": "SK hynix reported SK Group’s plan for a 1 GW AI data center in the Southwestern Region. This is one regional project, not the 15 GW nationwide portfolio total; no exact site, construction schedule, or site-level operating owner was named.",
+    "sourceDate": "2026-06-30",
+    "sourceUrl": "https://news.skhynix.com/en/fact-06/",
+    "statusSourceDate": "2026-06-30",
+    "statusSourceUrl": "https://news.skhynix.com/en/fact-06/"
+  },
+  {
+    "id": "sk-chungcheong-korea-aidc",
+    "name": "Chungcheong Region AI Data Center",
+    "location": "Chungcheong Region, South Korea; exact site not specified",
+    "country": "South Korea",
+    "owner": "SK Group (planned campus owner/operator not specified)",
+    "partners": [],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 1,
+        "unit": "GW",
+        "label": "1 GW planned AI data-center capacity",
+        "basis": "Planned regional campus capacity; not an operating load.",
+        "scope": "Part of SK Group’s nationwide 15 GW blueprint, which is planned to begin with an initial 5 GW; no site or phase allocation beyond the regional 1 GW statement.",
+        "sourceDate": "2026-07-02",
+        "sourceUrl": "https://news.skhynix.com/en/fact-07/"
+      }
+    ],
+    "expectedDates": "Not disclosed.",
+    "status": "announced",
+    "statusNote": "SK hynix reported a planned 1 GW SK Group AI data center in the Chungcheong Region. The release separately describes SK hynix’s semiconductor investment in Cheongju; this data-center capacity belongs to the regional AI data-center plan, not a fab.",
+    "sourceDate": "2026-07-02",
+    "sourceUrl": "https://news.skhynix.com/en/fact-07/",
+    "statusSourceDate": "2026-07-02",
+    "statusSourceUrl": "https://news.skhynix.com/en/fact-07/"
+  },
+  {
+    "id": "softbank-milam-county",
+    "name": "Milam County AI Data Center",
+    "location": "Milam County, Texas, United States",
+    "country": "United States",
+    "owner": "SoftBank Group / Energy Global (powered-shell developer; asset ownership not disclosed)",
+    "partners": [
+      "OpenAI (15-year offtake agreement)"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 1.2,
+        "unit": "GW",
+        "label": "1.2 GW-scale project plan",
+        "basis": "Company-described project scale; source does not specify IT-load or gross-power basis.",
+        "scope": "Earlier project-scale disclosure; not directly comparable with the later IT-load figure.",
+        "sourceDate": "2026-11-12",
+        "sourceUrl": "https://group.softbank/en/ir/investors/management_policy"
+      },
+      {
+        "value": 753,
+        "unit": "MW",
+        "label": "753 MW-IT portfolio capacity",
+        "basis": "IT load, explicitly reported as MW-IT.",
+        "scope": "SoftBank Q2 FY2026 portfolio, as of September 30, 2026; do not add to the 1.2 GW-scale project figure.",
+        "sourceDate": "2026-11-10",
+        "sourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf"
+      }
+    ],
+    "expectedDates": "Not disclosed in the Q2 FY2026 portfolio.",
+    "status": "under construction",
+    "statusNote": "SoftBank’s November portfolio lists 753 MW-IT and a 15-year OpenAI contract. A newer company policy page also describes the project as 1.2 GW-scale without stating the measurement basis. Both disclosures are retained with their different scopes and must not be added together.",
+    "sourceDate": "2026-11-10",
+    "sourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf",
+    "statusSourceDate": "2026-11-10",
+    "statusSourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf"
+  },
+  {
+    "id": "softbank-ports-pike",
+    "name": "PORTS-Pike Technology Campus",
+    "location": "Piketon, Pike County, Ohio, United States",
+    "country": "United States",
+    "owner": "SoftBank Group / Energy Global (project sponsor); campus ownership structure not disclosed",
+    "partners": [
+      "SB Energy (development partner)",
+      "OpenAI (20-year offtaker)",
+      "NVIDIA (AI compute provider and credit support)",
+      "AEP Ohio (utility)",
+      "U.S. Department of Energy",
+      "U.S. Department of Commerce"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 10,
+        "unit": "GW",
+        "label": "10 GW-scale AI data-center project announced",
+        "basis": "Project-scale capacity; source does not specify IT-load or gross-power basis.",
+        "scope": "March 2026 public-private announcement; the same program separately cites 10 GW-scale power generation.",
+        "sourceDate": "2026-11-12",
+        "sourceUrl": "https://group.softbank/en/ir/investors/management_policy"
+      },
+      {
+        "value": 8,
+        "unit": "GW",
+        "label": "8.0 GW-IT secured under OpenAI contract",
+        "basis": "IT load; 20-year lease/offtake agreement.",
+        "scope": "SoftBank Q2 FY2026 portfolio as of September 30, 2026; more specific than the earlier 10 GW-scale project headline.",
+        "sourceDate": "2026-11-10",
+        "sourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf"
+      }
+    ],
+    "expectedDates": "SoftBank described the project as preparing for construction as of September 30, 2026; no energization date disclosed.",
+    "status": "announced",
+    "statusNote": "A separate March groundbreaking ceremony was held for the integrated PORTS site, but SoftBank’s latest project table still classifies the data-center project as preparing for construction. The 10 GW-scale generation program is separate from the 8 GW-IT data-center load. The dashboard therefore keeps the DC status at announced and displays the capacity disclosures with their source dates and bases.",
+    "sourceDate": "2026-11-10",
+    "sourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf",
+    "statusSourceDate": "2026-11-10",
+    "statusSourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf"
+  },
+  {
+    "id": "softbank-france-portfolio",
+    "name": "France AI Data Center Portfolio",
+    "location": "France; first phase names Dunkirk, Bosquel, and Bouchain in Hauts-de-France",
+    "country": "France",
+    "owner": "SoftBank Group with Energy Global and strategic partners",
+    "partners": [
+      "Energy Global",
+      "SB Energy",
+      "French state and local authorities"
+    ],
+    "scope": "multi-campus program",
+    "capacities": [
+      {
+        "value": 5,
+        "unit": "GW",
+        "label": "5 GW planned portfolio capacity",
+        "basis": "Gross power capacity; not IT load.",
+        "scope": "SoftBank’s nationwide France portfolio commitment; includes the first phase rather than adding to it.",
+        "sourceDate": "2026-11-10",
+        "sourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf"
+      },
+      {
+        "value": 3.1,
+        "unit": "GW",
+        "label": "3.1 GW first-phase target by 2031",
+        "basis": "Gross power capacity across multiple campuses.",
+        "scope": "First phase across named Hauts-de-France sites; site-level allocations are not fully disclosed.",
+        "sourceDate": "2026-05-31",
+        "sourceUrl": "https://group.softbank/en/news/press/20260531_0"
+      }
+    ],
+    "expectedDates": "First phase targets 3.1 GW across Hauts-de-France by 2031; timeline for the remaining portfolio not disclosed.",
+    "status": "announced",
+    "statusNote": "SoftBank’s November portfolio described French projects as in development and permitting. That does not establish that a site has received all permits. Capacity figures are gross power capacity and are portfolio totals, not IT load or site-level totals.",
+    "sourceDate": "2026-11-10",
+    "sourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf",
+    "statusSourceDate": "2026-11-10",
+    "statusSourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf"
+  },
+  {
+    "id": "softbank-dunkirk",
+    "name": "Dunkirk AI Data Center",
+    "location": "Dunkirk (Loon-Plage), Hauts-de-France, France",
+    "country": "France",
+    "owner": "SoftBank Group / Energy Global (development sponsor; campus ownership not disclosed)",
+    "partners": [
+      "SB Energy",
+      "Port of Dunkirk Authority and local stakeholders"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 1.3,
+        "unit": "GW",
+        "label": "1.3 GW planned capacity",
+        "basis": "Gross power capacity; not IT load.",
+        "scope": "Site-specific figure in SoftBank’s Q2 FY2026 presentation; part of the regional first-phase target.",
+        "sourceDate": "2026-11-10",
+        "sourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf"
+      }
+    ],
+    "expectedDates": "Included in the 3.1 GW regional target by 2031; no site-specific energization date disclosed.",
+    "status": "announced",
+    "statusNote": "The Q2 FY2026 presentation lists Dunkirk at 1.3 GW and as newly designated for French fast-track treatment. A designation accelerates coordination; it is not a construction-stage or operating status.",
+    "sourceDate": "2026-11-10",
+    "sourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf",
+    "statusSourceDate": "2026-11-10",
+    "statusSourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf"
+  },
+  {
+    "id": "softbank-bosquel",
+    "name": "Bosquel AI Data Center",
+    "location": "Bosquel, Somme, Hauts-de-France, France",
+    "country": "France",
+    "owner": "SoftBank-majority joint venture with Sesterce (developer/operator)",
+    "partners": [
+      "Sesterce (joint-venture partner and data-center operator)"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 1,
+        "unit": "GW",
+        "label": "1.0 GW planned capacity",
+        "basis": "Gross power capacity; not IT load.",
+        "scope": "Site-specific figure in SoftBank’s Q2 FY2026 presentation; part of the regional first-phase target.",
+        "sourceDate": "2026-11-10",
+        "sourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf"
+      }
+    ],
+    "expectedDates": "Included in the 3.1 GW regional target by 2031; no site-specific energization date disclosed.",
+    "status": "announced",
+    "statusNote": "SoftBank’s November presentation lists Bosquel at 1.0 GW and as designated for fast-track treatment. The designation is not a building permit or construction milestone.",
+    "sourceDate": "2026-11-10",
+    "sourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf",
+    "statusSourceDate": "2026-11-10",
+    "statusSourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf"
+  },
+  {
+    "id": "softbank-bouchain",
+    "name": "Bouchain AI Data Center",
+    "location": "Bouchain, Nord, Hauts-de-France, France",
+    "country": "France",
+    "owner": "SoftBank Group (project sponsor; campus ownership not disclosed)",
+    "partners": [
+      "EDF (site partner)"
+    ],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Included in the regional first-phase target of 3.1 GW by 2031; no site-specific completion or energization date disclosed.",
+    "status": "announced",
+    "statusNote": "SoftBank identified a data-center project at the Bouchain site with EDF. The site-level capacity is not disclosed; the 3.1 GW target is the aggregate across three regional projects and is not assigned to Bouchain.",
+    "sourceDate": "2026-05-31",
+    "sourceUrl": "https://group.softbank/en/news/press/20260531_0",
+    "statusSourceDate": "2026-05-31",
+    "statusSourceUrl": "https://group.softbank/en/news/press/20260531_0"
+  },
+  {
+    "id": "softbank-malaysia-ai-infrastructure",
+    "name": "Malaysia AI Infrastructure Program",
+    "location": "Sarawak, Malaysia; individual site(s) not announced",
+    "country": "Malaysia",
+    "owner": "SoftBank Group, Grab, and PETROS (development and investment framework; project ownership not finalized)",
+    "partners": [
+      "Grab",
+      "PETROS (Sarawak state-owned energy company)"
+    ],
+    "scope": "multi-campus program",
+    "capacities": [
+      {
+        "value": 5,
+        "unit": "GW",
+        "label": "5 GW+ long-term AI compute capacity target",
+        "basis": "AI compute capacity target; not identified as IT load or gross site power.",
+        "scope": "Long-term national infrastructure target; no single campus allocation disclosed.",
+        "sourceDate": "2026-11-10",
+        "sourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf"
+      }
+    ],
+    "expectedDates": "No campus schedule disclosed; planned investments are staged and subject to final terms, customer contracts, and development milestones.",
+    "status": "announced",
+    "statusNote": "The November investor presentation describes the Malaysia plan as AI infrastructure, with a long-term target of at least 5 GW of AI compute capacity. This is a country-program compute target, not campus IT-load or gross-power capacity.",
+    "sourceDate": "2026-11-10",
+    "sourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf",
+    "statusSourceDate": "2026-11-10",
+    "statusSourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf"
+  }
+]

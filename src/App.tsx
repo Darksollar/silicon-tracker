@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Globe2, List, PanelRight, Search } from 'lucide-react';
+import { BarChart3, BookOpen, Factory, Globe2, List, PanelRight, Search } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { AtlasCanvas } from './components/AtlasCanvas';
@@ -7,6 +7,8 @@ import { LocationPanel } from './components/LocationPanel';
 import { LocationList } from './components/LocationList';
 import { SearchDialog } from './components/SearchDialog';
 import { ResearchDesk } from './components/ResearchDesk';
+import { ProjectPipeline } from './components/ProjectPipeline';
+import { dataCenterProjects } from './data/pipeline';
 import { corporations, corporationFor, loadMetrics } from './data/corporations';
 import type { MetricSeries } from './data/research-schema';
 import { TraceRail } from './components/TraceRail';
@@ -14,7 +16,7 @@ import { layers, regions } from './data/catalog';
 import type { AtlasDataProvider, AtlasDataset, Facility, LayerId, Region, SupplyTrace } from './data/schema';
 import type { Camera, Projection } from './globe/renderer';
 
-type View = 'atlas' | 'locations' | 'research' | 'methodology';
+type View = 'atlas' | 'locations' | 'research' | 'pipeline' | 'methodology';
 
 interface Route {
   view: View;
@@ -29,8 +31,9 @@ interface Route {
 const pages = [
   { id: 'atlas', label: 'Atlas', icon: Globe2 },
   { id: 'locations', label: 'Assets', icon: List },
-  { id: 'research', label: 'Corporations', icon: BarChart3 },
-  { id: 'methodology', label: 'Methodology', icon: BookOpen },
+  { id: 'research', label: 'Companies', icon: BarChart3 },
+  { id: 'pipeline', label: 'Pipeline', icon: Factory },
+  { id: 'methodology', label: 'Method', icon: BookOpen },
 ] as const;
 
 const defaultSite = 'phoenix';
@@ -41,7 +44,7 @@ function readRoute(): Route {
   const view = parameters.get('view');
   const layer = layers.find(entry => entry.id === parameters.get('layer'));
   return {
-    view: view === 'locations' || view === 'methodology' || view === 'research' ? view : 'atlas',
+    view: view === 'locations' || view === 'methodology' || view === 'research' || view === 'pipeline' ? view : 'atlas',
     layer: layer?.id ?? null,
     site: parameters.has('site') ? parameters.get('site') || null : defaultSite,
     projection: parameters.get('projection') === 'flat' ? 'flat' : 'globe',
@@ -194,7 +197,7 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
 
   const detailPanel = inspector && <LocationPanel
     key={route.site ?? 'none'} site={selected} profile={selected ? dataset?.profiles[selected.id] : undefined}
-    stage={stage} related={linked} sites={byId} onSelect={site => selectSite(site, 'connection')}
+    stage={stage} related={linked} sites={byId} corporations={corporations} onSelect={site => selectSite(site, 'connection')}
     company={assetCompany} series={series?.filter(item => item.company === assetCompany?.id) ?? []}
     onCompany={openCompany} onClose={closeInspector} onBrowse={() => changeView('locations')}
   />;
@@ -228,6 +231,8 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
         ) : route.view === 'research' ? (
           <ResearchDesk company={company} series={series ?? []} pending={!series && !seriesError} error={seriesError}
             sites={sites} relationships={dataset.relationships} onCompany={openCompany} onAsset={site => selectSite(site, 'research')} />
+        ) : route.view === 'pipeline' ? (
+          <ProjectPipeline projects={dataCenterProjects} sites={sites} onAsset={site => selectSite(site, 'research')} />
         ) : route.view === 'methodology' ? (
           <section className="methodology">
             <h1>Atlas methodology</h1>
@@ -240,6 +245,10 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
             <p>Every numeric observation carries its evidence type, unit, scope, source publication or filing date, and source URL. Reported values come directly from an issuer or industry publisher; derived values include a calculation note and supporting filing; guidance is forward-looking; announced labels a company milestone statement; and estimate is reserved for external estimates. A source date is the document date, not the quarter being measured.</p>
             <h2>HBM disclosure timeline</h2>
             <p>The timeline records dated company statements about HBM samples, production status, and shipment ramps. Its entries are categorical milestones, not memory-unit output counts, shipment totals, or fab capacity. Targets and ramp plans remain labeled as guidance.</p>
+            <h2>Memory capacity and contract signals</h2>
+            <p>Memory entries distinguish reported capacity coverage, facility investment, product milestones, and customer commitments. A company-wide capacity or contract figure is explicitly marked as not HBM-specific when the source does not allocate it to HBM. Cash deposits are not treated as contract value, and announced fab investment is not presented as output capacity.</p>
+            <h2>Data-center project pipeline</h2>
+            <p>The pipeline tracks publicly identified projects and shows each source's latest supported stage: announced, permitted, under construction, energized, or operating. Multi-campus totals remain regional totals, separate power generation is not reported as IT load, and missing site-level capacity stays undisclosed. Stage dates are shown separately from announcement dates.</p>
             <h2>Reading the asset records</h2>
             <p>Inputs and outputs describe the activity. Named suppliers, customers, contracts and sites require separate evidence. Announced targets stay tagged as guidance. Photographs retain their location, date, and attribution.</p>
             <h2>Cartography and access</h2>

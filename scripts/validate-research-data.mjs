@@ -5,7 +5,11 @@ import { dirname, resolve } from 'node:path';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const series = JSON.parse(readFileSync(resolve(root, 'src/data/series.json'), 'utf8'));
 const hbmEvents = JSON.parse(readFileSync(resolve(root, 'src/data/hbm-disclosures.json'), 'utf8'));
+const memorySignals = JSON.parse(readFileSync(resolve(root, 'src/data/memory-signals.json'), 'utf8'));
+const projects = JSON.parse(readFileSync(resolve(root, 'src/data/data-center-projects.json'), 'utf8'));
 const evidenceTypes = new Set(['reported', 'derived', 'guidance', 'announced', 'estimate']);
+const projectStatuses = new Set(['announced', 'permitted', 'under construction', 'energized', 'operating']);
+const memorySignalKinds = new Set(['capacity_expansion', 'customer_commitment']);
 const errors = [];
 
 function validDate(value) {
@@ -20,6 +24,11 @@ function validUrl(value) {
   } catch {
     return false;
   }
+}
+
+function validSourceDate(value) {
+  if (validDate(value)) return true;
+  return typeof value === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
 }
 
 if (!Array.isArray(series) || !series.length) errors.push('Metric series data must be a non-empty array.');
@@ -65,9 +74,48 @@ for (const event of hbmEvents) {
   if (!event.companyName || !event.product || !event.scope || !event.milestoneWindow) errors.push(event.id + ' is missing its company, product, scope, or milestone window.');
 }
 
+if (!Array.isArray(memorySignals) || !memorySignals.length) errors.push('Memory signal data must be a non-empty array.');
+const signalIds = new Set();
+for (const signal of memorySignals) {
+  if (signalIds.has(signal.id)) errors.push('Duplicate memory signal id: ' + signal.id);
+  signalIds.add(signal.id);
+  if (!signal.companyId || !signal.companyName || !signal.headline) errors.push(signal.id + ' is missing its company or headline.');
+  if (!memorySignalKinds.has(signal.kind)) errors.push(signal.id + ' has an invalid memory signal kind.');
+  if (!evidenceTypes.has(signal.evidenceType)) errors.push(signal.id + ' has an invalid evidence type.');
+  if (!signal.period || !signal.scope || !signal.scopeLevel || !signal.productScope || !signal.summary) errors.push(signal.id + ' is missing period, scope, scope level, product scope, or summary.');
+  if (!['company-wide', 'facility', 'site-program', 'product-portfolio'].includes(signal.scopeLevel)) errors.push(signal.id + ' has an invalid scope level.');
+  if (typeof signal.hbmSpecific !== 'boolean') errors.push(signal.id + ' must explicitly state whether it is HBM-specific.');
+  if (!signal.hbmSpecific && !/not HBM|no HBM|HBM-specific|product-by-product allocation/i.test(signal.productScope)) {
+    errors.push(signal.id + ' is not HBM-specific but does not explain the product allocation limit.');
+  }
+  if (!validDate(signal.sourceDate) || !validUrl(signal.sourceUrl)) errors.push(signal.id + ' has an invalid source date or URL.');
+  if (signal.metric !== null && (!Number.isFinite(signal.metric?.value) || !signal.metric?.unit || signal.metric.value < 0)) {
+    errors.push(signal.id + ' has an invalid metric value or unit.');
+  }
+}
+
+if (!Array.isArray(projects) || !projects.length) errors.push('Data-center project data must be a non-empty array.');
+const projectIds = new Set();
+for (const project of projects) {
+  if (projectIds.has(project.id)) errors.push('Duplicate data-center project id: ' + project.id);
+  projectIds.add(project.id);
+  if (!project.name || !project.location || !project.country || !project.owner) errors.push(project.id + ' is missing a name, location, country, or owner/sponsor statement.');
+  if (!Array.isArray(project.partners) || !Array.isArray(project.capacities)) errors.push(project.id + ' must include partners and capacity arrays.');
+  if (!projectStatuses.has(project.status)) errors.push(project.id + ' has an invalid pipeline status.');
+  if (!project.expectedDates || !project.statusNote) errors.push(project.id + ' needs an expected-date disclosure and a status note.');
+  if (!validSourceDate(project.sourceDate) || !validSourceDate(project.statusSourceDate)) errors.push(project.id + ' has an invalid source date.');
+  if (!validUrl(project.sourceUrl) || !validUrl(project.statusSourceUrl)) errors.push(project.id + ' has an invalid project or status source URL.');
+  for (const capacity of project.capacities ?? []) {
+    if (!capacity.label || !capacity.basis || !capacity.scope) errors.push(project.id + ' has a capacity item missing its label, basis, or scope.');
+    if (capacity.value !== null && (!Number.isFinite(capacity.value) || capacity.value < 0)) errors.push(project.id + ' has an invalid disclosed capacity value.');
+    if (capacity.unit !== null && !['MW', 'GW'].includes(capacity.unit)) errors.push(project.id + ' has an unsupported capacity unit.');
+    if ((capacity.sourceDate || capacity.sourceUrl) && (!validSourceDate(capacity.sourceDate) || !validUrl(capacity.sourceUrl))) errors.push(project.id + ' has an invalid capacity-specific source or date.');
+  }
+}
+
 if (errors.length) {
   process.stderr.write(errors.slice(0, 40).join('\n') + '\n');
   process.exitCode = 1;
 } else {
-  process.stdout.write('Validated ' + series.length + ' series, ' + observationCount + ' observations (' + derivedCount + ' derived), and ' + hbmEvents.length + ' dated HBM milestones.\n');
+  process.stdout.write('Validated ' + series.length + ' series, ' + observationCount + ' observations (' + derivedCount + ' derived), ' + hbmEvents.length + ' HBM milestones, ' + memorySignals.length + ' memory signals, and ' + projects.length + ' data-center projects.\n');
 }
