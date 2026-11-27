@@ -6,6 +6,7 @@ import { corporationFor, corporations, researchAsOf } from '../data/corporations
 import { HbmTimeline } from './HbmTimeline';
 import { MemorySignals } from './MemorySignals';
 import { MetricChart } from './MetricChart';
+import { SpendingDisclosures } from './SpendingDisclosures';
 
 interface Props {
   company: Corporation;
@@ -76,6 +77,7 @@ export function ResearchDesk({ company, series, pending, error, sites, relations
             </section>}
           </div>
         </div>
+        <SpendingDisclosures companyId={company.id} />
         <HbmTimeline />
         <MemorySignals />
       </section>

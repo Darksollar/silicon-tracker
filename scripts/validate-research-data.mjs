@@ -7,6 +7,7 @@ const series = JSON.parse(readFileSync(resolve(root, 'src/data/series.json'), 'u
 const hbmEvents = JSON.parse(readFileSync(resolve(root, 'src/data/hbm-disclosures.json'), 'utf8'));
 const memorySignals = JSON.parse(readFileSync(resolve(root, 'src/data/memory-signals.json'), 'utf8'));
 const projects = JSON.parse(readFileSync(resolve(root, 'src/data/data-center-projects.json'), 'utf8'));
+const spendingDisclosures = JSON.parse(readFileSync(resolve(root, 'src/data/spending-disclosures.json'), 'utf8'));
 const evidenceTypes = new Set(['reported', 'derived', 'guidance', 'announced', 'estimate']);
 const projectStatuses = new Set(['announced', 'permitted', 'under construction', 'energized', 'operating']);
 const memorySignalKinds = new Set(['capacity_expansion', 'customer_commitment']);
@@ -111,6 +112,14 @@ for (const project of projects) {
     if (capacity.unit !== null && !['MW', 'GW'].includes(capacity.unit)) errors.push(project.id + ' has an unsupported capacity unit.');
     if ((capacity.sourceDate || capacity.sourceUrl) && (!validSourceDate(capacity.sourceDate) || !validUrl(capacity.sourceUrl))) errors.push(project.id + ' has an invalid capacity-specific source or date.');
   }
+}
+
+const spendingIds = new Set();
+for (const row of spendingDisclosures) {
+  if (!row.id || spendingIds.has(row.id)) errors.push('Missing or duplicate spending disclosure id: ' + row.id);
+  spendingIds.add(row.id);
+  if (!row.companyId || !['guidance', 'reported'].includes(row.type) || !row.period || !row.value || !row.unit || !row.scope || !row.note) errors.push(row.id + ' has incomplete spending disclosure fields.');
+  if (!validDate(row.sourceDate) || !validUrl(row.sourceUrl)) errors.push(row.id + ' has an invalid source date or URL.');
 }
 
 if (errors.length) {
