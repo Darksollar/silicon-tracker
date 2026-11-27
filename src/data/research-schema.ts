@@ -87,7 +87,7 @@ export interface SiteObservation {
   value: string;
   scope: string;
   period: string;
-  basis: 'Reported' | 'Reported agreement' | 'Management guidance' | 'Market estimate' | 'Undisclosed';
+  basis: 'Reported' | 'Reported agreement' | 'Management guidance' | 'Market estimate' | 'Target' | 'Undisclosed';
   detail: string;
   source?: Source;
 }
