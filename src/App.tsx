@@ -1,9 +1,8 @@
-import { BarChart3, BookOpen, Globe2, List, Network, PanelRight, Search } from 'lucide-react';
+import { BarChart3, BookOpen, Globe2, List, PanelRight, Search } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { AtlasCanvas } from './components/AtlasCanvas';
 import { AtlasLayers } from './components/AtlasLayers';
-import { ChainView } from './components/ChainView';
 import { LocationPanel } from './components/LocationPanel';
 import { LocationList } from './components/LocationList';
 import { SearchDialog } from './components/SearchDialog';
@@ -15,8 +14,7 @@ import { layers, regions } from './data/catalog';
 import type { AtlasDataProvider, AtlasDataset, Facility, LayerId, Region, SupplyTrace } from './data/schema';
 import type { Camera, Projection } from './globe/renderer';
 
-type View = 'atlas' | 'locations' | 'research' | 'chain' | 'methodology';
-type LinkMode = 'trace' | 'solid' | 'all';
+type View = 'atlas' | 'locations' | 'research' | 'methodology';
 
 interface Route {
   view: View;
@@ -25,14 +23,12 @@ interface Route {
   projection: Projection;
   trace: boolean;
   traceId: string;
-  links: LinkMode;
   company: string;
 }
 
 const pages = [
   { id: 'atlas', label: 'Atlas', icon: Globe2 },
   { id: 'locations', label: 'Assets', icon: List },
-  { id: 'chain', label: 'Chain', icon: Network },
   { id: 'research', label: 'Corporations', icon: BarChart3 },
   { id: 'methodology', label: 'Methodology', icon: BookOpen },
 ] as const;
@@ -45,13 +41,12 @@ function readRoute(): Route {
   const view = parameters.get('view');
   const layer = layers.find(entry => entry.id === parameters.get('layer'));
   return {
-    view: view === 'locations' || view === 'methodology' || view === 'research' || view === 'chain' ? view : 'atlas',
+    view: view === 'locations' || view === 'methodology' || view === 'research' ? view : 'atlas',
     layer: layer?.id ?? null,
     site: parameters.has('site') ? parameters.get('site') || null : defaultSite,
     projection: parameters.get('projection') === 'flat' ? 'flat' : 'globe',
     trace: parameters.get('trace') !== 'off',
     traceId: parameters.get('chain') || 'blackwell',
-    links: parameters.get('links') === 'solid' || parameters.get('links') === 'all' ? parameters.get('links') as LinkMode : 'trace',
     company: parameters.get('company') || 'tsmc',
   };
 }
@@ -63,7 +58,6 @@ function routeLink(route: Route) {
   if (route.site !== defaultSite) url.set('site', route.site ?? '');
   if (route.projection !== 'globe') url.set('projection', route.projection);
   if (!route.trace) url.set('trace', 'off');
-  if (route.links !== 'trace') url.set('links', route.links);
   if (route.view === 'research' && route.company !== 'tsmc') url.set('company', route.company);
   if (route.traceId !== 'blackwell') url.set('chain', route.traceId);
   return url.size ? '?' + url.toString() : window.location.pathname;
@@ -87,33 +81,15 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
   const linked = useMemo(() => dataset?.relationships.filter(edge => edge.from === route.site || edge.to === route.site) ?? [], [dataset, route.site]);
   const trace = dataset?.traces.find(item => item.id === route.traceId) ?? dataset?.traces[0];
   const stage = trace?.stages.find(item => (item.site ?? endOfLife) === route.site) ?? null;
-  const isSiteLink = (scope: string) => scope === 'Facility' || scope === 'Site' || scope === 'Cloud zone';
   const mapConnections = useMemo(() => {
-    if (route.layer || !dataset) return [];
-    let edges = dataset.relationships;
-    if (route.links === 'trace') {
-      if (!route.trace || !trace) return [];
-      const ids = new Set(trace.relationships);
-      edges = edges.filter(edge => ids.has(edge.id));
-    } else if (route.links === 'solid') {
-      edges = edges.filter(edge => isSiteLink(edge.scope));
-    }
-    const seen = new Set<string>();
-    return edges.flatMap(edge => {
+    if (!route.trace || route.layer || !trace || !dataset) return [];
+    const ids = new Set(trace.relationships);
+    return dataset.relationships.flatMap(edge => {
       const from = byId.get(edge.from);
       const to = byId.get(edge.to);
-      if (!from || !to) return [];
-      const contextual = !isSiteLink(edge.scope);
-      const key = edge.from + '|' + edge.to + '|' + contextual;
-      if (seen.has(key)) return [];
-      seen.add(key);
-      return [{ from: from.coordinates, to: to.coordinates, contextual }];
+      return ids.has(edge.id) && from && to ? [{ from: from.coordinates, to: to.coordinates, contextual: edge.scope === 'Company' }] : [];
     });
-  }, [dataset, route.trace, route.layer, route.links, trace, byId]);
-  const linkStats = useMemo(() => {
-    const solid = mapConnections.filter(item => !item.contextual).length;
-    return { solid, context: mapConnections.length - solid };
-  }, [mapConnections]);
+  }, [dataset, route.trace, route.layer, trace, byId]);
 
   useEffect(() => {
     let current = true;
@@ -193,13 +169,9 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
   function switchTrace(next: SupplyTrace) {
     const site = byId.get(next.mainSite);
     if (!site) return;
-    navigate({ ...route, view: 'atlas', layer: null, site: site.id, trace: true, traceId: next.id, links: 'trace' });
+    navigate({ ...route, view: 'atlas', layer: null, site: site.id, trace: true, traceId: next.id });
     setInspector(true);
     setFocus({ center: site.coordinates, zoom: 1.08 });
-  }
-
-  function setLinkMode(links: LinkMode) {
-    navigate({ ...route, links });
   }
 
   function explore(region: Region) {
@@ -222,7 +194,7 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
 
   const detailPanel = inspector && <LocationPanel
     key={route.site ?? 'none'} site={selected} profile={selected ? dataset?.profiles[selected.id] : undefined}
-    stage={stage} related={linked} sites={byId} corporations={corporations} onSelect={site => selectSite(site, 'connection')}
+    stage={stage} related={linked} sites={byId} onSelect={site => selectSite(site, 'connection')}
     company={assetCompany} series={series?.filter(item => item.company === assetCompany?.id) ?? []}
     onCompany={openCompany} onClose={closeInspector} onBrowse={() => changeView('locations')}
   />;
@@ -256,30 +228,22 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
         ) : route.view === 'research' ? (
           <ResearchDesk company={company} series={series ?? []} pending={!series && !seriesError} error={seriesError}
             sites={sites} relationships={dataset.relationships} onCompany={openCompany} onAsset={site => selectSite(site, 'research')} />
-        ) : route.view === 'chain' ? (
-          <ChainView facilities={sites} relationships={dataset.relationships} sites={byId} corporations={corporations} onSelect={site => selectSite(site, 'research')} onCompany={openCompany} />
         ) : route.view === 'methodology' ? (
           <section className="methodology">
             <h1>Atlas methodology</h1>
             <p>Silicon Tracker maps {sites.length} assets and {dataset.relationships.length} documented relationships. Asset coordinates indicate a site, a city, a cloud zone, or an organization’s reference point, as labeled in the inspector.</p>
-            <h2>From silicon to watt</h2>
+            <h2>From silicon to cloud</h2>
             {dataset.traces.map(item => <p key={item.id}><strong>{item.name}.</strong> {item.summary}</p>)}
-            <h2>Reading the chain</h2>
-            <p>The Chain view groups assets by stage and pairs them with a relationship ledger. Every link names its endpoints, disclosure scope and at least one source. A company-level link does not prove that a specific wafer, rack or megawatt moved between two pins. A facility-level link is stronger, and a cloud-zone link describes service availability rather than hardware provenance.</p>
             <h2>Reading the routes</h2>
-            <p>Solid lines denote a disclosure tied to a facility, site or cloud zone. Dashed lines show company or market context. The map can show the active trace, only site/zone links, or all documented links. The routes are great-circle connections between documented references. Each relationship names its scope, sources and remaining gaps.</p>
-            <h2>Evidence labels</h2>
-            <p>Reported figures come from a filing, earnings release or company statement. Reported agreements describe signed or announced deals, not recognized revenue. Management guidance is a forward-looking company target. Market estimates come from research firms, press reports or channel checks and are labeled as such. Undisclosed means the reviewed sources do not provide the measure.</p>
-            <h2>Source verification</h2>
-            <p>Each relationship carries a source tier. Primary means a filing, company release, regulator or company document. Secondary means reporting or research that is not the company’s own filing. Estimate means a market estimate, channel check or reported plan. Inferred means an explicit industry-structure inference rather than a disclosed contract. The Chain view displays and filters these tiers, and unverified links are not shown. A correction is recorded rather than hidden: the ASML–Intel High-NA link was moved from Arizona to Oregon after the primary release named Oregon.</p>
-            <h2>Reading corporate data</h2>
-            <p>Each series identifies its unit, period cadence, measurement and reporting scope. Physical shipments, systems sold, financials, utilization, backlog and capital spending are separate series. The tables link each observation to its original disclosure. Gaps remain visible when a quarter is missing. Quarterly comparisons use matching adjacent or year-earlier periods.</p>
+            <p>Solid lines denote a disclosure tied to a facility or cloud zone. Dashed lines show company relationships and packaging context. The routes are great-circle connections between documented references. Each relationship names its scope, sources and remaining gaps.</p>
+            <h2>Evidence labels and source dates</h2>
+            <p>Every numeric observation carries its evidence type, unit, scope, source publication or filing date, and source URL. Reported values come directly from an issuer or industry publisher; derived values include a calculation note and supporting filing; guidance is forward-looking; announced labels a company milestone statement; and estimate is reserved for external estimates. A source date is the document date, not the quarter being measured.</p>
+            <h2>HBM disclosure timeline</h2>
+            <p>The timeline records dated company statements about HBM samples, production status, and shipment ramps. Its entries are categorical milestones, not memory-unit output counts, shipment totals, or fab capacity. Targets and ramp plans remain labeled as guidance.</p>
             <h2>Reading the asset records</h2>
             <p>Inputs and outputs describe the activity. Named suppliers, customers, contracts and sites require separate evidence. Announced targets stay tagged as guidance. Photographs retain their location, date, and attribution.</p>
-            <h2>Power, packaging and logistics</h2>
-            <p>The current dataset adds upstream silicon wafers, photoresists, deposition, etch, inspection, lithography subsystems, ABF substrates, OSAT, optical networking, cooling, gas turbines and nuclear generation. It also tracks the constraints that now move the chain: CoWoS packaging, HBM4, wafer pricing, grid interconnection and turbine lead times. Contracted power, announced capacity and energized capacity are kept separate.</p>
             <h2>Cartography and access</h2>
-            <p>The globe uses an orthographic projection and the flat map uses an equirectangular projection. Both use <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth geography</a>. Use the asset directory to browse the full dataset without interacting with the map, or open Chain to read the evidence ledger.</p>
+            <p>The globe uses an orthographic projection and the flat map uses an equirectangular projection. Both use <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth geography</a>. Use the asset directory to browse the full dataset without interacting with the map.</p>
             <button className="button" onClick={() => changeView('locations')}>Browse assets</button>
           </section>
         ) : route.view === 'locations' ? (
@@ -306,20 +270,11 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
                   {regions.map(region => <option key={region.id} value={region.id}>{region.name}</option>)}
                 </select>
               </div>
-              {!route.layer && <div className="map-link-mode" role="group" aria-label="Map links">
-                <span>Links</span>
-                <button type="button" aria-pressed={route.links === 'trace'} onClick={() => setLinkMode('trace')}>Trace</button>
-                <button type="button" aria-pressed={route.links === 'solid'} onClick={() => setLinkMode('solid')} title="Only links tied to a facility, site, or cloud zone">Site/zone</button>
-                <button type="button" aria-pressed={route.links === 'all'} onClick={() => setLinkMode('all')} title="All documented links, including company context">All</button>
-              </div>}
-              {!route.layer && (route.links !== 'trace' || route.trace) && <div className="map-key">
-                <span><i /> Site or zone link <b>{linkStats.solid}</b></span>
-                <span><i /> Company or context <b>{linkStats.context}</b></span>
-              </div>}
+              {route.trace && !route.layer && <div className="map-key"><span><i /> Site or zone link</span><span><i /> Company or context</span></div>}
             </div>
             {!inspector && <button className="inspector-open button" id="open-inspector" onClick={() => setInspector(true)}><PanelRight size={17} /> Asset inspector</button>}
             {trace && <TraceRail trace={trace} traces={dataset.traces} onTrace={switchTrace} selected={route.site} active={route.trace && !route.layer}
-              onToggle={() => navigate({ ...route, links: 'trace', trace: !route.trace || !!route.layer, layer: null })}
+              onToggle={() => navigate({ ...route, trace: !route.trace || !!route.layer, layer: null })}
               onStage={openStage} sites={byId} />}
             {detailPanel}
           </div>

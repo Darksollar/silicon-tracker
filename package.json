@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "check": "tsc --noEmit",
-    "build": "tsc --noEmit && vite build"
+    "check": "node scripts/validate-research-data.mjs && tsc --noEmit",
+    "build": "node scripts/validate-research-data.mjs && tsc --noEmit && vite build"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.2.8",

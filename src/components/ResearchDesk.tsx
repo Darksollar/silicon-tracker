@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import type { Corporation, MetricSeries } from '../data/research-schema';
 import type { ChainRelationship, Facility } from '../data/schema';
 import { corporationFor, corporations, researchAsOf } from '../data/corporations';
+import { HbmTimeline } from './HbmTimeline';
 import { MetricChart } from './MetricChart';
 
 interface Props {
@@ -74,6 +75,7 @@ export function ResearchDesk({ company, series, pending, error, sites, relations
             </section>}
           </div>
         </div>
+        <HbmTimeline />
       </section>
     </div>
   );

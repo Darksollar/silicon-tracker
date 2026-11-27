@@ -1,10 +1,24 @@
 import { BarChart3, FileText } from 'lucide-react';
 import { useEffect, useId, useMemo, useState } from 'react';
-import type { MetricPoint, MetricSeries } from '../data/research-schema';
+import type { EvidenceType, MetricPoint, MetricSeries } from '../data/research-schema';
 
 const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 6 });
 export const amount = (value: number) => number.format(value);
 export const ordinal = (point: MetricPoint) => point.year * 4 + (point.quarter ?? 0);
+const evidenceLabels: Record<EvidenceType, string> = {
+  reported: 'Reported',
+  derived: 'Derived',
+  guidance: 'Guidance',
+  announced: 'Announced',
+  estimate: 'Estimate',
+};
+function EvidenceTag({ type }: { type: EvidenceType }) {
+  return <span className="evidence-badge" data-evidence-type={type}>{evidenceLabels[type]}</span>;
+}
+function sourceDateLabel(value: string) {
+  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(value + 'T00:00:00Z'));
+}
 export function period(point: MetricPoint, series: MetricSeries) {
   const year = (series.calendar === 'fiscal' ? 'FY' : '') + point.year;
   return point.quarter ? 'Q' + point.quarter + ' ' + year : year;
@@ -67,13 +81,17 @@ export function MetricChart({ series, compact = false }: { series: MetricSeries;
   return (
     <div className={compact ? 'metrics-chart is-compact' : 'metrics-chart'}>
       <div className="metric-heading">
-        <div><span className="metric-cadence">{series.kind} · {series.scope}</span><h2>{series.name}</h2></div>
+        <div><span className="metric-cadence">{series.kind} · {series.scope} · {series.unit}</span><h2>{series.name}</h2></div>
         {!compact && <div className="metric-range" role="group" aria-label="Chart range">
           {[{ years: 0, label: 'All history' }, { years: 3, label: '3 years' }, { years: 1, label: '1 year' }].map(option => <button key={option.years} aria-pressed={horizon === option.years} onClick={() => { setHorizon(option.years); setSelection(null); }}>{option.label}</button>)}
         </div>}
       </div>
       <div className="metric-readouts">
-        <div><span>{period(selected, series)}</span><strong>{amount(selected.value)} <small>{series.unit}</small></strong></div>
+        <div className="metric-current-readout">
+          <span>{period(selected, series)} <EvidenceTag type={selected.evidenceType} /></span>
+          <strong>{amount(selected.value)} <small>{selected.unit}</small></strong>
+          <small className="metric-readout-scope">{selected.scope}</small>
+        </div>
         {!compact && <><div><span>{series.cadence === 'quarterly' ? 'Quarter over quarter' : 'Year over year'}</span><strong>{change(selected.value, prior?.value, series.kind === 'Utilization' || series.kind === 'Revenue mix')}</strong></div>
           {series.cadence === 'quarterly' && <div><span>Year over year</span><strong>{change(selected.value, priorYear?.value, series.kind === 'Utilization' || series.kind === 'Revenue mix')}</strong></div>}</>}
       </div>
@@ -99,12 +117,18 @@ export function MetricChart({ series, compact = false }: { series: MetricSeries;
       </svg>
       <p className="metric-definition"><BarChart3 size={15} aria-hidden="true" />{series.definition}</p>
       {!compact && <details className="metric-table">
-        <summary>Reported values and source documents</summary>
+        <summary>Observations and source documents</summary>
         <div className="metric-table-scroll">
-          <table><thead><tr><th scope="col">Period</th><th scope="col">Value ({series.unit})</th><th scope="col">Disclosure</th></tr></thead>
+          <table><thead><tr><th scope="col">Period</th><th scope="col">Value ({series.unit})</th><th scope="col">Evidence</th><th scope="col">Source date</th><th scope="col">Disclosure</th></tr></thead>
             <tbody>{[...filtered].reverse().map(point => <tr key={ordinal(point)}>
               <th scope="row"><button onClick={() => setSelection(ordinal(point))} aria-pressed={point === selected}>{period(point, series)}</button></th>
-              <td>{amount(point.value)}</td><td><a href={point.source} target="_blank" rel="noreferrer"><FileText size={14} aria-hidden="true" /> Source</a>{point.comparisonSource && <a href={point.comparisonSource} target="_blank" rel="noreferrer">Prior YTD</a>}</td>
+              <td>{amount(point.value)} <small>{point.unit}</small></td>
+              <td><EvidenceTag type={point.evidenceType} /></td>
+              <td><time dateTime={point.sourceDate}>{sourceDateLabel(point.sourceDate)}</time></td>
+              <td>
+                <a href={point.sourceUrl} target="_blank" rel="noreferrer" title={point.scope}><FileText size={14} aria-hidden="true" /> Source</a>
+                {point.comparisonSourceUrl && <a href={point.comparisonSourceUrl} target="_blank" rel="noreferrer" title={point.derivationNote ?? 'Supporting input for the derived observation'}>Calculation input</a>}
+              </td>
             </tr>)}</tbody>
           </table>
         </div>
