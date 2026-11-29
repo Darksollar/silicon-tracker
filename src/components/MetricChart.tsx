@@ -62,10 +62,10 @@ export function MetricChart({ series, compact = false }: { series: MetricSeries;
   const peak = axisCeiling(Math.max(...filtered.map(point => point.value)));
   const width = compact ? 330 : narrow ? 470 : 880;
   const height = compact ? 128 : narrow ? 225 : 290;
-  const left = compact ? 40 : 56;
+  const left = compact ? 40 : 62;
   const top = 11;
   const bottom = height - 28;
-  const right = width - 21;
+  const right = width - (compact ? 21 : 39);
   const x = (point: MetricPoint) => left + (ordinal(point) - lastOrdinal) / span * (right - left);
   const y = (value: number) => bottom - (value / peak) * (bottom - top);
   const segments: MetricPoint[][] = [];
@@ -96,7 +96,7 @@ export function MetricChart({ series, compact = false }: { series: MetricSeries;
           {series.cadence === 'quarterly' && <div><span>Year over year</span><strong>{change(selected.value, priorYear?.value, series.kind === 'Utilization' || series.kind === 'Revenue mix')}</strong></div>}</>}
       </div>
       <svg className="metric-svg" viewBox={'0 0 ' + width + ' ' + height} role="img" aria-label={series.name + ' in ' + series.unit + ' from ' + period(filtered[0], series) + ' through ' + period(latest, series)}>
-        <defs><linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1"><stop stopColor="#5bded1" stopOpacity=".25" /><stop offset="1" stopColor="#5bded1" stopOpacity=".015" /></linearGradient></defs>
+        <defs><linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1"><stop stopColor="var(--accent)" stopOpacity=".26" /><stop offset="1" stopColor="var(--accent)" stopOpacity=".025" /></linearGradient></defs>
         {[0, .25, .5, .75, 1].map(tick => <g key={tick}>
           <line x1={left} y1={y(tick * peak)} x2={right} y2={y(tick * peak)} className="metric-grid" />
           <text x={left - 7} y={y(tick * peak) + 4} textAnchor="end">{amount(tick * peak)}</text>

@@ -32,7 +32,7 @@ function fillTexture(context: Canvas, width: number, height: number) {
     tile.height = 8;
     const surface = tile.getContext('2d');
     if (!surface) return;
-    surface.fillStyle = '#6af9ff45';
+    surface.fillStyle = '#b9e8ff28';
     surface.fillRect(0, 0, 1, 1);
     surface.fillRect(4, 4, 1, 1);
     pattern = context.createPattern(tile, 'repeat') ?? undefined;
@@ -85,13 +85,13 @@ const geoLabels: { label: string; position: Coordinates }[] = [
 
 function backdrop(context: Canvas, width: number, height: number, cx: number, cy: number, radius: number, globe: boolean) {
   const haze = context.createRadialGradient(cx, cy, radius * .16, cx, cy, Math.max(width, height) * .66);
-  haze.addColorStop(0, '#1d103b');
-  haze.addColorStop(.56, '#100e25');
-  haze.addColorStop(1, '#050610');
+  haze.addColorStop(0, '#172a43');
+  haze.addColorStop(.56, '#10192c');
+  haze.addColorStop(1, '#070c16');
   context.fillStyle = haze;
   context.fillRect(0, 0, width, height);
 
-  context.fillStyle = '#ad73ff47';
+  context.fillStyle = '#92b5dc2b';
   for (let y = 12; y < height; y += 24) {
     for (let x = 12; x < width; x += 24) context.fillRect(x, y, 1, 1);
   }
@@ -100,12 +100,12 @@ function backdrop(context: Canvas, width: number, height: number, cx: number, cy
   context.lineWidth = 1;
   [15, 37, 72].forEach((padding, index) => {
     context.beginPath();
-    context.strokeStyle = index === 0 ? '#9a57e563' : '#6147a34a';
+    context.strokeStyle = index === 0 ? '#6889b04f' : '#4f688b3c';
     context.arc(cx, cy, radius + padding, 0, Math.PI * 2);
     context.stroke();
   });
   context.beginPath();
-  context.strokeStyle = '#7354ad63';
+  context.strokeStyle = '#6c84aa37';
   context.setLineDash([3, 6]);
   context.moveTo(cx - radius - 130, cy);
   context.lineTo(cx + radius + 130, cy);
@@ -116,8 +116,8 @@ function backdrop(context: Canvas, width: number, height: number, cx: number, cy
   const segments = [
     { angle: -2.96, length: .34, color: '#65fbff', offset: 15 },
     { angle: -1.25, length: .25, color: '#cd6cff', offset: 37 },
-    { angle: -.42, length: .32, color: '#ff59bd', offset: 15 },
-    { angle: 1.02, length: .29, color: '#e5ff84', offset: 15 },
+    { angle: -.42, length: .32, color: '#e6a5e7', offset: 15 },
+    { angle: 1.02, length: .29, color: '#b2a8ec', offset: 15 },
   ];
   context.lineWidth = 2;
   for (const { angle, length, color, offset } of segments) {
@@ -128,7 +128,7 @@ function backdrop(context: Canvas, width: number, height: number, cx: number, cy
   }
   context.beginPath();
   context.lineWidth = 1;
-  context.strokeStyle = '#a292db78';
+  context.strokeStyle = '#8badd454';
   for (let tick = 0; tick < 72; tick++) {
     const angle = tick * Math.PI / 36;
     const offset = tick % 6 === 0 ? 25 : 20;
@@ -388,7 +388,7 @@ function renderMarkers(context: Canvas, hits: MarkerHit[], selected: string | nu
     context.stroke();
     context.beginPath();
     context.roundRect(bx, by, w, h, [2, 7, 2, 2]);
-    context.fillStyle = active ? '#11273b' : '#0e1729';
+    context.fillStyle = active ? '#19364b' : '#111b2c';
     context.fill();
     context.strokeStyle = active ? '#68e5fb' : '#556387';
     context.stroke();
@@ -480,22 +480,22 @@ export function drawAtlas(context: Canvas, frame: Frame, mode: Projection, camer
   context.clip();
 
   const water = context.createRadialGradient(cx - scale * .4, cy - scale * .46, scale * .03, cx, cy, scale * 1.28);
-  water.addColorStop(0, '#10283d');
-  water.addColorStop(.58, '#0b142c');
-  water.addColorStop(1, '#140e29');
+  water.addColorStop(0, '#19354b');
+  water.addColorStop(.58, '#111e32');
+  water.addColorStop(1, '#17192d');
   context.fillStyle = water;
   context.fillRect(0, 0, width, height);
 
   const terrain = context.createLinearGradient(cx - scale, cy - scale, cx + scale, cy + scale);
-  terrain.addColorStop(0, '#197284');
-  terrain.addColorStop(.43, '#174555');
+  terrain.addColorStop(0, '#327588');
+  terrain.addColorStop(.43, '#295366');
   terrain.addColorStop(.67, '#253052');
-  terrain.addColorStop(1, '#382353');
+  terrain.addColorStop(1, '#35334d');
   context.beginPath();
   path(geography.land);
   context.fillStyle = terrain;
   context.fill();
-  context.strokeStyle = '#6df6ffa3';
+  context.strokeStyle = '#a1ddea8c';
   context.lineWidth = .8;
   context.stroke();
 
@@ -506,14 +506,14 @@ export function drawAtlas(context: Canvas, frame: Frame, mode: Projection, camer
 
   context.beginPath();
   path(geography.borders);
-  context.strokeStyle = '#89d1ea5e';
+  context.strokeStyle = '#a9c8e35c';
   context.lineWidth = .72;
   context.stroke();
 
   context.beginPath();
   path(graticule);
   context.lineWidth = .55;
-  context.strokeStyle = '#66b8ed43';
+  context.strokeStyle = '#83a8d14d';
   context.stroke();
 
   if (globe) {
@@ -533,12 +533,12 @@ export function drawAtlas(context: Canvas, frame: Frame, mode: Projection, camer
     rim.addColorStop(0, '#7effff');
     rim.addColorStop(.35, '#4de9ff');
     rim.addColorStop(.66, '#a275ff');
-    rim.addColorStop(1, '#fb56c3');
+    rim.addColorStop(1, '#d689d5');
     context.strokeStyle = rim;
     context.shadowColor = '#7555ff';
     context.shadowBlur = 22;
     context.lineWidth = 5;
-    context.globalAlpha = .32;
+    context.globalAlpha = .24;
     context.stroke();
     context.globalAlpha = 1;
     context.lineWidth = 1.2;

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Factory, MapPin, Search } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Factory, MapPin, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import type { DataCenterProject, DataCenterProjectStatus } from '../data/research-schema';
 import type { Facility } from '../data/schema';
@@ -39,19 +39,21 @@ export function ProjectPipeline({ projects, sites, onAsset }: Props) {
   return (
     <section className="pipeline-page">
       <header className="pipeline-heading">
-        <div>
-          <p className="company-kicker"><Factory size={16} aria-hidden="true" /> AI infrastructure</p>
-          <h1>Data-center project pipeline</h1>
-          <p>Track publicly disclosed data-center projects from announcement through operation. Capacity figures retain the scope and measurement basis given by the source.</p>
+        <div className="pipeline-intro">
+          <div>
+            <p className="company-kicker"><Factory size={16} aria-hidden="true" /> AI infrastructure</p>
+            <h1>Data-center project pipeline</h1>
+            <p className="pipeline-description">Explore publicly disclosed projects by stage, sponsor, and capacity.</p>
+          </div>
+          <p className="pipeline-asof">Source review <time dateTime="2026-11-27">Nov 27, 2026</time></p>
         </div>
-        <span className="pipeline-asof">Source review · Nov 27, 2026</span>
+        <dl className="pipeline-summary" aria-label="Project pipeline summary">
+          <div><dt>Tracked projects</dt><dd>{projects.length}</dd></div>
+          <div><dt>Under construction</dt><dd>{counts['under construction']}</dd></div>
+          <div><dt>Operating</dt><dd>{counts.operating}</dd></div>
+          <div><dt>With capacity disclosures</dt><dd>{capacityDisclosures}</dd></div>
+        </dl>
       </header>
-      <div className="pipeline-summary" aria-label="Project pipeline summary">
-        <div><span>Tracked projects</span><strong>{projects.length}</strong></div>
-        <div><span>Under construction</span><strong>{counts['under construction']}</strong></div>
-        <div><span>Operating</span><strong>{counts.operating}</strong></div>
-        <div><span>Projects with capacity disclosures</span><strong>{capacityDisclosures}</strong></div>
-      </div>
       <div className="pipeline-controls">
         <label className="pipeline-search-field">
           <span>Search projects</span>
@@ -71,13 +73,9 @@ export function ProjectPipeline({ projects, sites, onAsset }: Props) {
                 <h2>{project.name}</h2>
                 <p className="pipeline-location"><MapPin size={16} aria-hidden="true" />{project.location}</p>
               </header>
-              <dl className="pipeline-meta">
-                <div><dt>Owner / sponsor</dt><dd>{project.owner}</dd></div>
-                <div><dt>Partners</dt><dd>{project.partners.length ? project.partners.join(' · ') : 'Not publicly named'}</dd></div>
-                <div className="pipeline-dates"><dt>Expected dates</dt><dd>{project.expectedDates}</dd></div>
-              </dl>
+              <dl className="pipeline-owner"><dt>Owner / sponsor</dt><dd>{project.owner}</dd></dl>
               <section className="pipeline-capacities" aria-label="Disclosed project capacity">
-                <h3>Disclosed capacity</h3>
+                <h3>Capacity disclosure</h3>
                 {project.capacities.length ? project.capacities.map((capacity, index) => (
                   <div className="pipeline-capacity" key={index}>
                     <strong>{capacity.label}</strong>
@@ -85,9 +83,16 @@ export function ProjectPipeline({ projects, sites, onAsset }: Props) {
                     <small>{capacity.scope}</small>
                     {capacity.sourceUrl && <a className="pipeline-capacity-source" href={capacity.sourceUrl} target="_blank" rel="noreferrer">Capacity source · {capacity.sourceDate ?? project.sourceDate} <ArrowUpRight size={12} aria-hidden="true" /></a>}
                   </div>
-                )) : <p className="pipeline-undisclosed">No site-level MW/GW disclosed in the linked project sources.</p>}
+                )) : <p className="pipeline-undisclosed">Site-level MW or GW unavailable in the reviewed sources.</p>}
               </section>
-              <p className="pipeline-status-note">{project.statusNote}</p>
+              <details className="pipeline-details">
+                <summary>Project details <ChevronDown size={16} aria-hidden="true" /></summary>
+                <dl className="pipeline-meta">
+                  <div><dt>Partners</dt><dd>{project.partners.length ? project.partners.join(' · ') : 'Not publicly named'}</dd></div>
+                  <div><dt>Expected dates</dt><dd>{project.expectedDates}</dd></div>
+                </dl>
+                <p className="pipeline-status-note">{project.statusNote}</p>
+              </details>
               <div className="pipeline-source-row">
                 <a href={project.sourceUrl} target="_blank" rel="noreferrer">Project source · {project.sourceDate} <ArrowUpRight size={13} aria-hidden="true" /></a>
                 {project.statusSourceUrl !== project.sourceUrl && <a href={project.statusSourceUrl} target="_blank" rel="noreferrer">Stage source · {project.statusSourceDate} <ArrowUpRight size={13} aria-hidden="true" /></a>}

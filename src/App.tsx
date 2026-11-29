@@ -301,27 +301,53 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
           <ProjectPipeline projects={dataCenterProjects} sites={sites} onAsset={site => selectSite(site, 'research')} />
         ) : route.view === 'methodology' ? (
           <section className="methodology">
-            <h1>Atlas methodology</h1>
-            <p>Silicon Tracker maps {sites.length} assets and {dataset.relationships.length} documented relationships. Asset coordinates indicate a site, a city, a cloud zone, or an organization’s reference point, as labeled in the inspector.</p>
-            <h2>From silicon to cloud</h2>
-            {dataset.traces.map(item => <p key={item.id}><strong>{item.name}.</strong> {item.summary}</p>)}
-            <h2>Reading the routes</h2>
-            <p>Choose a supply chain in the atlas to see its routes. Solid cyan lines mark disclosures tied to a facility, site or cloud zone. Dashed magenta lines show company, product or market context. Choose a mapped relationship to isolate its great-circle arc and identify both endpoints. The source behind each relationship explains what the evidence establishes about shipments or availability.</p>
-            <h2>Evidence labels and source dates</h2>
-            <p>Every numeric observation carries its evidence type, unit, scope, source publication or filing date, and source URL. Reported values come directly from an issuer or industry publisher; derived values include a calculation note and supporting filing; guidance is forward-looking; announced labels a company milestone statement; and estimate is reserved for external estimates. A source date is the document date, not the quarter being measured.</p>
-            <h2>Independent estimates</h2>
-            <p>Company research plots comparable observations from each outside publisher. Diamonds mark estimates of past periods, triangles mark forecasts, and capped bars show the range the publisher gave. An arrow marks a published lower bound. Switch observations to see the publication date and methodology. Forecast labels reflect what the publisher knew at the time.</p>
-            <h2>HBM disclosure timeline</h2>
-            <p>The timeline records dated company statements about HBM samples, production status, and shipment ramps. Its entries are categorical milestones, not memory-unit output counts, shipment totals, or fab capacity. Targets and ramp plans remain labeled as guidance.</p>
-            <h2>Memory capacity and contract signals</h2>
-            <p>Memory entries distinguish reported capacity coverage, facility investment, product milestones, and customer commitments. A company-wide capacity or contract figure is explicitly marked as not HBM-specific when the source does not allocate it to HBM. Cash deposits are not treated as contract value, and announced fab investment is not presented as output capacity.</p>
-            <h2>Data-center project pipeline</h2>
-            <p>The pipeline tracks publicly identified projects and shows each source's latest supported stage: announced, permitted, under construction, energized, or operating. Multi-campus totals remain regional totals, separate power generation is not reported as IT load, and missing site-level capacity stays undisclosed. Stage dates are shown separately from announcement dates.</p>
-            <h2>Reading the asset records</h2>
-            <p>Inputs and outputs describe the activity. Named suppliers, customers, contracts and sites require separate evidence. Announced targets stay tagged as guidance. Photographs retain their location, date, and attribution.</p>
-            <h2>Cartography and access</h2>
-            <p>The globe uses an orthographic projection and the flat map uses an equirectangular projection. Both use <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth geography</a>. Use the asset directory to browse the full dataset without interacting with the map.</p>
-            <button className="button" onClick={() => changeView('locations')}>Browse assets</button>
+            <header className="method-heading">
+              <div>
+                <h1>Atlas methodology</h1>
+                <p>Silicon Tracker maps {sites.length} assets and {dataset.relationships.length} documented relationships. Asset coordinates indicate a site, a city, a cloud zone, or an organization’s reference point, as labeled in the inspector.</p>
+              </div>
+              <button className="button" onClick={() => changeView('locations')}>Browse assets</button>
+            </header>
+            <div className="method-grid">
+              <section>
+                <h2>Reading the routes</h2>
+                <p>Choose a supply chain in the atlas to see its routes. Solid cyan lines mark disclosures tied to a facility, site or cloud zone. Dashed magenta lines show company, product or market context. Choose a mapped relationship to isolate its great-circle arc and identify both endpoints. The source behind each relationship explains what the evidence establishes about shipments or availability.</p>
+              </section>
+              <section>
+                <h2>Evidence labels and source dates</h2>
+                <p>Every numeric observation carries its evidence type, unit, scope, source publication or filing date, and source URL. Reported values come directly from an issuer or industry publisher; derived values include a calculation note and supporting filing; guidance is forward-looking; announced labels a company milestone statement; and estimate is reserved for external estimates. A source date is the document date, not the quarter being measured.</p>
+              </section>
+              <section>
+                <h2>Independent estimates</h2>
+                <p>Company research plots comparable observations from each outside publisher. Diamonds mark estimates of past periods, triangles mark forecasts, and capped bars show the range the publisher gave. An arrow marks a published lower bound. Switch observations to see the publication date and methodology. Forecast labels reflect what the publisher knew at the time.</p>
+              </section>
+              <section>
+                <h2>Data-center project pipeline</h2>
+                <p>The pipeline tracks publicly identified projects and shows each source's latest supported stage: announced, permitted, under construction, energized, or operating. Multi-campus totals remain regional totals, separate power generation is not reported as IT load, and missing site-level capacity stays undisclosed. Stage dates are shown separately from announcement dates.</p>
+              </section>
+              <section>
+                <h2>HBM disclosure timeline</h2>
+                <p>The timeline records dated company statements about HBM samples, production status, and shipment ramps. Its entries are categorical milestones, not memory-unit output counts, shipment totals, or fab capacity. Targets and ramp plans remain labeled as guidance.</p>
+              </section>
+              <section>
+                <h2>Memory capacity and contract signals</h2>
+                <p>Memory entries distinguish reported capacity coverage, facility investment, product milestones, and customer commitments. A company-wide capacity or contract figure is explicitly marked as not HBM-specific when the source does not allocate it to HBM. Cash deposits are not treated as contract value, and announced fab investment is not presented as output capacity.</p>
+              </section>
+              <section>
+                <h2>Reading the asset records</h2>
+                <p>Inputs and outputs describe the activity. Named suppliers, customers, contracts and sites require separate evidence. Announced targets stay tagged as guidance. Photographs retain their location, date, and attribution.</p>
+              </section>
+              <section>
+                <h2>Cartography and access</h2>
+                <p>The atlas uses an orthographic globe and an equirectangular flat map. The asset directory provides a list of the same locations. Both projections use <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth geography</a>.</p>
+              </section>
+            </div>
+            <section className="method-traces">
+              <h2>From silicon to cloud</h2>
+              <div className="method-grid">
+                {dataset.traces.map(item => <section key={item.id}><h3>{item.name}</h3><p>{item.summary}</p></section>)}
+              </div>
+            </section>
           </section>
         ) : route.view === 'locations' ? (
           <div className={'directory-workspace' + (inspector ? ' has-inspector' : '')}>
