@@ -1,5 +1,5 @@
 import { ArrowUpRight, BarChart3, MapPin, Search } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import type { Corporation, MetricSeries } from '../data/research-schema';
 import type { ChainRelationship, Facility } from '../data/schema';
 import { corporationFor, corporations, researchAsOf } from '../data/corporations';
@@ -7,7 +7,8 @@ import { HbmTimeline } from './HbmTimeline';
 import { MemorySignals } from './MemorySignals';
 import { MetricChart } from './MetricChart';
 import { SpendingDisclosures } from './SpendingDisclosures';
-import { ThirdPartyEstimates } from './ThirdPartyEstimates';
+
+const ThirdPartyEstimates = lazy(() => import('./ThirdPartyEstimates'));
 
 interface Props {
   company: Corporation;
@@ -23,6 +24,7 @@ interface Props {
 export function ResearchDesk({ company, series, pending, error, sites, relationships, onCompany, onAsset }: Props) {
   const [query, setQuery] = useState('');
   const [metric, setMetric] = useState('');
+  const companyList = useRef<HTMLUListElement>(null);
   const eligible = useMemo(() => corporations.filter(row => (row.name + ' ' + row.sector + ' ' + (row.ticker ?? '')).toLowerCase().includes(query.trim().toLowerCase())), [query]);
   const available = series.filter(row => row.company === company.id).sort((a, b) => (a.cadence === 'quarterly' ? 0 : 1) - (b.cadence === 'quarterly' ? 0 : 1));
   const current = available.find(row => row.id === metric) ?? available[0];
@@ -33,20 +35,28 @@ export function ResearchDesk({ company, series, pending, error, sites, relations
   return (
     <div className="research-desk">
       <aside className="company-index" aria-label="Corporation directory">
-        <div className="company-index-header"><h2>Corporations</h2><span>{corporations.length}</span></div>
-        <label className="company-search"><Search size={15} aria-hidden="true" /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Filter corporations" aria-label="Filter corporations" /></label>
-        <ul className="company-list">
+        <div className="company-index-header"><h2 id="company-directory-title">Corporations</h2><span>{eligible.length}</span></div>
+        <label className="company-search">
+          <Search size={16} aria-hidden="true" />
+          <input value={query} placeholder="Filter corporations" aria-label="Filter corporations" aria-controls="company-results"
+            onChange={event => {
+              setQuery(event.target.value);
+              if (companyList.current) companyList.current.scrollTop = 0;
+            }}
+          />
+        </label>
+        <ul id="company-results" ref={companyList} className="company-list" tabIndex={eligible.length ? 0 : undefined} aria-labelledby="company-directory-title">
           {eligible.map(row => <li key={row.id}><button aria-pressed={row.id === company.id} onClick={() => { setMetric(''); onCompany(row.id); }}>
             <strong>{row.name}</strong><span>{row.sector}</span>
           </button></li>)}
         </ul>
-        {eligible.length === 0 && <p className="no-results">No corporations match this search.</p>}
+        {eligible.length === 0 && <p className="no-results" role="status">No corporations match this search.</p>}
       </aside>
       <section className="company-workspace" aria-label="Corporation profile">
         <header className="company-heading">
           <div><p className="company-kicker"><BarChart3 size={16} aria-hidden="true" /> Corporate research</p><h1>{company.name}</h1>
             <p className="company-subhead">{[company.ticker, company.headquarters].filter(Boolean).join(' / ')}</p></div>
-          <a className="button" href={company.source.url} target="_blank" rel="noreferrer">Investor disclosures <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a className="button" href={company.source.url} target="_blank" rel="noreferrer">Disclosures <ArrowUpRight size={14} aria-hidden="true" /></a>
         </header>
         <p className="company-description">{company.description}</p>
         <div className="research-grid">
@@ -79,7 +89,9 @@ export function ResearchDesk({ company, series, pending, error, sites, relations
           </div>
         </div>
         <SpendingDisclosures companyId={company.id} />
-        <ThirdPartyEstimates companyId={company.id} />
+        <Suspense fallback={<p className="coverage-message" role="status">Loading independent estimates…</p>}>
+          <ThirdPartyEstimates key={company.id} companyId={company.id} />
+        </Suspense>
         <HbmTimeline />
         <MemorySignals />
       </section>

@@ -29,3 +29,17 @@ test('rejects missing publisher, methodology, date and invalid ranges', () => {
 });
 test('requires explicit source attribution for facility scope', () => { assert.notEqual(validate([{ ...sample, scopeLevel: 'facility' }]).status, 0); assert.equal(validate([{ ...sample, scopeLevel: 'facility', facilitySourceEvidence: 'Publisher expressly names the facility.' }]).status, 0); });
 test('rejects estimates in reported series', () => { assert.notEqual(validate([], true).status, 0); });
+
+test('validates comparable chart periods and preserves dated revisions', () => {
+  const first = { ...sample, chart: { seriesId: 'training-gpus', year: 2025 } };
+  const revision = { ...first, id: 'revision', sourceDate: '2026-02-12' };
+  assert.equal(validate([first, revision]).status, 0);
+  assert.match(validate([first, { ...first, id: 'duplicate' }]).stderr, /duplicates a chart period/);
+  assert.match(validate([{ ...first, chart: { ...first.chart, quarter: 5 } }]).stderr, /invalid chart series or calendar period/);
+  for (const patch of [
+    { publisher: 'Different publisher' },
+    { scope: 'Different product scope' },
+    { unit: 'revenue' },
+    { chart: { ...first.chart, quarter: 1 } },
+  ]) assert.match(validate([first, { ...revision, ...patch }]).stderr, /mixes incompatible observations/);
+});

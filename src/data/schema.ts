@@ -1,7 +1,7 @@
 export type Coordinates = [longitude: number, latitude: number];
 export type LayerId = 'foundry' | 'memory' | 'equipment' | 'packaging' | 'compute' | 'power' | 'materials' | 'accelerator';
 export type RegionId = 'east-asia' | 'north-america' | 'europe' | 'south-america' | 'middle-east' | 'south-asia';
-export type MarkerShape = 'circle' | 'diamond' | 'square' | 'triangle' | 'hexagon' | 'cross';
+export type MarkerShape = 'circle' | 'diamond' | 'square' | 'triangle' | 'hexagon' | 'cross' | 'frame' | 'chevron';
 
 export interface Layer {
   id: LayerId;

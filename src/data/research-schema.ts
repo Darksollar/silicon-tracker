@@ -35,12 +35,14 @@ export interface ThirdPartyEstimate {
   methodology: string;
   period: string;
   scope: string;
-  scopeLevel: 'global' | 'company' | 'product' | 'facility';
+  scopeLevel: 'global' | 'company' | 'product' | 'facility' | 'regional';
   /** Required at facility scope: source must explicitly attribute the estimate to this facility. */
   facilitySourceEvidence?: string;
   unit: string;
   value: number | null;
   range: { low: number; high: number } | null;
+  /** Calendar period and comparable series. Omit for observations with no fixed calendar period. */
+  chart?: { seriesId: string; year: number; quarter?: number };
 }
 
 export interface MetricPoint {
@@ -162,7 +164,7 @@ export interface SiteObservation {
   value: string;
   scope: string;
   period: string;
-  basis: 'Reported' | 'Reported agreement' | 'Management guidance' | 'Market estimate' | 'Target' | 'Undisclosed';
+  basis: 'Reported' | 'Reported agreement' | 'Management guidance' | 'Target' | 'Undisclosed';
   detail: string;
   source?: Source;
 }

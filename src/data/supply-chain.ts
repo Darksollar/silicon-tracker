@@ -238,12 +238,12 @@ export const profiles: Record<string, AssetProfile> = {
   },
   'cxmt-hefei': {
     owner: 'ChangXin Memory Technologies', operator: 'CXMT',
-    technology: 'DRAM production; reported HBM3E development',
-    status: 'HBM3E limited production reported; CXMT has not disclosed site output or yields',
+    technology: 'DRAM production',
+    status: 'Site-level HBM output and yields undisclosed',
     inputs: ['Silicon wafers, DRAM process tools and materials'],
-    outputs: ['DRAM products; HBM3E output volumes and customer qualifications have not been publicly disclosed by CXMT.'],
-    milestones: [{ date: 'Oct. 28, 2026', description: 'Reuters, citing two people familiar with the matter, reported plans for limited HBM3E production and estimated 20–30% yields. CXMT has not publicly disclosed these figures; treat them as attributed reporting, not company data.', source: { label: 'Reuters · CXMT HBM3E production report', url: 'https://www.reuters.com/world/china/chinas-cxmt-start-advanced-ai-memory-production-despite-poor-yields-sources-say-2026-10-28/' } }],
-    notes: ['HBM3E production timing, yield and volume remain media-reported rather than company-confirmed.'],
+    outputs: ['DRAM products'],
+    milestones: [{ date: 'Oct. 28, 2026', description: 'Reuters reported company-level plans for limited HBM3E production, citing two people familiar with the matter.', source: { label: 'Reuters · CXMT HBM3E production report', url: 'https://www.streetinsider.com/Reuters/Exclusive-Chinas%2BCXMT%2Bto%2Bstart%2Badvanced%2BAI%2Bmemory%2Bproduction%2Bdespite%2Bpoor%2Byields%2C%2Bsources%2Bsay/27243159.html' } }],
+    notes: ['See CXMT corporate research for the independently estimated HBM3E yield.'],
   },
   'rapidus-chitose': {
     owner: 'Rapidus Corporation', operator: 'Rapidus',
@@ -562,8 +562,8 @@ export const relationships: ChainRelationship[] = [
   },
   {
     id: 'tsmc-nvidia-cowos', from: 'hsinchu', to: 'gb200', kind: 'Manufacturing', scope: 'Company',
-    title: 'TSMC CoWoS capacity is fully booked as NVIDIA ramps',
-    detail: 'Channel checks reported that TSMC’s CoWoS advanced packaging is fully booked, and TSMC is reportedly weighing a price increase of up to 20% as AI GPU and custom ASIC demand stresses capacity. This establishes a company-level packaging constraint, not a specific wafer allocation.',
+    title: 'Channel checks report tight TSMC CoWoS capacity',
+    detail: 'Industry reporting described tight CoWoS capacity as AI GPU and custom ASIC demand increased. The report covers TSMC’s company-wide packaging operations.',
     sources: [
       { label: 'Wccftech · CoWoS demand and price pressure', url: 'https://wccftech.com/tsmc-cowos-price-hike-20-percent-ai-gpu-asic-demand/', asOf: '2026-10-27' },
       { label: 'NVIDIA · Q3 FY2027 results', url: 'https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027', asOf: '2026-11-17' },
@@ -609,7 +609,7 @@ export const relationships: ChainRelationship[] = [
   {
     id: 'cxmt-huawei-hbm', from: 'cxmt-hefei', to: 'huawei-shenzhen', kind: 'Technology context', scope: 'Market',
     title: 'China’s domestic HBM pathway remains unconfirmed',
-    detail: 'Huawei has shipped HBM from an unnamed source, while CXMT reportedly plans limited HBM3E production in 2026 at 20–30% yield. The cited reporting does not establish a direct CXMT-to-Huawei supply contract.',
+    detail: 'Industry reporting describes early CXMT HBM3E production plans. The supplier behind Huawei’s HBM remains unnamed in the cited report.',
     sources: [{ label: 'Tom’s Hardware · China memory 2026', url: 'https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-chinas-memory-industry-in-2026-cxmt-and-ymtc-are-booming-but-hbm-remains-a-headache', asOf: '2026-11-25' }],
     basis: 'Market estimate', asOf: '2026-11-25',
   },
@@ -780,7 +780,7 @@ export const traces: SupplyTrace[] = [
     stages: [
       { label: 'HBM4 memory', shortLabel: 'HBM4', site: 'cheongju', symbol: 'memory', detail: 'SK hynix is ramping M15X to maximum capacity and expects HBM4 to become mainstream in Q4 2026. Rubin-specific volume from this fab is undisclosed.' },
       { label: 'Logic fabrication', shortLabel: 'Logic', site: 'tainan', symbol: 'foundry', detail: 'TSMC’s advanced logic fabs produce the GPU and CPU dies. The specific Rubin wafer allocation by fab is not disclosed.' },
-      { label: 'CoWoS packaging', shortLabel: 'CoWoS', site: 'zhunan', symbol: 'packaging', detail: 'TSMC’s CoWoS capacity is reported fully booked. Logic and HBM converge at this stage, but the exact Rubin package site is not named.' },
+      { label: 'CoWoS packaging', shortLabel: 'CoWoS', site: 'zhunan', symbol: 'packaging', detail: 'Industry reporting describes tight CoWoS capacity. Logic and HBM converge at this stage, and the exact Rubin packaging site is undisclosed.' },
       { label: 'ABF substrate', shortLabel: 'Substrate', site: 'semco-sejong', symbol: 'packaging', detail: 'Samsung Electro-Mechanics is dedicating Sejong and Busan lines to NVIDIA ABF substrates under a multi-year agreement beginning in 2026.' },
       { label: 'GPU platform', shortLabel: 'Rubin', site: 'rubin', symbol: 'accelerator', detail: 'Vera Rubin NVL72 pairs Rubin GPUs with Vera CPUs and HBM4. NVIDIA says the platform has shipped.' },
       { label: 'Rack assembly', shortLabel: 'Rack', site: 'foxconn-taipei', symbol: 'accelerator', detail: 'Foxconn is the largest AI server provider and assembles NVIDIA rack systems. Foxconn says capacity is booked for at least 18 months.' },
@@ -877,7 +877,7 @@ export const supplementalSources: Record<string, Source[]> = {
     { label: 'OpenAI · Broadcom Jalapeño announcement', url: 'https://openai.com/index/openai-broadcom-jalapeno-inference-chip/' },
   ],
   'cxmt-hefei': [
-    { label: 'Reuters · CXMT HBM3E production report', url: 'https://www.reuters.com/world/china/chinas-cxmt-start-advanced-ai-memory-production-despite-poor-yields-sources-say-2026-10-28/' },
+    { label: 'Reuters · CXMT HBM3E production report', url: 'https://www.streetinsider.com/Reuters/Exclusive-Chinas%2BCXMT%2Bto%2Bstart%2Badvanced%2BAI%2Bmemory%2Bproduction%2Bdespite%2Bpoor%2Byields%2C%2Bsources%2Bsay/27243159.html' },
   ],
   'rapidus-chitose': [
     { label: 'Rapidus · IIM-1 research and manufacturing hub', url: 'https://www.rapidus.inc/en/iim/' },

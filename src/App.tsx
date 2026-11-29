@@ -1,3 +1,4 @@
+import { geoDistance, geoInterpolate } from 'd3-geo';
 import { BarChart3, BookOpen, Factory, Globe2, List, PanelRight, Search } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { MouseEvent } from 'react';
@@ -13,8 +14,9 @@ import { corporations, corporationFor, loadMetrics } from './data/corporations';
 import type { MetricSeries } from './data/research-schema';
 import { TraceRail } from './components/TraceRail';
 import { layers, regions } from './data/catalog';
-import type { AtlasDataProvider, AtlasDataset, Facility, LayerId, Region, SupplyTrace } from './data/schema';
-import type { Camera, Projection } from './globe/renderer';
+import type { AtlasDataProvider, AtlasDataset, Coordinates, Facility, LayerId, Region, SupplyTrace } from './data/schema';
+import { wrapLongitude } from './globe/renderer';
+import type { Camera, MapConnection, Projection } from './globe/renderer';
 
 type View = 'atlas' | 'locations' | 'research' | 'pipeline' | 'methodology';
 
@@ -24,7 +26,8 @@ interface Route {
   site: string | null;
   projection: Projection;
   trace: boolean;
-  traceId: string;
+  traceId: string | null;
+  connectionId: string | null;
   company: string;
 }
 
@@ -39,17 +42,21 @@ const pages = [
 const defaultSite = 'phoenix';
 const endOfLife = 'end-of-life';
 
-function readRoute(): Route {
+function readRoute(traces?: SupplyTrace[]): Route {
   const parameters = new URLSearchParams(window.location.search);
   const view = parameters.get('view');
   const layer = layers.find(entry => entry.id === parameters.get('layer'));
+  const requestedChain = parameters.get('chain');
+  const chain = traces?.find(item => item.id === requestedChain);
+  const traceId = traces ? chain?.id ?? null : requestedChain || null;
   return {
     view: view === 'locations' || view === 'methodology' || view === 'research' || view === 'pipeline' ? view : 'atlas',
     layer: layer?.id ?? null,
-    site: parameters.has('site') ? parameters.get('site') || null : defaultSite,
+    site: parameters.has('site') ? parameters.get('site') || null : chain?.mainSite ?? defaultSite,
     projection: parameters.get('projection') === 'flat' ? 'flat' : 'globe',
-    trace: parameters.get('trace') !== 'off',
-    traceId: parameters.get('chain') || 'blackwell',
+    trace: traceId !== null && parameters.get('trace') !== 'off',
+    traceId,
+    connectionId: traceId ? parameters.get('link') : null,
     company: parameters.get('company') || 'tsmc',
   };
 }
@@ -58,12 +65,37 @@ function routeLink(route: Route) {
   const url = new URLSearchParams();
   if (route.view !== 'atlas') url.set('view', route.view);
   if (route.layer) url.set('layer', route.layer);
-  if (route.site !== defaultSite) url.set('site', route.site ?? '');
+  if (route.traceId || route.site !== defaultSite) url.set('site', route.site ?? '');
   if (route.projection !== 'globe') url.set('projection', route.projection);
-  if (!route.trace) url.set('trace', 'off');
+  if (route.traceId && !route.trace) url.set('trace', 'off');
   if (route.view === 'research' && route.company !== 'tsmc') url.set('company', route.company);
-  if (route.traceId !== 'blackwell') url.set('chain', route.traceId);
+  if (route.traceId) url.set('chain', route.traceId);
+  if (route.traceId && route.connectionId) url.set('link', route.connectionId);
   return url.size ? '?' + url.toString() : window.location.pathname;
+}
+
+function connectionCamera(from: Coordinates, to: Coordinates, projection: Projection): Camera {
+  if (projection === 'flat') {
+    const longitudeSpan = wrapLongitude(to[0] - from[0]);
+    const latitudeSpan = to[1] - from[1];
+    const zoom = .68 / Math.max(Math.abs(longitudeSpan) / 360, Math.abs(latitudeSpan) / 180);
+    return { center: [wrapLongitude(from[0] + longitudeSpan / 2), (from[1] + to[1]) / 2], zoom: Math.min(4, zoom) };
+  }
+  const zoom = .66 / Math.sin(geoDistance(from, to) / 2);
+  return { center: geoInterpolate(from, to)(.5), zoom: Math.min(4, Math.max(.72, zoom)) };
+}
+
+function linkedCamera(route: Route, dataset: AtlasDataset | null, sites: Map<string, Facility>) {
+  if (!route.trace || route.layer || !route.connectionId || !dataset) return;
+  const trace = dataset.traces.find(item => item.id === route.traceId);
+  if (!trace?.relationships.includes(route.connectionId)) return;
+  const relationship = dataset.relationships.find(edge => edge.id === route.connectionId);
+  if (!relationship) return;
+  const from = sites.get(relationship.from);
+  const to = sites.get(relationship.to);
+  if (from && to && (from.coordinates[0] !== to.coordinates[0] || from.coordinates[1] !== to.coordinates[1])) {
+    return connectionCamera(from.coordinates, to.coordinates, route.projection);
+  }
 }
 
 export function App({ provider }: { provider: AtlasDataProvider }) {
@@ -82,21 +114,37 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
   const company = corporations.find(item => item.id === route.company) ?? corporations[0];
   const assetCompany = selected ? corporationFor(selected.organization) : undefined;
   const linked = useMemo(() => dataset?.relationships.filter(edge => edge.from === route.site || edge.to === route.site) ?? [], [dataset, route.site]);
-  const trace = dataset?.traces.find(item => item.id === route.traceId) ?? dataset?.traces[0];
+  const trace = dataset?.traces.find(item => item.id === route.traceId);
   const stage = trace?.stages.find(item => (item.site ?? endOfLife) === route.site) ?? null;
+  const routesVisible = route.trace && !!trace && !route.layer;
   const mapConnections = useMemo(() => {
-    if (!route.trace || route.layer || !trace || !dataset) return [];
+    if (!routesVisible || !trace || !dataset) return [];
     const ids = new Set(trace.relationships);
-    return dataset.relationships.flatMap(edge => {
+    const corridors = new Map<string, MapConnection>();
+    for (const edge of dataset.relationships) {
+      if (!ids.has(edge.id)) continue;
       const from = byId.get(edge.from);
       const to = byId.get(edge.to);
-      return ids.has(edge.id) && from && to ? [{ from: from.coordinates, to: to.coordinates, contextual: edge.scope === 'Company' }] : [];
-    });
-  }, [dataset, route.trace, route.layer, trace, byId]);
+      if (!from || !to || (from.coordinates[0] === to.coordinates[0] && from.coordinates[1] === to.coordinates[1])) continue;
+      const scope = edge.scope === 'Site' || edge.scope === 'Facility' || edge.scope === 'Cloud zone' ? 'site' : 'context';
+      const key = [from.id, to.id].sort().join('/');
+      if (!corridors.has(key) || scope === 'site') corridors.set(key, { id: edge.id, from, to, scope });
+    }
+    return [...corridors.values()];
+  }, [dataset, routesVisible, trace, byId]);
+  const focusedConnection = mapConnections.find(edge => edge.id === route.connectionId);
+  const displayedConnections = useMemo(() => focusedConnection ? [focusedConnection] : mapConnections, [focusedConnection, mapConnections]);
+  const highlightedSites = useMemo(() => new Set(
+    routesVisible && !focusedConnection ? trace?.stages.flatMap(stage => stage.site ? [stage.site] : []) : undefined,
+  ), [routesVisible, focusedConnection, trace]);
 
   useEffect(() => {
     let current = true;
-    void provider.load().then(data => { if (current) setDataset(data); }, () => { if (current) setFailed(true); });
+    void provider.load().then(data => {
+      if (!current) return;
+      setRoute(readRoute(data.traces));
+      setDataset(data);
+    }, () => { if (current) setFailed(true); });
     return () => { current = false; };
   }, [provider]);
 
@@ -108,17 +156,23 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
   }, [route.view, assetCompany, series, seriesError]);
 
   useEffect(() => {
-    const initial = byId.get(readRoute().site ?? '');
-    if (initial && initial.id !== defaultSite) setFocus({ center: initial.coordinates, zoom: 1.13 });
-  }, [byId]);
+    const initial = readRoute(dataset?.traces);
+    const camera = linkedCamera(initial, dataset, byId);
+    if (camera) {
+      setFocus(camera);
+    } else {
+      const site = byId.get(initial.site ?? '');
+      if (site && site.id !== defaultSite) setFocus({ center: site.coordinates, zoom: 1.13 });
+    }
+  }, [byId, dataset]);
 
   useEffect(() => {
     const pop = () => {
-      const next = readRoute();
+      const next = readRoute(dataset?.traces);
       setRoute(next);
       setInspector(next.site !== null);
       const site = byId.get(next.site ?? '');
-      setFocus(site ? { center: site.coordinates, zoom: 1.13 } : null);
+      setFocus(linkedCamera(next, dataset, byId) ?? (site ? { center: site.coordinates, zoom: 1.13 } : null));
     };
     const shortcut = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
@@ -132,7 +186,7 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
       window.removeEventListener('popstate', pop);
       window.removeEventListener('keydown', shortcut);
     };
-  }, [byId]);
+  }, [byId, dataset]);
 
   function navigate(next: Route) {
     const currentLink = window.location.pathname + window.location.search;
@@ -148,13 +202,13 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
     navigate({ ...route, view });
   }
 
-  function selectSite(site: Facility, origin: 'map' | 'directory' | 'search' | 'trace' | 'connection' | 'research') {
+  function selectSite(site: Facility, origin: 'map' | 'directory' | 'search' | 'trace' | 'endpoint' | 'connection' | 'research') {
     const layer = route.layer && route.layer !== site.layer ? null : route.layer;
     const view = origin === 'trace' || origin === 'search' || origin === 'research' ? 'atlas' : route.view;
     navigate({ ...route, site: site.id, layer, view });
     setInspector(true);
-    if (origin !== 'map') setFocus({ center: site.coordinates, zoom: 1.14 });
-    if (matchMedia('(max-width: 710px)').matches) {
+    if (origin !== 'map') setFocus({ center: site.coordinates, zoom: origin === 'endpoint' ? 2.4 : 1.14 });
+    if (origin !== 'endpoint' && matchMedia('(max-width: 710px)').matches) {
       requestAnimationFrame(() => document.getElementById('location-details')?.scrollIntoView({ block: 'start' }));
     }
   }
@@ -169,12 +223,24 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
     }
   }
 
-  function switchTrace(next: SupplyTrace) {
+  function switchTrace(next: SupplyTrace | null) {
+    if (!next) {
+      navigate({ ...route, trace: false, traceId: null, connectionId: null, site: route.site === endOfLife ? null : route.site });
+      if (route.site === endOfLife) setInspector(false);
+      return;
+    }
     const site = byId.get(next.mainSite);
-    if (!site) return;
-    navigate({ ...route, view: 'atlas', layer: null, site: site.id, trace: true, traceId: next.id });
-    setInspector(true);
-    setFocus({ center: site.coordinates, zoom: 1.08 });
+    navigate({ ...route, view: 'atlas', layer: null, site: site?.id ?? route.site, trace: true, traceId: next.id, connectionId: null });
+    if (site) {
+      setInspector(true);
+      setFocus({ center: site.coordinates, zoom: 1.08 });
+    }
+  }
+
+  function focusConnection(connectionId: string | null) {
+    navigate({ ...route, connectionId });
+    const edge = mapConnections.find(item => item.id === connectionId);
+    if (edge) setFocus(connectionCamera(edge.from.coordinates, edge.to.coordinates, route.projection));
   }
 
   function explore(region: Region) {
@@ -207,7 +273,7 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="header-inner">
-          <a href={routeLink({ ...route, view: 'atlas' })} className="wordmark" onClick={event => changeView('atlas', event)}>
+          <a href={window.location.pathname} className="wordmark">
             <img src="/mark.svg" width="36" height="36" alt="" />
             <span>Silicon<span className="wordmark-light"> Tracker</span></span>
           </a>
@@ -240,9 +306,11 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
             <h2>From silicon to cloud</h2>
             {dataset.traces.map(item => <p key={item.id}><strong>{item.name}.</strong> {item.summary}</p>)}
             <h2>Reading the routes</h2>
-            <p>Solid lines denote a disclosure tied to a facility or cloud zone. Dashed lines show company relationships and packaging context. The routes are great-circle connections between documented references. Each relationship names its scope, sources and remaining gaps.</p>
+            <p>Choose a supply chain in the atlas to see its routes. Solid cyan lines mark disclosures tied to a facility, site or cloud zone. Dashed magenta lines show company, product or market context. Choose a mapped relationship to isolate its great-circle arc and identify both endpoints. The source behind each relationship explains what the evidence establishes about shipments or availability.</p>
             <h2>Evidence labels and source dates</h2>
             <p>Every numeric observation carries its evidence type, unit, scope, source publication or filing date, and source URL. Reported values come directly from an issuer or industry publisher; derived values include a calculation note and supporting filing; guidance is forward-looking; announced labels a company milestone statement; and estimate is reserved for external estimates. A source date is the document date, not the quarter being measured.</p>
+            <h2>Independent estimates</h2>
+            <p>Company research plots comparable observations from each outside publisher. Diamonds mark estimates of past periods, triangles mark forecasts, and capped bars show the range the publisher gave. An arrow marks a published lower bound. Switch observations to see the publication date and methodology. Forecast labels reflect what the publisher knew at the time.</p>
             <h2>HBM disclosure timeline</h2>
             <p>The timeline records dated company statements about HBM samples, production status, and shipment ramps. Its entries are categorical milestones, not memory-unit output counts, shipment totals, or fab capacity. Targets and ramp plans remain labeled as guidance.</p>
             <h2>Memory capacity and contract signals</h2>
@@ -265,26 +333,28 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
             {detailPanel}
           </div>
         ) : (
-          <div className={'atlas-workspace' + (inspector ? ' has-inspector' : '')}>
+          <div className={'atlas-workspace' + (inspector ? ' has-inspector' : '')} data-chain={!!trace}>
             <AtlasCanvas sites={visible} selected={selected?.id ?? null} projection={route.projection}
               setProjection={projection => navigate({ ...route, projection })} focus={focus} onSelect={site => selectSite(site, 'map')}
-              onList={() => changeView('locations')} connections={mapConnections} reserveInspector={inspector} />
+              onList={() => changeView('locations')} connections={displayedConnections} focusedConnection={!!focusedConnection}
+              highlighted={highlightedSites} reserveInspector={inspector} />
             <div className="atlas-tools">
-              <div className="atlas-heading"><h1>Infrastructure Atlas</h1><p>{visible.length} mapped assets <span>·</span> {dataset.relationships.length} relationships</p></div>
+              <div className="atlas-heading" data-map-overlay><h1>Infrastructure Atlas</h1><p>{visible.length} mapped assets</p></div>
               <AtlasLayers active={route.layer} onChange={setLayer} />
-              <div className="region-control">
+              <div className="region-control" data-map-overlay>
                 <label htmlFor="atlas-region">Jump to region</label>
                 <select id="atlas-region" value="" onChange={event => { const region = regions.find(item => item.id === event.target.value); if (region) explore(region); }}>
                   <option value="">Regions</option>
                   {regions.map(region => <option key={region.id} value={region.id}>{region.name}</option>)}
                 </select>
               </div>
-              {route.trace && !route.layer && <div className="map-key"><span><i /> Site or zone link</span><span><i /> Company or context</span></div>}
             </div>
-            {!inspector && <button className="inspector-open button" id="open-inspector" onClick={() => setInspector(true)}><PanelRight size={17} /> Asset inspector</button>}
-            {trace && <TraceRail trace={trace} traces={dataset.traces} onTrace={switchTrace} selected={route.site} active={route.trace && !route.layer}
-              onToggle={() => navigate({ ...route, trace: !route.trace || !!route.layer, layer: null })}
-              onStage={openStage} sites={byId} />}
+            {!inspector && <button className="inspector-open button" id="open-inspector" data-map-overlay onClick={() => setInspector(true)}><PanelRight size={17} /> Asset inspector</button>}
+            {!!dataset.traces.length && <TraceRail trace={trace} traces={dataset.traces} onTrace={switchTrace} selected={route.site} active={routesVisible}
+              onToggle={() => navigate({ ...route, trace: !routesVisible, layer: null })}
+              onStage={openStage} sites={byId} connections={mapConnections} focused={focusedConnection}
+              onConnection={focusConnection}
+              onEndpoint={site => selectSite(site, 'endpoint')} />}
             {detailPanel}
           </div>
         )}

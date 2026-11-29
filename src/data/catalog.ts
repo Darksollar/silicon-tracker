@@ -4,9 +4,9 @@ export const layers: Layer[] = [
   { id: 'materials', label: 'Silicon wafers', shortLabel: 'Materials', color: '#7ac6de', ink: '#4c98ab', shape: 'square' },
   { id: 'foundry', label: 'Logic fabs', shortLabel: 'Foundry', color: '#74efc0', ink: '#126451', shape: 'circle' },
   { id: 'memory', label: 'Memory', shortLabel: 'Memory', color: '#ffd084', ink: '#885518', shape: 'diamond' },
-  { id: 'equipment', label: 'Equipment', shortLabel: 'Equipment', color: '#9fc3ff', ink: '#365d9a', shape: 'square' },
+  { id: 'equipment', label: 'Equipment', shortLabel: 'Equipment', color: '#9fc3ff', ink: '#365d9a', shape: 'frame' },
   { id: 'packaging', label: 'Packaging', shortLabel: 'Packaging', color: '#f1a3c5', ink: '#9a4269', shape: 'triangle' },
-  { id: 'accelerator', label: 'GPU systems', shortLabel: 'Accelerator', color: '#b7dd75', ink: '#7eb144', shape: 'diamond' },
+  { id: 'accelerator', label: 'GPU systems', shortLabel: 'Accelerator', color: '#c9f681', ink: '#7eb144', shape: 'chevron' },
   { id: 'compute', label: 'Data centers', shortLabel: 'Data center', color: '#c5b1fc', ink: '#6846a5', shape: 'hexagon' },
   { id: 'power', label: 'Power', shortLabel: 'Power', color: '#ffa18a', ink: '#9b442e', shape: 'cross' },
 ];

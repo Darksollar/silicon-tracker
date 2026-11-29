@@ -4,7 +4,7 @@ import type { EvidenceType, MetricPoint, MetricSeries } from '../data/research-s
 
 const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 6 });
 export const amount = (value: number) => number.format(value);
-export const ordinal = (point: MetricPoint) => point.year * 4 + (point.quarter ?? 0);
+export const ordinal = (point: Pick<MetricPoint, 'year' | 'quarter'>) => point.year * 4 + (point.quarter ?? 0);
 const evidenceLabels: Record<EvidenceType, string> = {
   reported: 'Reported',
   derived: 'Derived',
@@ -15,7 +15,7 @@ const evidenceLabels: Record<EvidenceType, string> = {
 function EvidenceTag({ type }: { type: EvidenceType }) {
   return <span className="evidence-badge" data-evidence-type={type}>{evidenceLabels[type]}</span>;
 }
-function sourceDateLabel(value: string) {
+export function sourceDateLabel(value: string) {
   return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
     .format(new Date(value + 'T00:00:00Z'));
 }
@@ -24,7 +24,7 @@ export function period(point: MetricPoint, series: MetricSeries) {
   return point.quarter ? 'Q' + point.quarter + ' ' + year : year;
 }
 
-function axisCeiling(value: number) {
+export function axisCeiling(value: number) {
   const step = 10 ** Math.floor(Math.log10(value || 1));
   return Math.ceil(value / (step / 2)) * step / 2 || 1;
 }

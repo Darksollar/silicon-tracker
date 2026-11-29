@@ -66,7 +66,8 @@ for (const metric of series) {
 
 if (!Array.isArray(estimates)) errors.push('Third-party estimates must be an array.');
 const estimateIds = new Set();
-for (const row of estimates) {
+const estimateSeries = new Map();
+for (const row of Array.isArray(estimates) ? estimates : []) {
   if (!row.id || estimateIds.has(row.id)) errors.push('Missing or duplicate estimate id: ' + row.id);
   estimateIds.add(row.id);
   if (row.evidenceType !== 'estimate') errors.push(row.id + ' must be labeled estimate.');
@@ -77,12 +78,27 @@ for (const row of estimates) {
     if (typeof row[field] !== 'string' || !row[field].trim()) errors.push(row.id + ' is missing ' + field + '.');
   }
   if (!validDate(row.sourceDate) || !validUrl(row.sourceUrl)) errors.push(row.id + ' has an invalid publication date or URL.');
-  if (!['global', 'company', 'product', 'facility'].includes(row.scopeLevel)) errors.push(row.id + ' has an invalid scope level.');
-  if (row.scopeLevel === 'facility' && !row.facilitySourceEvidence?.trim()) errors.push(row.id + ' needs explicit source evidence for facility-level scope.');
+  if (!['global', 'company', 'product', 'facility', 'regional'].includes(row.scopeLevel)) errors.push(row.id + ' has an invalid scope level.');
+  if (row.scopeLevel === 'facility' && (typeof row.facilitySourceEvidence !== 'string' || !row.facilitySourceEvidence.trim())) errors.push(row.id + ' needs explicit source evidence for facility-level scope.');
   if (row.value !== null && (!Number.isFinite(row.value) || row.value < 0)) errors.push(row.id + ' has an invalid estimate value.');
   if (row.range !== null && (!Number.isFinite(row.range?.low) || !Number.isFinite(row.range?.high) || row.range.low < 0 || row.range.low > row.range.high)) errors.push(row.id + ' has an invalid range.');
   if (row.value === null && row.range === null) errors.push(row.id + ' needs a value or a range.');
-  if (row.value !== null && row.range !== null && (row.value < row.range.low || row.value > row.range.high)) errors.push(row.id + ' has a value outside its range.');
+  if (row.value !== null && row.range && (row.value < row.range.low || row.value > row.range.high)) errors.push(row.id + ' has a value outside its range.');
+  if ('chart' in row) {
+    const { seriesId, year, quarter } = row.chart ?? {};
+    if (typeof seriesId !== 'string' || !seriesId.trim() || !Number.isInteger(year) || year < 1900 || year > 9999
+      || (quarter !== undefined && ![1, 2, 3, 4].includes(quarter))) {
+      errors.push(row.id + ' has an invalid chart series or calendar period.');
+      continue;
+    }
+    const definition = JSON.stringify([row.companyId, row.subject, row.publisher, row.scope, row.scopeLevel, row.unit, quarter !== undefined]);
+    const series = estimateSeries.get(seriesId) ?? { definition, periods: new Set() };
+    estimateSeries.set(seriesId, series);
+    if (series.definition !== definition) errors.push(row.id + ' mixes incompatible observations in chart series ' + seriesId + '.');
+    const periodAndPublication = [year, quarter, row.sourceDate].join('/');
+    if (series.periods.has(periodAndPublication)) errors.push(row.id + ' duplicates a chart period and publication date in ' + seriesId + '.');
+    series.periods.add(periodAndPublication);
+  }
 }
 
 if (!Array.isArray(hbmEvents) || !hbmEvents.length) errors.push('HBM disclosure data must be a non-empty array.');
@@ -149,5 +165,5 @@ if (errors.length) {
   process.stderr.write(errors.slice(0, 40).join('\n') + '\n');
   process.exitCode = 1;
 } else {
-  process.stdout.write('Validated ' + series.length + ' series, ' + observationCount + ' observations (' + derivedCount + ' derived), ' + hbmEvents.length + ' HBM milestones, ' + memorySignals.length + ' memory signals, and ' + projects.length + ' data-center projects.\n');
+  process.stdout.write('Validated ' + series.length + ' series, ' + observationCount + ' observations (' + derivedCount + ' derived), ' + estimates.length + ' independent estimates, ' + hbmEvents.length + ' HBM milestones, ' + memorySignals.length + ' memory signals, and ' + projects.length + ' data-center projects.\n');
 }

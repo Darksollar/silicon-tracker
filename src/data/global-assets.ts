@@ -381,7 +381,7 @@ const groups: SiteSeed[] = [
     company: 'CXMT', layer: 'memory', kind: 'DRAM manufacturing',
     source: { label: 'CXMT · company profile', url: 'https://www.cxmt.com/' },
     inputs: ['Silicon wafers, DRAM process tools and materials'], outputs: ['DRAM and HBM development'],
-    sites: [['cxmt-hefei', 'CXMT Hefei', 'Hefei, Anhui, China', 'east-asia', [117.28, 31.86], 'CXMT operates its DRAM manufacturing base in Hefei.', 'DRAM and HBM3E development', 'HBM3E limited production reported']],
+    sites: [['cxmt-hefei', 'CXMT Hefei', 'Hefei, Anhui, China', 'east-asia', [117.28, 31.86], 'CXMT operates its DRAM manufacturing base in Hefei.', 'DRAM production']],
   },
   {
     company: 'YMTC', layer: 'memory', kind: 'NAND manufacturing',

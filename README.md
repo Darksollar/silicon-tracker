@@ -31,19 +31,21 @@ Serve `dist/` at the root of any static web host.
 
 Add a `Facility` with a stable ID in `src/data/global-assets.ts` (or a one-off record in `src/data/facilities.ts`) and attach a profile by ID. Use a `[longitude, latitude]` point and a precision label. Photographs belong under `public/media/` with date, credit, license, and a source URL. Photos converted for web display retain their respective licenses.
 
-Each relationship names its two endpoints, disclosure scope, type, description, evidence basis, date and sources. The map has three link modes: the active trace, site/zone-only links, or all documented links. Facility, site and cloud-zone scopes get solid lines; company and market context get dashed lines. Great-circle connections illustrate which records are related. The source text defines what a relationship establishes about actual material movements.
+Each relationship names its two endpoints, disclosure scope, type, description, evidence basis, date and sources. The atlas opens with a clean map. Choose a supply chain to show its mapped links and stages. Solid cyan marks facility, site and cloud-zone scope. Dashed magenta marks company, product and market context. Great-circle connections link mapped references. The source text establishes what the relationship says about shipments or service availability.
 
 To load data from an API, implement `AtlasDataProvider.load()` and pass the provider to `App` in `src/main.tsx`. The map, inspector, directory and chain ledger use the same dataset. A trace combines a set of relationships with a separately authored list of stages. Unknown handoffs can be represented as stages with no mapped asset.
 
-Example route states include `?site=icheon`, `?view=locations`, `?layer=memory`, `?projection=flat`, `?site=cheongju&chain=hbm4-rubin`, `?links=solid`, `?links=all`, and `?view=chain`.
+Example route states include `?site=icheon`, `?view=locations`, `?layer=memory`, `?projection=flat`, `?chain=hbm4-rubin`, and `?chain=ai-power&trace=off`.
 
 ## Cartography and rendering
 
-Natural Earth geography is provided by World Atlas. Both projections use D3 and Canvas 2D. A lightweight outline draws first and during camera motion. A higher-resolution layer is fetched asynchronously and rendered when the camera rests. Photos are local WebP assets. The asset directory, chain controls and ledger are keyboard operable, and map camera transitions honor reduced motion.
+Natural Earth geography is provided by World Atlas. Both projections use D3 and Canvas 2D. Scroll over the map to zoom, or focus the map and use the plus and minus keys. Numbered map badges open a list of nearby assets with their layer types. A lightweight outline draws first and during camera motion. A higher-resolution layer is fetched asynchronously and rendered when the camera rests. Photos are local WebP assets. The asset directory, chain controls and ledger are keyboard operable, and map camera transitions honor reduced motion.
 
 ## Corporate research
 
 `src/data/corporations.ts` ties companies to their mapped assets and stores dated local observations. `src/data/series.json` holds historical records with a source URL per period, and an additional comparison document for figures derived from year-to-date reports. Corp values, site observations, nominal capacity, financial proxies and industry benchmarks have explicit scopes. Quarter labels follow either the reporting fiscal year or calendar year, as recorded in the series metadata. Application routes include `?view=research&company=asml` and the inspector's Metrics tab links to the related corporation.
+
+The **Independent estimates** panel charts observations from `src/data/third-party-estimates.json`. Open `?view=research&company=nvidia` for AI training GPU forecasts or `?view=research&company=sk-hynix` for HBM revenue share, bit-output share and Cheongju P&T6 capacity. Each observation shows its publisher, publication date, period, scope, unit and methodology. Optional chart metadata groups comparable calendar periods from the same publisher. Dated revisions can share a chart period. The estimate validator runs with `npm run check`, and its regression tests run with `node --test scripts/tests/third-party-estimates.test.mjs`. See the [November 29 estimate audit](docs/audits/2026-11-29-third-party-estimates.md) for the sources and corrections.
 
 ## Evidence model
 

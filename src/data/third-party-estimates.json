@@ -13,9 +13,13 @@
     "period": "2025",
     "scope": "Company share of global HBM bit output, across facilities and HBM generations; not an output count or site-level figure.",
     "scopeLevel": "company",
-    "unit": "% of stated market or shipments",
+    "unit": "% of global HBM bit output",
     "value": 59,
-    "range": null
+    "range": null,
+    "chart": {
+      "seriesId": "trendforce-sk-hynix-hbm-bit-output-share",
+      "year": 2025
+    }
   },
   {
     "id": "trendforce-sk-hynix-hbm-output-share-2026-20260309",
@@ -31,9 +35,13 @@
     "period": "2026",
     "scope": "Company share of global HBM bit output, across facilities and HBM generations; not an output count or site-level figure.",
     "scopeLevel": "company",
-    "unit": "% of stated market or shipments",
+    "unit": "% of global HBM bit output",
     "value": 50,
-    "range": null
+    "range": null,
+    "chart": {
+      "seriesId": "trendforce-sk-hynix-hbm-bit-output-share",
+      "year": 2026
+    }
   },
   {
     "id": "trendforce-samsung-hbm-output-share-2025-20260309",
@@ -49,9 +57,13 @@
     "period": "2025",
     "scope": "Company share of global HBM bit output, across facilities and HBM generations; not an output count or site-level figure.",
     "scopeLevel": "company",
-    "unit": "% of stated market or shipments",
+    "unit": "% of global HBM bit output",
     "value": 20,
-    "range": null
+    "range": null,
+    "chart": {
+      "seriesId": "trendforce-samsung-hbm-bit-output-share",
+      "year": 2025
+    }
   },
   {
     "id": "trendforce-samsung-hbm-output-share-2026-20260309",
@@ -67,9 +79,13 @@
     "period": "2026",
     "scope": "Company share of global HBM bit output, across facilities and HBM generations; not an output count or site-level figure.",
     "scopeLevel": "company",
-    "unit": "% of stated market or shipments",
+    "unit": "% of global HBM bit output",
     "value": 28,
-    "range": null
+    "range": null,
+    "chart": {
+      "seriesId": "trendforce-samsung-hbm-bit-output-share",
+      "year": 2026
+    }
   },
   {
     "id": "trendforce-nvidia-blackwell-mix-2025",
@@ -85,9 +101,13 @@
     "period": "2025",
     "scope": "Blackwell share of NVIDIA high-end GPU shipments globally; not a shipment count, all GPUs, or a factory allocation.",
     "scopeLevel": "company",
-    "unit": "% of stated market or shipments",
+    "unit": "% of NVIDIA high-end GPU shipments",
     "value": 80,
-    "range": null
+    "range": null,
+    "chart": {
+      "seriesId": "trendforce-nvidia-blackwell-shipment-share",
+      "year": 2025
+    }
   },
   {
     "id": "trendforce-nvidia-blackwell-mix-2026",
@@ -95,7 +115,7 @@
     "subject": "Blackwell share of NVIDIA high-end GPU shipments",
     "evidenceType": "estimate",
     "estimateKind": "forecast",
-    "qualifier": "more than",
+    "qualifier": null,
     "publisher": "TrendForce",
     "sourceDate": "2026-04-08",
     "sourceUrl": "https://www.trendforce.com/presscenter/news/20260408-13003.html",
@@ -103,9 +123,13 @@
     "period": "2026",
     "scope": "Blackwell share of NVIDIA high-end GPU shipments globally; not a shipment count, all GPUs, or a factory allocation.",
     "scopeLevel": "company",
-    "unit": "% of stated market or shipments",
-    "value": 70,
-    "range": null
+    "unit": "% of NVIDIA high-end GPU shipments",
+    "value": 71,
+    "range": null,
+    "chart": {
+      "seriesId": "trendforce-nvidia-blackwell-shipment-share",
+      "year": 2026
+    }
   },
   {
     "id": "trendforce-nvidia-high-end-growth-2025",
@@ -123,6 +147,594 @@
     "scopeLevel": "company",
     "unit": "% year-over-year growth",
     "value": 55,
+    "range": null,
+    "chart": {
+      "seriesId": "trendforce-nvidia-high-end-shipment-growth",
+      "year": 2025
+    }
+  },
+  {
+    "id": "trendforce-nvidia-blackwell-mix-2025-20260408",
+    "companyId": "nvidia",
+    "subject": "Blackwell share of NVIDIA high-end GPU shipments",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "TrendForce",
+    "sourceDate": "2026-04-08",
+    "sourceUrl": "https://www.trendforce.com/presscenter/news/20260408-13003.html",
+    "methodology": "TrendForce industry projection; the public article does not describe the calculation or underlying sample.",
+    "period": "2025",
+    "scope": "Blackwell share of NVIDIA high-end GPU shipments globally; not a shipment count, all GPUs, or a factory allocation.",
+    "scopeLevel": "company",
+    "unit": "% of NVIDIA high-end GPU shipments",
+    "value": 61,
+    "range": null,
+    "chart": {
+      "seriesId": "trendforce-nvidia-blackwell-shipment-share",
+      "year": 2025
+    }
+  },
+  {
+    "id": "trendforce-nvidia-high-end-growth-2026",
+    "companyId": "nvidia",
+    "subject": "NVIDIA high-end GPU shipment growth",
+    "evidenceType": "estimate",
+    "estimateKind": "forecast",
+    "qualifier": "approximately",
+    "publisher": "TrendForce",
+    "sourceDate": "2026-09-18",
+    "sourceUrl": "https://www.trendforce.com/presscenter/news/20260918-13241.html",
+    "methodology": "TrendForce industry projection; the public article does not describe the calculation or underlying sample.",
+    "period": "2026 vs 2025",
+    "scope": "Year-over-year change in NVIDIA high-end GPU shipments worldwide; not shipment units or company revenue.",
+    "scopeLevel": "company",
+    "unit": "% year-over-year growth",
+    "value": 30,
+    "range": null,
+    "chart": {
+      "seriesId": "trendforce-nvidia-high-end-shipment-growth",
+      "year": 2026
+    }
+  },
+  {
+    "id": "counterpoint-sk-hynix-hbm-revenue-share-2025q2",
+    "companyId": "sk-hynix",
+    "subject": "HBM share of global revenue",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "Counterpoint Research",
+    "sourceDate": "2026-09-02",
+    "sourceUrl": "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share",
+    "methodology": "Counterpoint’s quarterly HBM table gives rounded revenue shares. Its public summary omits the underlying company revenue estimates and allocation method.",
+    "period": "Q2 2025",
+    "scope": "Supplier share of total global HBM revenue across HBM generations.",
+    "scopeLevel": "company",
+    "unit": "% of global HBM revenue",
+    "value": 64,
+    "range": null,
+    "chart": {
+      "seriesId": "counterpoint-sk-hynix-hbm-revenue-share",
+      "year": 2025,
+      "quarter": 2
+    }
+  },
+  {
+    "id": "counterpoint-sk-hynix-hbm-revenue-share-2025q3",
+    "companyId": "sk-hynix",
+    "subject": "HBM share of global revenue",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "Counterpoint Research",
+    "sourceDate": "2026-09-02",
+    "sourceUrl": "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share",
+    "methodology": "Counterpoint’s quarterly HBM table gives rounded revenue shares. Its public summary omits the underlying company revenue estimates and allocation method.",
+    "period": "Q3 2025",
+    "scope": "Supplier share of total global HBM revenue across HBM generations.",
+    "scopeLevel": "company",
+    "unit": "% of global HBM revenue",
+    "value": 56,
+    "range": null,
+    "chart": {
+      "seriesId": "counterpoint-sk-hynix-hbm-revenue-share",
+      "year": 2025,
+      "quarter": 3
+    }
+  },
+  {
+    "id": "counterpoint-sk-hynix-hbm-revenue-share-2025q4",
+    "companyId": "sk-hynix",
+    "subject": "HBM share of global revenue",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "Counterpoint Research",
+    "sourceDate": "2026-09-02",
+    "sourceUrl": "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share",
+    "methodology": "Counterpoint’s quarterly HBM table gives rounded revenue shares. Its public summary omits the underlying company revenue estimates and allocation method.",
+    "period": "Q4 2025",
+    "scope": "Supplier share of total global HBM revenue across HBM generations.",
+    "scopeLevel": "company",
+    "unit": "% of global HBM revenue",
+    "value": 57,
+    "range": null,
+    "chart": {
+      "seriesId": "counterpoint-sk-hynix-hbm-revenue-share",
+      "year": 2025,
+      "quarter": 4
+    }
+  },
+  {
+    "id": "counterpoint-sk-hynix-hbm-revenue-share-2026q1",
+    "companyId": "sk-hynix",
+    "subject": "HBM share of global revenue",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "Counterpoint Research",
+    "sourceDate": "2026-09-02",
+    "sourceUrl": "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share",
+    "methodology": "Counterpoint’s quarterly HBM table gives rounded revenue shares. Its public summary omits the underlying company revenue estimates and allocation method.",
+    "period": "Q1 2026",
+    "scope": "Supplier share of total global HBM revenue across HBM generations.",
+    "scopeLevel": "company",
+    "unit": "% of global HBM revenue",
+    "value": 58,
+    "range": null,
+    "chart": {
+      "seriesId": "counterpoint-sk-hynix-hbm-revenue-share",
+      "year": 2026,
+      "quarter": 1
+    }
+  },
+  {
+    "id": "counterpoint-sk-hynix-hbm-revenue-share-2026q2",
+    "companyId": "sk-hynix",
+    "subject": "HBM share of global revenue",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "Counterpoint Research",
+    "sourceDate": "2026-09-02",
+    "sourceUrl": "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share",
+    "methodology": "Counterpoint’s quarterly HBM table gives rounded revenue shares. Its public summary omits the underlying company revenue estimates and allocation method.",
+    "period": "Q2 2026",
+    "scope": "Supplier share of total global HBM revenue across HBM generations.",
+    "scopeLevel": "company",
+    "unit": "% of global HBM revenue",
+    "value": 50,
+    "range": null,
+    "chart": {
+      "seriesId": "counterpoint-sk-hynix-hbm-revenue-share",
+      "year": 2026,
+      "quarter": 2
+    }
+  },
+  {
+    "id": "counterpoint-samsung-hbm-revenue-share-2025q2",
+    "companyId": "samsung",
+    "subject": "HBM share of global revenue",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "Counterpoint Research",
+    "sourceDate": "2026-09-02",
+    "sourceUrl": "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share",
+    "methodology": "Counterpoint’s quarterly HBM table gives rounded revenue shares. Its public summary omits the underlying company revenue estimates and allocation method.",
+    "period": "Q2 2025",
+    "scope": "Supplier share of total global HBM revenue across HBM generations.",
+    "scopeLevel": "company",
+    "unit": "% of global HBM revenue",
+    "value": 15,
+    "range": null,
+    "chart": {
+      "seriesId": "counterpoint-samsung-hbm-revenue-share",
+      "year": 2025,
+      "quarter": 2
+    }
+  },
+  {
+    "id": "counterpoint-samsung-hbm-revenue-share-2025q3",
+    "companyId": "samsung",
+    "subject": "HBM share of global revenue",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "Counterpoint Research",
+    "sourceDate": "2026-09-02",
+    "sourceUrl": "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share",
+    "methodology": "Counterpoint’s quarterly HBM table gives rounded revenue shares. Its public summary omits the underlying company revenue estimates and allocation method.",
+    "period": "Q3 2025",
+    "scope": "Supplier share of total global HBM revenue across HBM generations.",
+    "scopeLevel": "company",
+    "unit": "% of global HBM revenue",
+    "value": 23,
+    "range": null,
+    "chart": {
+      "seriesId": "counterpoint-samsung-hbm-revenue-share",
+      "year": 2025,
+      "quarter": 3
+    }
+  },
+  {
+    "id": "counterpoint-samsung-hbm-revenue-share-2025q4",
+    "companyId": "samsung",
+    "subject": "HBM share of global revenue",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "Counterpoint Research",
+    "sourceDate": "2026-09-02",
+    "sourceUrl": "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share",
+    "methodology": "Counterpoint’s quarterly HBM table gives rounded revenue shares. Its public summary omits the underlying company revenue estimates and allocation method.",
+    "period": "Q4 2025",
+    "scope": "Supplier share of total global HBM revenue across HBM generations.",
+    "scopeLevel": "company",
+    "unit": "% of global HBM revenue",
+    "value": 22,
+    "range": null,
+    "chart": {
+      "seriesId": "counterpoint-samsung-hbm-revenue-share",
+      "year": 2025,
+      "quarter": 4
+    }
+  },
+  {
+    "id": "counterpoint-samsung-hbm-revenue-share-2026q1",
+    "companyId": "samsung",
+    "subject": "HBM share of global revenue",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "Counterpoint Research",
+    "sourceDate": "2026-09-02",
+    "sourceUrl": "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share",
+    "methodology": "Counterpoint’s quarterly HBM table gives rounded revenue shares. Its public summary omits the underlying company revenue estimates and allocation method.",
+    "period": "Q1 2026",
+    "scope": "Supplier share of total global HBM revenue across HBM generations.",
+    "scopeLevel": "company",
+    "unit": "% of global HBM revenue",
+    "value": 21,
+    "range": null,
+    "chart": {
+      "seriesId": "counterpoint-samsung-hbm-revenue-share",
+      "year": 2026,
+      "quarter": 1
+    }
+  },
+  {
+    "id": "counterpoint-samsung-hbm-revenue-share-2026q2",
+    "companyId": "samsung",
+    "subject": "HBM share of global revenue",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "Counterpoint Research",
+    "sourceDate": "2026-09-02",
+    "sourceUrl": "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share",
+    "methodology": "Counterpoint’s quarterly HBM table gives rounded revenue shares. Its public summary omits the underlying company revenue estimates and allocation method.",
+    "period": "Q2 2026",
+    "scope": "Supplier share of total global HBM revenue across HBM generations.",
+    "scopeLevel": "company",
+    "unit": "% of global HBM revenue",
+    "value": 33,
+    "range": null,
+    "chart": {
+      "seriesId": "counterpoint-samsung-hbm-revenue-share",
+      "year": 2026,
+      "quarter": 2
+    }
+  },
+  {
+    "id": "counterpoint-micron-hbm-revenue-share-2025q2",
+    "companyId": "micron",
+    "subject": "HBM share of global revenue",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "Counterpoint Research",
+    "sourceDate": "2026-09-02",
+    "sourceUrl": "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share",
+    "methodology": "Counterpoint’s quarterly HBM table gives rounded revenue shares. Its public summary omits the underlying company revenue estimates and allocation method.",
+    "period": "Q2 2025",
+    "scope": "Supplier share of total global HBM revenue across HBM generations.",
+    "scopeLevel": "company",
+    "unit": "% of global HBM revenue",
+    "value": 21,
+    "range": null,
+    "chart": {
+      "seriesId": "counterpoint-micron-hbm-revenue-share",
+      "year": 2025,
+      "quarter": 2
+    }
+  },
+  {
+    "id": "counterpoint-micron-hbm-revenue-share-2025q3",
+    "companyId": "micron",
+    "subject": "HBM share of global revenue",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "Counterpoint Research",
+    "sourceDate": "2026-09-02",
+    "sourceUrl": "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share",
+    "methodology": "Counterpoint’s quarterly HBM table gives rounded revenue shares. Its public summary omits the underlying company revenue estimates and allocation method.",
+    "period": "Q3 2025",
+    "scope": "Supplier share of total global HBM revenue across HBM generations.",
+    "scopeLevel": "company",
+    "unit": "% of global HBM revenue",
+    "value": 21,
+    "range": null,
+    "chart": {
+      "seriesId": "counterpoint-micron-hbm-revenue-share",
+      "year": 2025,
+      "quarter": 3
+    }
+  },
+  {
+    "id": "counterpoint-micron-hbm-revenue-share-2025q4",
+    "companyId": "micron",
+    "subject": "HBM share of global revenue",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "Counterpoint Research",
+    "sourceDate": "2026-09-02",
+    "sourceUrl": "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share",
+    "methodology": "Counterpoint’s quarterly HBM table gives rounded revenue shares. Its public summary omits the underlying company revenue estimates and allocation method.",
+    "period": "Q4 2025",
+    "scope": "Supplier share of total global HBM revenue across HBM generations.",
+    "scopeLevel": "company",
+    "unit": "% of global HBM revenue",
+    "value": 21,
+    "range": null,
+    "chart": {
+      "seriesId": "counterpoint-micron-hbm-revenue-share",
+      "year": 2025,
+      "quarter": 4
+    }
+  },
+  {
+    "id": "counterpoint-micron-hbm-revenue-share-2026q1",
+    "companyId": "micron",
+    "subject": "HBM share of global revenue",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "Counterpoint Research",
+    "sourceDate": "2026-09-02",
+    "sourceUrl": "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share",
+    "methodology": "Counterpoint’s quarterly HBM table gives rounded revenue shares. Its public summary omits the underlying company revenue estimates and allocation method.",
+    "period": "Q1 2026",
+    "scope": "Supplier share of total global HBM revenue across HBM generations.",
+    "scopeLevel": "company",
+    "unit": "% of global HBM revenue",
+    "value": 21,
+    "range": null,
+    "chart": {
+      "seriesId": "counterpoint-micron-hbm-revenue-share",
+      "year": 2026,
+      "quarter": 1
+    }
+  },
+  {
+    "id": "counterpoint-micron-hbm-revenue-share-2026q2",
+    "companyId": "micron",
+    "subject": "HBM share of global revenue",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "Counterpoint Research",
+    "sourceDate": "2026-09-02",
+    "sourceUrl": "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share",
+    "methodology": "Counterpoint’s quarterly HBM table gives rounded revenue shares. Its public summary omits the underlying company revenue estimates and allocation method.",
+    "period": "Q2 2026",
+    "scope": "Supplier share of total global HBM revenue across HBM generations.",
+    "scopeLevel": "company",
+    "unit": "% of global HBM revenue",
+    "value": 18,
+    "range": null,
+    "chart": {
+      "seriesId": "counterpoint-micron-hbm-revenue-share",
+      "year": 2026,
+      "quarter": 2
+    }
+  },
+  {
+    "id": "kgi-nvidia-training-gpu-shipments-2025",
+    "companyId": "nvidia",
+    "subject": "AI training GPU shipments",
+    "evidenceType": "estimate",
+    "estimateKind": "forecast",
+    "qualifier": null,
+    "publisher": "KGI Research",
+    "sourceDate": "2025-07-07",
+    "sourceUrl": "https://www.kgi.com.hk/en/-/media/files/kgishk/research-reports/tw-reports/it-hardware-07072025e.pdf",
+    "methodology": "KGI’s AI training market forecast discusses platform ramps and customer demand on pp. 3–4. The public report omits a reproducible build-up of the unit totals.",
+    "period": "2025",
+    "scope": "Worldwide NVIDIA AI training GPU shipments, including GB and HGX series.",
+    "scopeLevel": "company",
+    "unit": "million GPUs",
+    "value": 5.19,
+    "range": null,
+    "chart": {
+      "seriesId": "kgi-nvidia-training-gpu-shipments",
+      "year": 2025
+    }
+  },
+  {
+    "id": "kgi-nvidia-training-gpu-shipments-2026",
+    "companyId": "nvidia",
+    "subject": "AI training GPU shipments",
+    "evidenceType": "estimate",
+    "estimateKind": "forecast",
+    "qualifier": null,
+    "publisher": "KGI Research",
+    "sourceDate": "2025-07-07",
+    "sourceUrl": "https://www.kgi.com.hk/en/-/media/files/kgishk/research-reports/tw-reports/it-hardware-07072025e.pdf",
+    "methodology": "KGI’s AI training market forecast discusses platform ramps and customer demand on pp. 3–4. The public report omits a reproducible build-up of the unit totals.",
+    "period": "2026",
+    "scope": "Worldwide NVIDIA AI training GPU shipments, including GB and HGX series.",
+    "scopeLevel": "company",
+    "unit": "million GPUs",
+    "value": 6.28,
+    "range": null,
+    "chart": {
+      "seriesId": "kgi-nvidia-training-gpu-shipments",
+      "year": 2026
+    }
+  },
+  {
+    "id": "kgi-amd-training-gpu-shipments-2026",
+    "companyId": "amd",
+    "subject": "AI training GPU shipments",
+    "evidenceType": "estimate",
+    "estimateKind": "forecast",
+    "qualifier": null,
+    "publisher": "KGI Research",
+    "sourceDate": "2025-07-07",
+    "sourceUrl": "https://www.kgi.com.hk/en/-/media/files/kgishk/research-reports/tw-reports/it-hardware-07072025e.pdf",
+    "methodology": "KGI’s AI training market forecast discusses platform ramps and customer demand on pp. 3–4. The public report omits a reproducible build-up of the unit totals.",
+    "period": "2026",
+    "scope": "Worldwide AMD AI training GPU shipments.",
+    "scopeLevel": "company",
+    "unit": "million GPUs",
+    "value": 1.26,
+    "range": null,
+    "chart": {
+      "seriesId": "kgi-amd-training-gpu-shipments",
+      "year": 2026
+    }
+  },
+  {
+    "id": "kgi-amd-training-gpu-share-2026",
+    "companyId": "amd",
+    "subject": "Share of AI training GPU shipments",
+    "evidenceType": "estimate",
+    "estimateKind": "forecast",
+    "qualifier": null,
+    "publisher": "KGI Research",
+    "sourceDate": "2025-07-07",
+    "sourceUrl": "https://www.kgi.com.hk/en/-/media/files/kgishk/research-reports/tw-reports/it-hardware-07072025e.pdf",
+    "methodology": "KGI’s AI training market forecast gives a 15–20% share range on p. 4. The report does not assign a probability level to the range.",
+    "period": "2026",
+    "scope": "AMD share of worldwide AI training GPU unit shipments.",
+    "scopeLevel": "company",
+    "unit": "% of training GPU shipments",
+    "value": null,
+    "range": {
+      "low": 15,
+      "high": 20
+    },
+    "chart": {
+      "seriesId": "kgi-amd-training-gpu-share",
+      "year": 2026
+    }
+  },
+  {
+    "id": "hana-sk-hynix-pt6-hbm-capacity-2026",
+    "companyId": "sk-hynix",
+    "subject": "Cheongju P&T6 HBM back-end capacity",
+    "evidenceType": "estimate",
+    "estimateKind": "forecast",
+    "qualifier": null,
+    "publisher": "Hana Securities",
+    "sourceDate": "2026-09-02",
+    "sourceUrl": "https://file.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/09/01/Semiconductor_Backend_260902_F.pdf#page=5",
+    "methodology": "The SK hynix site table on p. 5 cites press reporting for P&T6’s wafer-equivalent processing capacity. It provides no wafer-to-bit conversion or utilization data.",
+    "period": "2026",
+    "scope": "HBM back-end processing capacity at Cheongju P&T6 on a wafer-equivalent basis.",
+    "scopeLevel": "facility",
+    "unit": "wafer equivalents per month",
+    "value": 8000,
+    "range": null,
+    "chart": {
+      "seriesId": "hana-sk-hynix-pt6-hbm-capacity",
+      "year": 2026
+    },
+    "facilitySourceEvidence": "The report has a dedicated P&T6 row under SK hynix in its HBM back-end site table."
+  },
+  {
+    "id": "hana-sk-hynix-pt6-hbm-capacity-2027",
+    "companyId": "sk-hynix",
+    "subject": "Cheongju P&T6 HBM back-end capacity",
+    "evidenceType": "estimate",
+    "estimateKind": "forecast",
+    "qualifier": null,
+    "publisher": "Hana Securities",
+    "sourceDate": "2026-09-02",
+    "sourceUrl": "https://file.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/09/01/Semiconductor_Backend_260902_F.pdf#page=5",
+    "methodology": "The SK hynix site table on p. 5 cites press reporting for P&T6’s wafer-equivalent processing capacity. It provides no wafer-to-bit conversion or utilization data.",
+    "period": "2027",
+    "scope": "HBM back-end processing capacity at Cheongju P&T6 on a wafer-equivalent basis.",
+    "scopeLevel": "facility",
+    "unit": "wafer equivalents per month",
+    "value": 20000,
+    "range": null,
+    "chart": {
+      "seriesId": "hana-sk-hynix-pt6-hbm-capacity",
+      "year": 2027
+    },
+    "facilitySourceEvidence": "The report has a dedicated P&T6 row under SK hynix in its HBM back-end site table."
+  },
+  {
+    "id": "etnews-sk-hynix-pt6-hbm-increment-20261115",
+    "companyId": "sk-hynix",
+    "subject": "Potential additional HBM4 capacity at Cheongju P&T6",
+    "evidenceType": "estimate",
+    "estimateKind": "forecast",
+    "qualifier": "more than",
+    "publisher": "ETNews",
+    "sourceDate": "2026-11-15",
+    "sourceUrl": "https://www.etnews.com/20261113000212",
+    "methodology": "ETNews cites an unnamed industry source for the full-operation increment. The report gives no utilization assumptions or wafer-to-bit conversion.",
+    "period": "At full operation",
+    "scope": "Incremental HBM4 packaging and test capacity under a potential P&T6 expansion.",
+    "scopeLevel": "facility",
+    "unit": "wafer equivalents per month",
+    "value": 20000,
+    "range": null,
+    "facilitySourceEvidence": "The quoted industry source explicitly names P&T6 when estimating the increment."
+  },
+  {
+    "id": "reuters-cxmt-hbm3e-yield-20261028",
+    "companyId": "cxmt",
+    "subject": "HBM3E production yield",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "Reuters",
+    "sourceDate": "2026-10-28",
+    "sourceUrl": "https://www.streetinsider.com/Reuters/Exclusive-Chinas%2BCXMT%2Bto%2Bstart%2Badvanced%2BAI%2Bmemory%2Bproduction%2Bdespite%2Bpoor%2Byields%2C%2Bsources%2Bsay/27243159.html",
+    "methodology": "Reuters cites two people familiar with the matter. It does not publish the run sizes, test conditions or facilities behind the range.",
+    "period": "As of October 2026",
+    "scope": "Share of CXMT HBM3E chips meeting specification. The report gives no facility attribution.",
+    "scopeLevel": "company",
+    "unit": "% of chips meeting specification",
+    "value": null,
+    "range": {
+      "low": 20,
+      "high": 30
+    }
+  },
+  {
+    "id": "monitoring-analytics-pjm-delayed-load-20260925",
+    "companyId": "pjm",
+    "subject": "Delayed or canceled data-center load growth",
+    "evidenceType": "estimate",
+    "estimateKind": "historical",
+    "qualifier": null,
+    "publisher": "Monitoring Analytics",
+    "sourceDate": "2026-09-25",
+    "sourceUrl": "https://www.monitoringanalytics.com/filings/2026/IMM_Answer_to_PJM_Answer_Docket_No_ER26-3380_20260925.pdf",
+    "methodology": "The market monitor compared 4,016.9 MW of delayed or canceled load as of September 21 with the 9,481 MW increase between auctions. Filing notes 28–29 cite Industrial Info Resources project tracking corroborated by public data.",
+    "period": "2026/27 to 2028/29 delivery years",
+    "scope": "PJM grid region. Denominator is forecast growth in data-center load, measured in MW.",
+    "scopeLevel": "regional",
+    "unit": "% of forecast load growth",
+    "value": 42,
     "range": null
   }
 ]
