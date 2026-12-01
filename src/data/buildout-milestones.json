@@ -1,0 +1,400 @@
+[
+  {
+    "id": "abilene-stargate",
+    "title": "Stargate I at Lancium Clean Campus",
+    "location": "Abilene, Texas",
+    "companyIds": [
+      "crusoe",
+      "nvidia",
+      "oracle",
+      "openai"
+    ],
+    "roles": [
+      "Lancium · campus developer",
+      "Crusoe · data center developer",
+      "Oracle · cloud provider",
+      "OpenAI · compute customer",
+      "NVIDIA · accelerator supplier"
+    ],
+    "projectId": "crusoe-oracle-abilene",
+    "assetId": "stargate-abilene",
+    "events": [
+      {
+        "id": "abilene-initial-build",
+        "stage": "under construction",
+        "title": "Crusoe discloses its first 200 MW phase",
+        "detail": "Crusoe reported it was building the initial data center at Lancium Clean Campus. The 1.2 GW in the release described planned capacity across the full campus.",
+        "sourceDate": "2024-07-18",
+        "publisher": "Crusoe",
+        "sourceUrl": "https://www.crusoe.ai/resources/newsroom/crusoe-200mw-ai-data-center"
+      },
+      {
+        "id": "abilene-phase-two-build",
+        "stage": "under construction",
+        "title": "Construction begins on six more buildings",
+        "detail": "The second phase would bring the campus to eight buildings and a planned 1.2 GW of power capacity. Crusoe initially expected the six-building phase to finish in mid-2026.",
+        "sourceDate": "2025-03-18",
+        "publisher": "Crusoe",
+        "sourceUrl": "https://www.crusoe.ai/resources/newsroom/crusoe-expands-ai-data-center-campus-in-abilene-to-1-2-gigawatts"
+      },
+      {
+        "id": "abilene-first-power",
+        "stage": "energized",
+        "title": "First two buildings receive power",
+        "detail": "Crusoe said the first two buildings were energized within a year of construction starting in June 2024. Oracle began delivering NVIDIA GB200 racks in June 2025.",
+        "sourceDate": "2025-09-30",
+        "publisher": "Crusoe",
+        "sourceUrl": "https://www.crusoe.ai/resources/newsroom/crusoe-announces-flagship-abilene-data-center-is-live"
+      },
+      {
+        "id": "abilene-phase-one-operating",
+        "stage": "operating",
+        "title": "Oracle runs first-phase workloads",
+        "detail": "Crusoe reported that initial training and inference workloads were running on Oracle Cloud Infrastructure. The update covered the first phase of the eight-building campus.",
+        "sourceDate": "2025-09-30",
+        "publisher": "Crusoe",
+        "sourceUrl": "https://www.crusoe.ai/resources/newsroom/crusoe-announces-flagship-abilene-data-center-is-live"
+      },
+      {
+        "id": "abilene-phase-two-revision",
+        "stage": "revised",
+        "title": "Second-phase target moves to year-end 2026",
+        "detail": "Crusoe shifted its forecast for completion of the six additional buildings from mid-2026 to the end of the year.",
+        "eventDate": "2026-03-27",
+        "sourceDate": "2026-03-27",
+        "publisher": "Crusoe",
+        "sourceUrl": "https://www.crusoe.ai/resources/newsroom/crusoe-announces-new-900-mw-ai-factory-campus-in-abilene-texas-to-support-microsoft-ai-infrastructure",
+        "locator": "Delivering gigascale AI infrastructure on accelerated timelines"
+      },
+      {
+        "id": "abilene-campus-nearly-complete",
+        "stage": "under construction",
+        "title": "Oracle reports campus nearly complete",
+        "detail": "Oracle reported that training had taken place at Abilene and the campus was nearing completion. The statement leaves the handover date for the remaining buildings and total energized capacity undisclosed.",
+        "sourceDate": "2026-11-20",
+        "publisher": "Oracle",
+        "sourceUrl": "https://www.oracle.com/news/announcement/oracle-statement-2026-11-20/"
+      }
+    ]
+  },
+  {
+    "id": "childress-horizon",
+    "title": "IREN Horizon deployments for Microsoft",
+    "location": "Childress, Texas",
+    "companyIds": [
+      "iren",
+      "microsoft",
+      "nvidia"
+    ],
+    "roles": [
+      "IREN · campus developer and cloud provider",
+      "Microsoft · cloud customer",
+      "NVIDIA · accelerator supplier"
+    ],
+    "assetId": "iren-childress",
+    "events": [
+      {
+        "id": "childress-microsoft-contract",
+        "stage": "contracted",
+        "title": "Microsoft signs a five-year GPU cloud agreement",
+        "detail": "IREN announced approximately $9.7 billion in contract value across four phases originally scheduled for 2026. The contract covers 200 MW of critical IT load at IREN’s broader 750 MW Childress campus.",
+        "sourceDate": "2025-11-03",
+        "publisher": "IREN",
+        "sourceUrl": "https://www.iren.com/resources/blog/iren-signs97-billion-agreement-with-microsoft-to-deploy-ai-cloud-infrastructure"
+      },
+      {
+        "id": "childress-horizon-one",
+        "stage": "operating",
+        "title": "Microsoft accepts Horizon 1",
+        "detail": "IREN confirmed handover and customer acceptance of the first 50 MW IT-load deployment. NVIDIA tested the GB300 installation and granted it Exemplar Cloud status.",
+        "sourceDate": "2026-08-13",
+        "publisher": "IREN",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1878848/000114036126032638/ef20080141_ex99-1.htm",
+        "locator": "Form 8-K, Exhibit 99.1"
+      },
+      {
+        "id": "childress-horizon-network-change",
+        "stage": "revised",
+        "title": "Microsoft requests a network design change",
+        "detail": "IREN confirmed Horizon 1 remained in service while the companies discussed dates, fees, credits and reimbursements for a requested network redesign. The filing left revised handover dates for the remaining phases open.",
+        "sourceDate": "2026-11-05",
+        "publisher": "IREN",
+        "sourceUrl": "https://irisenergy.gcs-web.com/static-files/67ed720a-021d-471a-8d9c-ea109edec817",
+        "locator": "Form 10-Q, Recent Developments · Customer Delivery"
+      },
+      {
+        "id": "childress-horizon-remaining-phases",
+        "stage": "under construction",
+        "title": "Horizon 2–4 advance to late-stage construction",
+        "detail": "IREN’s quarterly development update identified the remaining three phases as being in late-stage construction and confirmed that Horizon 1 was in service.",
+        "sourceDate": "2026-11-05",
+        "publisher": "IREN",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm",
+        "locator": "Form 8-K, Exhibit 99.1 · Development and platform updates"
+      }
+    ]
+  },
+  {
+    "id": "fairwater-mount-pleasant",
+    "title": "Microsoft Fairwater",
+    "location": "Mount Pleasant, Wisconsin",
+    "companyIds": [
+      "microsoft"
+    ],
+    "roles": [
+      "Microsoft · investor and operator"
+    ],
+    "projectId": "microsoft-mount-pleasant",
+    "assetId": "microsoft-mount-pleasant",
+    "events": [
+      {
+        "id": "fairwater-investment-announcement",
+        "stage": "announced",
+        "title": "Microsoft pledges $3.3 billion for Wisconsin infrastructure",
+        "detail": "Microsoft included a new Mount Pleasant data center in its Wisconsin cloud and AI infrastructure pledge. The amount is a multi-year investment commitment.",
+        "eventDate": "2024-05-08",
+        "sourceDate": "2024-05-08",
+        "publisher": "Microsoft",
+        "sourceUrl": "https://news.microsoft.com/source/2024/05/08/microsoft-announces-3-3-billion-investment-in-wisconsin-to-spur-artificial-intelligence-innovation-and-economic-growth/"
+      },
+      {
+        "id": "fairwater-late-construction",
+        "stage": "under construction",
+        "title": "Fairwater reaches its final construction phases",
+        "detail": "Microsoft expected the first facility to come online in early 2026. It separately pledged another $4 billion over three years to build a second Wisconsin data center.",
+        "sourceDate": "2025-09-18",
+        "publisher": "Microsoft",
+        "sourceUrl": "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/"
+      },
+      {
+        "id": "fairwater-first-facility-operating",
+        "stage": "operating",
+        "title": "Microsoft confirms first facility is operational",
+        "detail": "Microsoft brought equipment online and began startup activities in April 2026. It confirmed construction completion and full operation of the first facility in June.",
+        "sourceDate": "2026-06-23",
+        "publisher": "Microsoft",
+        "sourceUrl": "https://news.microsoft.com/source/2026/06/23/microsoft-completes-construction-on-first-datacenter-facility-in-mount-pleasant-wisconsin/"
+      }
+    ]
+  },
+  {
+    "id": "hyperion-richland-parish",
+    "title": "Meta Hyperion",
+    "location": "Richland Parish, Louisiana",
+    "companyIds": [
+      "meta"
+    ],
+    "roles": [
+      "Meta · construction manager and tenant",
+      "Blue Owl Capital–managed funds · majority owner in the joint venture",
+      "Entergy Louisiana · utility"
+    ],
+    "projectId": "meta-hyperion",
+    "assetId": "meta-hyperion",
+    "events": [
+      {
+        "id": "hyperion-site-selected",
+        "stage": "announced",
+        "title": "Meta selects Richland Parish for its AI campus",
+        "detail": "Louisiana Economic Development announced a $10 billion project at the former Franklin Farm site in northeast Louisiana.",
+        "eventDate": "2024-12-04",
+        "sourceDate": "2024-12-04",
+        "publisher": "Louisiana Economic Development",
+        "sourceUrl": "https://www.opportunitylouisiana.gov/news/meta-selects-northeast-louisiana-as-site-of-10-billion-artificial-intelligence-optimized-data-center-governor-jeff-landry-calls-investment-a-new-chapter-for-state"
+      },
+      {
+        "id": "hyperion-construction-power",
+        "stage": "under construction",
+        "title": "Entergy completes supply work for construction power",
+        "detail": "Entergy Louisiana reported completing work to provide 10 MW of power for construction at the Meta site. The figure describes the construction supply.",
+        "sourceDate": "2025-04-22",
+        "publisher": "Entergy Louisiana",
+        "sourceUrl": "https://www.entergy.com/news/entergy-louisiana-supports-metas-new-data-center-with-infrastructure-upgrades-in-richland-parish"
+      },
+      {
+        "id": "hyperion-first-power-settlement",
+        "stage": "contracted",
+        "title": "Louisiana approves the first phase’s power settlement",
+        "detail": "The Louisiana Public Service Commission accepted a settlement that gives Entergy conditional approval to build generation and transmission for the initial Meta project. The order covers utility infrastructure for the first phase.",
+        "eventDate": "2025-08-20",
+        "sourceDate": "2025-08-29",
+        "publisher": "Louisiana Public Service Commission",
+        "sourceUrl": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=nDWn%2Fjuc2%2BA%3D",
+        "locator": "Order U-37425, sections III–V"
+      },
+      {
+        "id": "hyperion-blue-owl-financing",
+        "stage": "contracted",
+        "title": "Blue Owl funds and Meta form a joint venture",
+        "detail": "Blue Owl Capital–managed funds took an 80% stake and Meta retained 20%. They pledged to fund their respective shares of approximately $27 billion for buildings and long-lived power, cooling and connectivity infrastructure. Meta agreed to lease the campus facilities once complete.",
+        "eventDate": "2025-10-21",
+        "sourceDate": "2025-10-21",
+        "publisher": "Meta",
+        "sourceUrl": "https://about.fb.com/news/2025/10/meta-blue-owl-capital-develop-hyperion-data-center/"
+      },
+      {
+        "id": "hyperion-second-power-agreement",
+        "stage": "contracted",
+        "title": "Entergy and Meta reach a second power agreement",
+        "detail": "Entergy announced a separate utility service agreement to support the expansion and projected about $2 billion in additional customer savings over 20 years. Its generation and transmission application proceeded under Louisiana docket U-37882.",
+        "sourceDate": "2026-03-27",
+        "publisher": "Entergy Louisiana",
+        "sourceUrl": "https://www.entergy.com/news/entergy-louisiana-announces-a-new-agreement-with-meta-that-will-deliver-an-additional-2b-in-customer-savings"
+      },
+      {
+        "id": "hyperion-expansion-announced",
+        "stage": "revised",
+        "title": "Meta expands its planned compute capacity to 5 GW",
+        "detail": "Meta described the expanded buildout as more than $50 billion in regional investment. The new figure covers the wider expansion, while the 2025 joint venture figure covered specified buildings and supporting infrastructure.",
+        "eventDate": "2026-07-13",
+        "sourceDate": "2026-07-13",
+        "publisher": "Meta",
+        "sourceUrl": "https://datacenters.atmeta.com/2026/07/deepening-our-investment-in-richland-parish-louisiana/"
+      }
+    ]
+  },
+  {
+    "id": "project-rainier",
+    "title": "AWS Project Rainier",
+    "location": "Multiple U.S. data centers, including St. Joseph County, Indiana",
+    "companyIds": [
+      "amazon",
+      "anthropic"
+    ],
+    "roles": [
+      "AWS · cloud operator and accelerator designer",
+      "Anthropic · compute customer and deployment partner"
+    ],
+    "projectId": "amazon-project-rainier",
+    "events": [
+      {
+        "id": "rainier-build-disclosure",
+        "stage": "announced",
+        "title": "AWS names the Trainium2 buildout",
+        "detail": "AWS disclosed it was building a distributed cluster with Anthropic and described a planned deployment of hundreds of thousands of Trainium2 chips.",
+        "sourceDate": "2024-12-03",
+        "publisher": "AWS",
+        "sourceUrl": "https://press.aboutamazon.com/2024/12/aws-trainium2-instances-now-generally-available"
+      },
+      {
+        "id": "rainier-operational",
+        "stage": "operating",
+        "title": "AWS reports Rainier operational across several sites",
+        "detail": "The operator reported almost 500,000 Trainium2 chips across the cluster and identified St. Joseph County, Indiana, as one of the sites. AWS gave no site-by-site chip count or energized load in this disclosure.",
+        "sourceDate": "2025-10-29",
+        "publisher": "Amazon",
+        "sourceUrl": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster"
+      },
+      {
+        "id": "rainier-earnings-update",
+        "stage": "operating",
+        "title": "Amazon reports more than 500,000 chips in the cluster",
+        "detail": "Amazon’s earnings release reported more than 500,000 Trainium2 chips in Rainier and said Anthropic was using them to train Claude. Project-specific capital spending and utilization were unavailable.",
+        "sourceDate": "2026-02-05",
+        "publisher": "Amazon Investor Relations",
+        "sourceUrl": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/"
+      }
+    ]
+  },
+  {
+    "id": "core-scientific-coreweave-portfolio",
+    "title": "Core Scientific delivery for CoreWeave",
+    "location": "Five U.S. data centers",
+    "companyIds": [
+      "core-scientific",
+      "coreweave"
+    ],
+    "roles": [
+      "Core Scientific · colocation provider",
+      "CoreWeave · colocation customer and primary obligor"
+    ],
+    "events": [
+      {
+        "id": "core-scientific-coreweave-billing",
+        "stage": "operating",
+        "title": "Core Scientific reports 485 MW billable",
+        "detail": "Core Scientific reported approximately 590 MW of leased customer power to CoreWeave across five sites, of which 485 MW was billable as of September 30, 2026; the remaining 105 MW was in construction or commissioning. Billing is a delivery measure, not a direct measurement of actual power consumption. Certain licenses were assigned to a financing vehicle while CoreWeave remained a primary obligor.",
+        "eventDate": "2026-09-30",
+        "sourceDate": "2026-11-05",
+        "publisher": "Core Scientific",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm",
+        "locator": "Management discussion · 2026 highlights"
+      },
+      {
+        "id": "core-scientific-coreweave-site-billing",
+        "stage": "operating",
+        "title": "Core Scientific reports billing at five sites",
+        "detail": "As of November 5, the issuer listed about 260 MW billing at Denton, 75 MW at Dalton, 70 MW at Muskogee, 65 MW at Marble and 20 MW at Austin. Dalton had about 175 MW leased and an estimated early-2027 completion. These site figures describe the same portfolio as the September snapshot and use approximate values.",
+        "eventDate": "2026-11-05",
+        "sourceDate": "2026-11-05",
+        "publisher": "Core Scientific",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000028/q3fy26earningsdeckvfinal.htm",
+        "locator": "Q3 2026 earnings presentation, slide 9"
+      }
+    ]
+  },
+  {
+    "id": "nscale-monarch",
+    "title": "Monarch Compute Campus",
+    "location": "Mason County, West Virginia",
+    "companyIds": [
+      "nscale",
+      "anthropic",
+      "nvidia"
+    ],
+    "roles": [
+      "Nscale · campus and service provider",
+      "Anthropic · prospective compute customer",
+      "NVIDIA · hardware platform"
+    ],
+    "projectId": "nscale-monarch",
+    "events": [
+      {
+        "id": "monarch-anthropic-services",
+        "stage": "contracted",
+        "title": "Anthropic signs four service agreements",
+        "detail": "The agreements cover planned Vera Rubin infrastructure at Monarch, with payments up to approximately $44.6 billion contingent on delivery and service availability.",
+        "eventDate": "2026-08-25",
+        "sourceDate": "2026-11-12",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm",
+        "publisher": "Nscale",
+        "locator": "Customers and Business Model, Anthropic Services Agreements"
+      },
+      {
+        "id": "monarch-financing-gap",
+        "stage": "under construction",
+        "title": "Nscale reports construction and a financing gap",
+        "detail": "Nscale disclosed construction activity at Monarch and estimated $21–22 billion for GPUs and other compute equipment. It reported no binding commitments for required financing under the Anthropic services agreements as of the filing.",
+        "sourceDate": "2026-11-12",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm",
+        "publisher": "Nscale",
+        "locator": "Risk Factors and Business, Facilities"
+      }
+    ]
+  },
+  {
+    "id": "nscale-loughton",
+    "title": "Loughton grid connection and Microsoft agreement",
+    "location": "Loughton, United Kingdom",
+    "companyIds": [
+      "nscale",
+      "microsoft"
+    ],
+    "roles": [
+      "Nscale · data center developer",
+      "Microsoft · customer for the terminated statement of work"
+    ],
+    "events": [
+      {
+        "id": "loughton-connection-withdrawal",
+        "stage": "revised",
+        "title": "Grid connection withdrawal ends a statement of work",
+        "detail": "Nscale said a local power provider withdrew the scheduled connection date and associated allocation for Loughton. A $3.22 billion Microsoft statement of work ended. Nscale reported that its other statements of work were unaffected and that it was exploring alternative power for the project.",
+        "sourceDate": "2026-11-12",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm",
+        "publisher": "Nscale",
+        "locator": "Business, Customers and Business Model"
+      }
+    ]
+  }
+]

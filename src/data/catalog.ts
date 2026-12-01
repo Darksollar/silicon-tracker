@@ -1,7 +1,7 @@
 import type { AtlasDataProvider, Layer, LayerId, Region } from './schema';
 
 export const layers: Layer[] = [
-  { id: 'materials', label: 'Silicon wafers', shortLabel: 'Materials', color: '#7ac6de', ink: '#4c98ab', shape: 'square' },
+  { id: 'materials', label: 'Wafers & materials', shortLabel: 'Materials', color: '#7ac6de', ink: '#4c98ab', shape: 'square' },
   { id: 'foundry', label: 'Logic fabs', shortLabel: 'Foundry', color: '#74efc0', ink: '#126451', shape: 'circle' },
   { id: 'memory', label: 'Memory', shortLabel: 'Memory', color: '#ffd084', ink: '#885518', shape: 'diamond' },
   { id: 'equipment', label: 'Equipment', shortLabel: 'Equipment', color: '#9fc3ff', ink: '#365d9a', shape: 'frame' },

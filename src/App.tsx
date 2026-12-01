@@ -1,24 +1,27 @@
 import { geoDistance, geoInterpolate } from 'd3-geo';
-import { BarChart3, BookOpen, Factory, Globe2, List, PanelRight, Search } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { BarChart3, BookOpen, Building2, Factory, Globe2, List, PanelRight, Search } from 'lucide-react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { AtlasCanvas } from './components/AtlasCanvas';
 import { AtlasLayers } from './components/AtlasLayers';
 import { LocationPanel } from './components/LocationPanel';
 import { LocationList } from './components/LocationList';
 import { SearchDialog } from './components/SearchDialog';
-import { ResearchDesk } from './components/ResearchDesk';
 import { ProjectPipeline } from './components/ProjectPipeline';
 import { dataCenterProjects } from './data/pipeline';
 import { corporations, corporationFor, loadMetrics } from './data/corporations';
 import type { MetricSeries } from './data/research-schema';
+import { defaultBuildoutSelection, readBuildoutSelection, writeBuildoutSelection } from './data/buildout-selection';
+import type { BuildoutSelection } from './data/buildout-selection';
 import { TraceRail } from './components/TraceRail';
 import { layers, regions } from './data/catalog';
 import type { AtlasDataProvider, AtlasDataset, Coordinates, Facility, LayerId, Region, SupplyTrace } from './data/schema';
 import { wrapLongitude } from './globe/renderer';
 import type { Camera, MapConnection, Projection } from './globe/renderer';
 
-type View = 'atlas' | 'locations' | 'research' | 'pipeline' | 'methodology';
+type View = 'atlas' | 'locations' | 'research' | 'buildout' | 'pipeline' | 'methodology';
+const CorporateBuildout = lazy(() => import('./components/CorporateBuildout'));
+const ResearchDesk = lazy(() => import('./components/ResearchDesk'));
 
 interface Route {
   view: View;
@@ -29,12 +32,15 @@ interface Route {
   traceId: string | null;
   connectionId: string | null;
   company: string;
+  buildout: BuildoutSelection | null;
+  project: string | null;
 }
 
 const pages = [
   { id: 'atlas', label: 'Atlas', icon: Globe2 },
   { id: 'locations', label: 'Assets', icon: List },
   { id: 'research', label: 'Companies', icon: BarChart3 },
+  { id: 'buildout', label: 'Corporate Buildout', icon: Building2 },
   { id: 'pipeline', label: 'Pipeline', icon: Factory },
   { id: 'methodology', label: 'Method', icon: BookOpen },
 ] as const;
@@ -44,13 +50,16 @@ const endOfLife = 'end-of-life';
 
 function readRoute(traces?: SupplyTrace[]): Route {
   const parameters = new URLSearchParams(window.location.search);
-  const view = parameters.get('view');
+  const requestedView = parameters.get('view');
+  const view = requestedView === 'research' && parameters.get('panel') === 'buildout'
+    ? 'buildout'
+    : pages.find(page => page.id === requestedView)?.id ?? 'atlas';
   const layer = layers.find(entry => entry.id === parameters.get('layer'));
   const requestedChain = parameters.get('chain');
   const chain = traces?.find(item => item.id === requestedChain);
   const traceId = traces ? chain?.id ?? null : requestedChain || null;
   return {
-    view: view === 'locations' || view === 'methodology' || view === 'research' || view === 'pipeline' ? view : 'atlas',
+    view,
     layer: layer?.id ?? null,
     site: parameters.has('site') ? parameters.get('site') || null : chain?.mainSite ?? defaultSite,
     projection: parameters.get('projection') === 'flat' ? 'flat' : 'globe',
@@ -58,6 +67,8 @@ function readRoute(traces?: SupplyTrace[]): Route {
     traceId,
     connectionId: traceId ? parameters.get('link') : null,
     company: parameters.get('company') || 'tsmc',
+    buildout: view === 'buildout' ? readBuildoutSelection(parameters) : null,
+    project: view === 'pipeline' ? parameters.get('project') : null,
   };
 }
 
@@ -69,6 +80,8 @@ function routeLink(route: Route) {
   if (route.projection !== 'globe') url.set('projection', route.projection);
   if (route.traceId && !route.trace) url.set('trace', 'off');
   if (route.view === 'research' && route.company !== 'tsmc') url.set('company', route.company);
+  if (route.view === 'buildout' && route.buildout) writeBuildoutSelection(url, route.buildout);
+  if (route.view === 'pipeline' && route.project) url.set('project', route.project);
   if (route.traceId) url.set('chain', route.traceId);
   if (route.traceId && route.connectionId) url.set('link', route.connectionId);
   return url.size ? '?' + url.toString() : window.location.pathname;
@@ -149,7 +162,7 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
   }, [provider]);
 
   useEffect(() => {
-    if ((route.view !== 'research' && !assetCompany) || series || seriesError) return;
+    if ((route.view !== 'research' && route.view !== 'buildout' && !assetCompany) || series || seriesError) return;
     let current = true;
     void loadMetrics().then(data => { if (current) setSeries(data); }, () => { if (current) setSeriesError(true); });
     return () => { current = false; };
@@ -279,12 +292,14 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
           </a>
           <nav aria-label="Main navigation" className="main-nav">
             {pages.map(({ id, label, icon: Icon }) => (
-              <a key={id} href={routeLink({ ...route, view: id })} aria-current={route.view === id ? 'page' : undefined} onClick={event => changeView(id, event)}>
-                <Icon size={16} aria-hidden="true" /><span>{label}</span>
+              <a key={id} href={routeLink({ ...route, view: id })} aria-current={route.view === id ? 'page' : undefined}
+                aria-label={id === 'buildout' ? label : undefined} onClick={event => changeView(id, event)}>
+                <Icon size={16} aria-hidden="true" />
+                <span>{id === 'buildout' && <span className="nav-buildout-prefix">Corporate </span>}{id === 'buildout' ? 'Buildout' : label}</span>
               </a>
             ))}
           </nav>
-          <button className="open-search" type="button" onClick={() => setSearchTrigger(value => value + 1)}>
+          <button className="open-search" type="button" aria-label="Search assets" onClick={() => setSearchTrigger(value => value + 1)}>
             <Search size={17} aria-hidden="true" /><span>Search assets</span><kbd>Ctrl K</kbd>
           </button>
         </div>
@@ -294,11 +309,19 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
           <div className="status-panel" role="alert"><h1>The asset dataset couldn't be loaded.</h1><button className="button" onClick={() => window.location.reload()}>Reload atlas</button></div>
         ) : !dataset ? (
           <div className="status-panel" role="status">Loading the atlas…</div>
+        ) : route.view === 'buildout' ? (
+          <Suspense fallback={<div className="status-panel" role="status">Loading corporate buildout…</div>}>
+            <CorporateBuildout selection={route.buildout ?? defaultBuildoutSelection} series={series ?? []}
+              pending={!series && !seriesError} error={seriesError} onChange={buildout => navigate({ ...route, buildout })} />
+          </Suspense>
         ) : route.view === 'research' ? (
-          <ResearchDesk company={company} series={series ?? []} pending={!series && !seriesError} error={seriesError}
-            sites={sites} relationships={dataset.relationships} onCompany={openCompany} onAsset={site => selectSite(site, 'research')} />
+          <Suspense fallback={<div className="status-panel" role="status">Loading company profiles…</div>}>
+            <ResearchDesk company={company} series={series ?? []} pending={!series && !seriesError} error={seriesError}
+              sites={sites} relationships={dataset.relationships} onCompany={openCompany} onAsset={site => selectSite(site, 'research')} />
+          </Suspense>
         ) : route.view === 'pipeline' ? (
-          <ProjectPipeline projects={dataCenterProjects} sites={sites} onAsset={site => selectSite(site, 'research')} />
+          <ProjectPipeline key={route.project ?? 'all'} projects={dataCenterProjects} sites={sites} linkedProject={route.project}
+            allProjectsHref={routeLink({ ...route, project: null })} onAsset={site => selectSite(site, 'research')} />
         ) : route.view === 'methodology' ? (
           <section className="methodology">
             <header className="method-heading">

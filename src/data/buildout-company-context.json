@@ -1,0 +1,119 @@
+[
+  {
+    "id": "alphabet-rpo-lease",
+    "companyId": "alphabet",
+    "title": "Backlog timing and future leases",
+    "period": "September 30, 2026",
+    "detail": "Alphabet expected to recognize just over 55% of total backlog over 24 months. It separately disclosed $130.5 billion of future payments for leases yet to commence, chiefly for data centers and energy infrastructure.",
+    "sourceDate": "2026-10-29",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm"
+  },
+  {
+    "id": "msft-recast-cloud",
+    "companyId": "microsoft",
+    "title": "Microsoft Cloud revenue",
+    "period": "FY2026 Q1 through FY2027 Q1",
+    "detail": "Microsoft’s recast series reports $49.1B, $51.5B, $54.5B, $59.3B and $63.9B. Microsoft Cloud includes Azure, Microsoft 365 commercial cloud and Industry solutions cloud. Azure is a component.",
+    "sourceDate": "2026-10-28",
+    "sourceUrl": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/metrics"
+  },
+  {
+    "id": "oracle-rpo-timing",
+    "companyId": "oracle",
+    "title": "Backlog recognition and unpaid capex",
+    "period": "August 31, 2026",
+    "detail": "Oracle expected to recognize about 13% of RPO in the next 12 months, 37% in months 13–36 and 34% in months 37–60. Unpaid capital expenditures of $6.247 billion are separately disclosed.",
+    "sourceDate": "2026-09-11",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"
+  },
+  {
+    "id": "meta-q3-financing-charge",
+    "companyId": "meta",
+    "title": "Financing and litigation charge",
+    "period": "Q3 2026 and nine months ended September 30",
+    "detail": "Meta included a $9.89 billion legal charge in Q3 operating expenses. Its nine-month financing flows included $24.91 billion in net note issuance proceeds and $2.77 billion in finance lease principal payments.",
+    "sourceDate": "2026-10-22",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"
+  },
+  {
+    "id": "coreweave-q3-delivery-financing",
+    "companyId": "coreweave",
+    "title": "Active power, contracted power and financing",
+    "period": "Q3 2026 update",
+    "detail": "CoreWeave reported over 1.7 GW active and over 4.6 GW contracted, with over 1.3 GW of the contracted total international. It closed a $2.6 billion delayed-draw facility and expected about $9 billion in customer prepayments and deposits within three months of the release.",
+    "sourceDate": "2026-11-10",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
+  },
+  {
+    "id": "nebius-q3-delay",
+    "companyId": "nebius",
+    "title": "Capacity timing and funding outlook",
+    "period": "Q3 2026 update",
+    "detail": "Nebius reported over 4 GW contracted. Some third-party capacity deliveries shifted from 2026 to the first half of 2027. Management expected prepayments, asset-backed financing and balance sheet funding to cover 75–85% of 2027 capex.",
+    "sourceDate": "2026-11-12",
+    "sourceUrl": "https://assets.nebius.com/assets/24c6bfb3-c90e-4076-9fe9-c2ab736b51ec/Nebius-SHL-2026-Q3.pdf"
+  },
+  {
+    "id": "nebius-clt1-agreement",
+    "companyId": "nebius",
+    "title": "AIB CLT1 colocation contract",
+    "period": "Agreement dated September 25, 2026",
+    "detail": "AIB contracted with Nebius for 50 MW of critical IT capacity in two halls for an initial 12-year term. AIB reported that financing had yet to be arranged. Project location and operational delivery remain open in this review.",
+    "sourceDate": "2026-11-16",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2070542/000121390026120619/ea0311821-10q_aibdata.htm"
+  },
+  {
+    "id": "nebius-q3-adjusted",
+    "companyId": "nebius",
+    "title": "AI cloud adjusted EBITDA",
+    "period": "Q3 2026",
+    "detail": "Nebius reported $518.2 million of AI cloud adjusted EBITDA, a non-GAAP measure that excludes depreciation and financing costs among other items.",
+    "sourceDate": "2026-11-12",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d1.htm"
+  },
+  {
+    "id": "core-scientific-q3-basis",
+    "companyId": "core-scientific",
+    "title": "Portfolio and billable power",
+    "period": "September 30, 2026",
+    "detail": "Core Scientific reported about 2.6 GW of controlled gross utility power and 1.7 GW of total leasable customer power. Of 590 MW leased to CoreWeave, 485 MW was billable and the remaining 105 MW was in construction or commissioning. CoreWeave funded $180.9 million of Core Scientific’s $1.5 billion nine-month company capex.",
+    "sourceDate": "2026-11-05",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm"
+  },
+  {
+    "id": "digitalocean-q3-screen",
+    "companyId": "digitalocean",
+    "title": "Committed capacity, backlog and lease facility",
+    "period": "Q3 2026 update",
+    "detail": "DigitalOcean reported $800 million of RPO, including $345 million expected within 12 months. It announced a Memphis data center launch and a $785 million equipment lease facility. Approximately 180 MW of portfolio commitments includes 20 MW expected in 2028.",
+    "sourceDate": "2026-11-03",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1582961/000162828026069125/a2026-q3dopressrelease.htm"
+  },
+  {
+    "id": "nscale-h1-monarch",
+    "companyId": "nscale",
+    "title": "Reported results and Monarch forecast",
+    "period": "Six months ended June 30, 2026 and project outlook",
+    "detail": "Nscale reported $140.6 million of revenue and a $1.0201 billion net loss for the six months. Its separate Monarch plan forecast $21–22 billion of GPU and other compute equipment capex, subject to financing.",
+    "sourceDate": "2026-11-12",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm"
+  },
+  {
+    "id": "cerebras-q3-operating-margins",
+    "companyId": "cerebras",
+    "title": "GAAP and adjusted operating margins",
+    "period": "Q3 2026",
+    "detail": "Cerebras reported a negative 106% GAAP operating margin and a negative 14% non-GAAP core operating margin. The latter excludes items including warrant amortization, stock compensation and certain pass-through amounts.",
+    "sourceDate": "2026-11-12",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026073366/cbrsannouncesfinancialresu.htm"
+  },
+  {
+    "id": "tsmc-q3-local-earnings",
+    "companyId": "tsmc",
+    "title": "Consolidated financial results",
+    "period": "Q3 2026",
+    "detail": "TSMC reported NT$1,494.24 billion in revenue and NT$763.06 billion in net income across the group.",
+    "sourceDate": "2026-10-15",
+    "sourceUrl": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/526b65af7305df2dde6b9ece6812b1fdf1e49f9b/3Q26%20EarningsRelease.pdf"
+  }
+]

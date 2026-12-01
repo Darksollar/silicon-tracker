@@ -833,6 +833,8 @@ export const traces: SupplyTrace[] = [
 ];
 
 export const supplementalSources: Record<string, Source[]> = {
+  'amat-singapore': [{ label: 'Applied Materials · Tampines expansion and volume production', url: 'https://investors.appliedmaterials.com/news-releases/news-release-details/applied-materials-expands-singapore-manufacturing-support-ai', asOf: '2026-06-09' }],
+  'ase-penang': [{ label: 'ASE · Malaysian facilities and ADI acquisition', url: 'https://ase.aseglobal.com/about-ase/manufacturing-facilities/ase-malaysia/' }],
   phoenix: [evidence.arizonaAddress, evidence.blackwell],
   hsinchu: [evidence.tsmcFabs],
   tainan: [evidence.tainan],

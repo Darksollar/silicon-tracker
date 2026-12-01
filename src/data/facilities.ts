@@ -1,4 +1,6 @@
 import { globalFacilities, globalProfiles } from './global-assets';
+import { extraManufacturingFacilities, extraManufacturingProfiles } from './extra-manufacturing-assets';
+import { extraInfrastructureFacilities, extraInfrastructureProfiles } from './extra-infrastructure-assets';
 import type { AssetProfile, AtlasDataset } from './schema';
 import { profiles, relationships, supplementalSources, traces } from './supply-chain';
 
@@ -15,7 +17,7 @@ function mergeAssetProfiles(
   return merged;
 }
 
-const resolvedProfiles = mergeAssetProfiles(globalProfiles, profiles);
+const resolvedProfiles = mergeAssetProfiles({ ...globalProfiles, ...extraManufacturingProfiles, ...extraInfrastructureProfiles }, profiles);
 
 const dataset: AtlasDataset = {
   id: 'atlas-research-2026-11',
@@ -23,6 +25,8 @@ const dataset: AtlasDataset = {
   mode: 'preview',
   facilities: [
     ...globalFacilities,
+    ...extraManufacturingFacilities,
+    ...extraInfrastructureFacilities,
     {
       id: 'hsinchu', name: 'TSMC Fab 12A & Headquarters', label: 'Hsinchu', organization: 'TSMC',
       locality: 'Hsinchu, Taiwan', region: 'east-asia', layer: 'foundry',

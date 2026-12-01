@@ -318,17 +318,17 @@
       {
         "value": 500000,
         "unit": null,
-        "label": "Nearly 500,000 Trainium2 chips",
+        "label": "More than 500,000 Trainium2 chips",
         "basis": "accelerator count, not MW or IT load",
         "scope": "Project Rainier cluster across multiple U.S. data centers."
       }
     ],
     "expectedDates": "Operating since 2025; Amazon's page describes the cluster as fully operational.",
     "status": "operating",
-    "statusNote": "Amazon reports nearly half a million Trainium2 chips and says the multi-site cluster is fully operational. It does not publish a project-level MW/GW figure.",
-    "sourceDate": "2025-06-24",
-    "sourceUrl": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster",
-    "statusSourceDate": "2025-06-24",
+    "statusNote": "Amazon described the multi-site cluster as fully operational in October 2025 and reported more than 500,000 Trainium2 chips in February 2026. The company has published no project-level MW/GW figure in these sources.",
+    "sourceDate": "2026-02-05",
+    "sourceUrl": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/",
+    "statusSourceDate": "2025-10-29",
     "statusSourceUrl": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster"
   },
   {
@@ -1096,6 +1096,15 @@
         "scope": "SoftBank Q2 FY2026 portfolio as of September 30, 2026; more specific than the earlier 10 GW-scale project headline.",
         "sourceDate": "2026-11-10",
         "sourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf"
+      },
+      {
+        "value": 10,
+        "unit": "GW",
+        "label": "10 GW planned new generation",
+        "basis": "Generation target for the integrated DOE program",
+        "scope": "Separate from data-center IT load. DOE described at least 9.2 GW of planned natural-gas generation.",
+        "sourceDate": "2026-03",
+        "sourceUrl": "https://www.energy.gov/sites/default/files/2026-03/FACT_SHEET_Portsmouth_AI.pdf"
       }
     ],
     "expectedDates": "SoftBank described the project as preparing for construction as of September 30, 2026; no energization date disclosed.",
@@ -1253,5 +1262,226 @@
     "sourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf",
     "statusSourceDate": "2026-11-10",
     "statusSourceUrl": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf"
+  },
+  {
+    "id": "homer-city-energy-campus",
+    "name": "Homer City Energy Campus",
+    "location": "Homer City, Pennsylvania, United States",
+    "country": "United States",
+    "owner": "Homer City Redevelopment (developer; final ownership not specified)",
+    "partners": [
+      "Kiewit Power Constructors",
+      "GE Vernova (turbines)",
+      "Amazon Data Services (PIT100 preliminary plan applicant)"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 4.4,
+        "unit": "GW",
+        "label": "4.4 GW generation in DOE’s November review",
+        "basis": "Combined-cycle gas generation",
+        "scope": "DOE’s proposed loan-guarantee review covers generation and a gas pipeline. The 4.4 GW and original 4.5 GW figures describe the same generation project.",
+        "sourceDate": "2026-11-06",
+        "sourceUrl": "https://www.energy.gov/sites/default/files/2026-11/Homer%20City-Lateral%20Pipeline.pdf#page=1"
+      },
+      {
+        "value": 4.5,
+        "unit": "GW",
+        "label": "Up to 4.5 GW generation in the 2025 announcement",
+        "basis": "Gas-fired generation capacity, not data center IT load.",
+        "scope": "Earlier description of the same power project. Use the DOE figure for the later environmental review scope."
+      }
+    ],
+    "expectedDates": "The developer reported the first two turbines delivered and set by its November 17 update. The reviewed sources do not give an operating date for the data center.",
+    "status": "announced",
+    "statusNote": "The data center badge reflects the PIT100 preliminary plan. The adjacent gas generation plant is under construction, as reported in the developer’s November 17 turbine update.",
+    "sourceDate": "2025-04-02",
+    "sourceUrl": "https://www.gevernova.com/news/print/pdf/node/143794",
+    "statusSourceDate": "2026-10-14",
+    "statusSourceUrl": "https://www.indianacountypa.gov/wp-content/uploads/October-14-2026-Minutes.pdf#page=3",
+    "additionalSources": [
+      {
+        "label": "Generation construction update",
+        "date": "2026-11-17",
+        "url": "https://www.homercityredevelopment.com/post/homer-city-generation-announces-delivery-of-first-two-ge-vernova-7ha-02-natural-gas-turbines"
+      }
+    ]
+  },
+  {
+    "id": "doe-paducah-ai-campus",
+    "name": "Paducah AI and energy campus",
+    "location": "Paducah DOE site, Kentucky, United States",
+    "country": "United States",
+    "owner": "Brookfield (selected data center developer and operator)",
+    "partners": [
+      "U.S. Department of Energy",
+      "NextEra Energy (planned energy infrastructure)",
+      "Big Rivers Electric Power Corporation",
+      "Jackson Purchase Energy Cooperative",
+      "Paducah Power System"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 1.8,
+        "unit": "GW",
+        "label": "1.8 GW planned AI and HPC campus",
+        "basis": "Campus capacity; IT versus gross basis not specified.",
+        "scope": "Proposed campus, not operating load. Separate planned 2 GW gas generation and up to 2.6 GW battery power are not additive data-center capacity."
+      }
+    ],
+    "expectedDates": "Construction expected to be completed in 2031.",
+    "status": "announced",
+    "statusNote": "DOE announced developer selections in July 2026; the power service agreement remained subject to Kentucky regulatory approval.",
+    "sourceDate": "2026-07-29",
+    "sourceUrl": "https://stage.energy.gov/articles/energy-department-announces-partnership-expand-reliable-affordable-energy-access-and-power",
+    "statusSourceDate": "2026-07-29",
+    "statusSourceUrl": "https://stage.energy.gov/articles/energy-department-announces-partnership-expand-reliable-affordable-energy-access-and-power"
+  },
+  {
+    "id": "google-horndal",
+    "name": "Horndal Data Center",
+    "location": "Horndal, Avesta Municipality, Sweden",
+    "country": "Sweden",
+    "owner": "Google",
+    "partners": [],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Google’s project page targets completion in 2028, subject to external factors.",
+    "status": "under construction",
+    "statusNote": "Google broke ground June 2, 2026. The first facility is designed for air cooling and readiness for off-site heat recovery; no operating heat connection is established.",
+    "sourceDate": "2026-06-02",
+    "sourceUrl": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/blue-yellow-and-green-google-invests-in-its-first-data-center-in-sweden/",
+    "statusSourceDate": "2026-06-02",
+    "statusSourceUrl": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/blue-yellow-and-green-google-invests-in-its-first-data-center-in-sweden/",
+    "additionalSources": [
+      {
+        "label": "Google project schedule",
+        "url": "https://www.datacenters.google/locations/horndal/"
+      }
+    ]
+  },
+  {
+    "id": "google-cedar-rapids",
+    "name": "Cedar Rapids Data Center",
+    "location": "Cedar Rapids, Iowa, United States",
+    "country": "United States",
+    "owner": "Google",
+    "partners": [],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Opening date not disclosed.",
+    "status": "announced",
+    "statusNote": "Google announced development in May 2025. Its $7 billion Iowa investment also covers Council Bluffs expansion and workforce programs, so it is not a Cedar Rapids-only cost.",
+    "sourceDate": "2025-05-30",
+    "sourceUrl": "https://blog.google/feed/new-7-billion-investment-iowa/",
+    "statusSourceDate": "2025-05-30",
+    "statusSourceUrl": "https://blog.google/feed/new-7-billion-investment-iowa/"
+  },
+  {
+    "id": "google-chesterfield",
+    "name": "Google Chester Campus",
+    "location": "Chesterfield County, Virginia, United States",
+    "country": "United States",
+    "owner": "Google",
+    "partners": [],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Chesterfield County expected the first building to finish in late 2027 as of September 2026.",
+    "status": "under construction",
+    "statusNote": "The county confirmed construction at the Chester campus near Meadowville Technology Park. Watkins Centre and Upper Magnolia Green are separate Google sites. The $9 billion Virginia program covers broader cloud and AI infrastructure.",
+    "sourceDate": "2025-08-27",
+    "sourceUrl": "https://blog.google/company-news/inside-google/company-announcements/google-american-innovation-virginia/",
+    "statusSourceDate": "2026-09-17",
+    "statusSourceUrl": "https://www.chesterfield.gov/m/newsflash/Home/Detail/7553"
+  },
+  {
+    "id": "campus-ai-seine-et-marne",
+    "name": "Campus AI",
+    "location": "Seine-et-Marne, France; municipality not specified",
+    "country": "France",
+    "owner": "Campus AI joint venture",
+    "partners": [
+      "Bpifrance",
+      "MGX",
+      "Mistral AI",
+      "NVIDIA",
+      "GE Vernova (grid equipment)"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 1.4,
+        "unit": "GW",
+        "label": "Up to 1.4 GW planned campus capacity",
+        "basis": "Campus capacity; IT versus gross power basis not specified.",
+        "scope": "Proposed full campus, not operating capacity."
+      }
+    ],
+    "expectedDates": "Grid switchgear delivery expected in 2027; campus commissioning date not disclosed.",
+    "status": "announced",
+    "statusNote": "GE Vernova describes a January 2026 agreement for 420 kV switchgear. The voltage is not campus power capacity and the announcement does not confirm an operating facility.",
+    "sourceDate": "2026-05-20",
+    "sourceUrl": "https://stage.gevernova.com/electrification/stories/ge-vernovas-sf6-free-technology-electrify-europes-largest-ai-campus-france",
+    "statusSourceDate": "2026-05-20",
+    "statusSourceUrl": "https://stage.gevernova.com/electrification/stories/ge-vernovas-sf6-free-technology-electrify-europes-largest-ai-campus-france"
+  },
+  {
+    "id": "google-michigan-city",
+    "name": "Google Michigan City / Project Maize",
+    "location": "Michigan City, Indiana, United States",
+    "country": "United States",
+    "owner": "Google",
+    "partners": [
+      "Phoenix Construction (site preparation and remediation)"
+    ],
+    "scope": "single campus",
+    "capacities": [],
+    "expectedDates": "Opening date unavailable in the reviewed sources.",
+    "status": "under construction",
+    "statusNote": "Michigan City’s October 20 council minutes describe the Royal Road development as fully permitted and under construction. Earlier site preparation and remediation do not establish operating capacity.",
+    "sourceDate": "2025-09-03",
+    "sourceUrl": "https://michigancityin.gov/wp-content/uploads/2025/11/4974-taxpayer-agreement-for-project-Maize-402-Royal-Road.pdf#page=1",
+    "statusSourceDate": "2026-10-20",
+    "statusSourceUrl": "https://michigancityin.gov/wp-content/uploads/2026/10/10-20-2026.pdf#page=12",
+    "relatedAssetIds": [
+      "google-michigan-city"
+    ]
+  },
+  {
+    "id": "nscale-monarch",
+    "name": "Monarch Compute Campus",
+    "location": "Mason County, West Virginia, United States",
+    "country": "United States",
+    "owner": "Nscale",
+    "partners": [
+      "Anthropic (GPU service customer)",
+      "NVIDIA (planned Vera Rubin systems)"
+    ],
+    "scope": "single campus",
+    "capacities": [
+      {
+        "value": 1.37,
+        "unit": "GW",
+        "label": "1.37 GW initial IT load target",
+        "basis": "Planned IT load",
+        "scope": "Initial development. The separately reported gross power target for the phase is 2 GW."
+      },
+      {
+        "value": 2,
+        "unit": "GW",
+        "label": "2 GW initial gross power target",
+        "basis": "Planned gross power",
+        "scope": "Same initial development as the 1.37 GW IT load target."
+      }
+    ],
+    "expectedDates": "Nscale targeted the initial 2 GW gross power and corresponding 1.37 GW IT load for the first half of 2028 in its November filing.",
+    "status": "under construction",
+    "statusNote": "Nscale reports works underway. The planned Anthropic service tranches depend on delivery and availability. Nscale reported it had yet to obtain binding commitments for required financing as of the filing.",
+    "sourceDate": "2026-11-12",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm",
+    "statusSourceDate": "2026-11-12",
+    "statusSourceUrl": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm"
   }
 ]

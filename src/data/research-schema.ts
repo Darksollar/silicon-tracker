@@ -143,6 +143,7 @@ export interface DataCenterProject {
   sourceUrl: string;
   statusSourceDate: string;
   statusSourceUrl: string;
+  additionalSources?: { label: string; date?: string; url: string }[];
   relatedAssetIds?: string[];
 }
 

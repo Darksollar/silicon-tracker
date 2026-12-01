@@ -6,6 +6,8 @@ import type { Facility } from '../data/schema';
 interface Props {
   projects: DataCenterProject[];
   sites: Facility[];
+  linkedProject: string | null;
+  allProjectsHref: string;
   onAsset: (site: Facility) => void;
 }
 
@@ -18,7 +20,7 @@ const statusLabels: Record<DataCenterProjectStatus, string> = {
   operating: 'Operating',
 };
 
-export function ProjectPipeline({ projects, sites, onAsset }: Props) {
+export function ProjectPipeline({ projects, sites, linkedProject, allProjectsHref, onAsset }: Props) {
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('all');
   const [owner, setOwner] = useState('all');
@@ -31,9 +33,9 @@ export function ProjectPipeline({ projects, sites, onAsset }: Props) {
       const matchesStatus = status === 'all' || project.status === status;
       const matchesOwner = owner === 'all' || project.owner === owner;
       const haystack = [project.name, project.location, project.country, project.owner, project.partners.join(' '), project.statusNote].join(' ').toLowerCase();
-      return matchesStatus && matchesOwner && (!term || haystack.includes(term));
+      return (!linkedProject || project.id === linkedProject) && matchesStatus && matchesOwner && (!term || haystack.includes(term));
     }).sort((a, b) => statuses.indexOf(a.status) - statuses.indexOf(b.status) || a.name.localeCompare(b.name));
-  }, [owner, projects, query, status]);
+  }, [linkedProject, owner, projects, query, status]);
   const capacityDisclosures = projects.filter(project => project.capacities.length > 0).length;
 
   return (
@@ -45,7 +47,7 @@ export function ProjectPipeline({ projects, sites, onAsset }: Props) {
             <h1>Data-center project pipeline</h1>
             <p className="pipeline-description">Explore publicly disclosed projects by stage, sponsor, and capacity.</p>
           </div>
-          <p className="pipeline-asof">Source review <time dateTime="2026-11-27">Nov 27, 2026</time></p>
+          <p className="pipeline-asof">Source review <time dateTime="2026-12-01">Dec 1, 2026</time></p>
         </div>
         <dl className="pipeline-summary" aria-label="Project pipeline summary">
           <div><dt>Tracked projects</dt><dd>{projects.length}</dd></div>
@@ -54,7 +56,7 @@ export function ProjectPipeline({ projects, sites, onAsset }: Props) {
           <div><dt>With capacity disclosures</dt><dd>{capacityDisclosures}</dd></div>
         </dl>
       </header>
-      <div className="pipeline-controls">
+      {linkedProject ? <div className="pipeline-controls"><a className="button" href={allProjectsHref}>Browse all projects</a></div> : <div className="pipeline-controls">
         <label className="pipeline-search-field">
           <span>Search projects</span>
           <span className="pipeline-search"><Search size={17} aria-hidden="true" /><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Project, place, owner or partner" /></span>
@@ -62,7 +64,7 @@ export function ProjectPipeline({ projects, sites, onAsset }: Props) {
         <label><span>Status</span><select value={status} onChange={event => setStatus(event.target.value)}><option value="all">All stages</option>{statuses.map(stage => <option key={stage} value={stage}>{statusLabels[stage]}</option>)}</select></label>
         <label><span>Owner / sponsor</span><select value={owner} onChange={event => setOwner(event.target.value)}><option value="all">All owners</option>{owners.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
         <span className="pipeline-result-count" role="status">{filtered.length} {filtered.length === 1 ? 'project' : 'projects'}</span>
-      </div>
+      </div>}
       <div className="pipeline-grid">
         {filtered.map(project => {
           const related = project.relatedAssetIds?.map(id => byId.get(id)).filter((site): site is Facility => !!site) ?? [];
@@ -96,6 +98,9 @@ export function ProjectPipeline({ projects, sites, onAsset }: Props) {
               <div className="pipeline-source-row">
                 <a href={project.sourceUrl} target="_blank" rel="noreferrer">Project source · {project.sourceDate} <ArrowUpRight size={13} aria-hidden="true" /></a>
                 {project.statusSourceUrl !== project.sourceUrl && <a href={project.statusSourceUrl} target="_blank" rel="noreferrer">Stage source · {project.statusSourceDate} <ArrowUpRight size={13} aria-hidden="true" /></a>}
+                {project.additionalSources?.map(source => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">
+                  {source.label}{source.date && ' · ' + source.date} <ArrowUpRight size={13} aria-hidden="true" />
+                </a>)}
                 {related.map(site => <button key={site.id} onClick={() => onAsset(site)}>Locate on atlas <MapPin size={13} aria-hidden="true" /></button>)}
               </div>
             </article>

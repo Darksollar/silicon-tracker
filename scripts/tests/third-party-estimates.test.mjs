@@ -10,7 +10,11 @@ function validate(estimates, alterSeries = false) {
   try {
     mkdirSync(join(dir, 'src/data'), { recursive: true });
     mkdirSync(join(dir, 'scripts'), { recursive: true });
-    for (const file of ['series.json', 'hbm-disclosures.json', 'memory-signals.json', 'data-center-projects.json', 'spending-disclosures.json']) copyFileSync(resolve('src/data', file), join(dir, 'src/data', file));
+    for (const file of ['series.json', 'hbm-disclosures.json', 'memory-signals.json', 'data-center-projects.json', 'spending-disclosures.json',
+      'buildout-roster.json', 'buildout-financials.json', 'buildout-quarter-review.json', 'buildout-milestones.json', 'buildout-company-context.json',
+      'financing-evidence.json']) {
+      copyFileSync(resolve('src/data', file), join(dir, 'src/data', file));
+    }
     if (alterSeries) {
       const data = JSON.parse((awaitRead(join(dir, 'src/data/series.json'))));
       data[0].points[0].evidenceType = 'estimate';

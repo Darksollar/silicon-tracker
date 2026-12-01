@@ -166,5 +166,89 @@
     "scope": "Shares of Q2 technical infrastructure investment, not shares of total capex and not AI-only amounts.",
     "note": "The categories differ from the Q3 breakdown, which groups networking with servers.",
     "sourceUrl": "https://abc.xyz/investor/events/event-details/2026/2026-Q2-Earnings-Call-2026-GgTAq7Is0z/"
+  },
+  {
+    "id": "microsoft-2026-q3-guidance",
+    "companyId": "microsoft",
+    "type": "guidance",
+    "period": "Calendar 2026",
+    "sourceDate": "2026-10-28",
+    "sourceUrl": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1",
+    "value": "Approximately $170 billion",
+    "unit": "USD billions",
+    "scope": "Company-wide capital expenditures on management’s basis",
+    "note": "Revised from the April outlook after delays in third-party capacity deliveries."
+  },
+  {
+    "id": "microsoft-fy2027-q2-guidance",
+    "companyId": "microsoft",
+    "type": "guidance",
+    "period": "Fiscal Q2 2027",
+    "sourceDate": "2026-10-28",
+    "sourceUrl": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1",
+    "value": "More than $50 billion",
+    "unit": "USD billions",
+    "scope": "Company-wide capital expenditures on management’s basis",
+    "note": "Forecast issued with FY2027 Q1 results."
+  },
+  {
+    "id": "coreweave-2026-q3-guidance",
+    "companyId": "coreweave",
+    "type": "guidance",
+    "period": "Calendar 2026",
+    "sourceDate": "2026-11-10",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm",
+    "value": "$37–39 billion",
+    "unit": "USD billions",
+    "scope": "Company-wide capital expenditures",
+    "note": "Revised from the prior $35–39 billion range."
+  },
+  {
+    "id": "nebius-2026-q3-guidance",
+    "companyId": "nebius",
+    "type": "guidance",
+    "period": "Calendar 2026",
+    "sourceDate": "2026-11-12",
+    "sourceUrl": "https://assets.nebius.com/assets/24c6bfb3-c90e-4076-9fe9-c2ab736b51ec/Nebius-SHL-2026-Q3.pdf",
+    "value": "Approximately $27 billion",
+    "unit": "USD billions",
+    "scope": "Company-wide capital expenditures including intangibles",
+    "note": "Revised from $20–25 billion."
+  },
+  {
+    "id": "nebius-2027-initial-guidance",
+    "companyId": "nebius",
+    "type": "guidance",
+    "period": "Calendar 2027",
+    "sourceDate": "2026-11-12",
+    "sourceUrl": "https://assets.nebius.com/assets/24c6bfb3-c90e-4076-9fe9-c2ab736b51ec/Nebius-SHL-2026-Q3.pdf",
+    "value": "$40–45 billion",
+    "unit": "USD billions",
+    "scope": "Company-wide capital expenditures including intangibles",
+    "note": "Initial 2027 forecast."
+  },
+  {
+    "id": "tesla-2026-q3-guidance",
+    "companyId": "tesla",
+    "type": "guidance",
+    "period": "Calendar 2026",
+    "sourceDate": "2026-10-22",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+    "value": "More than $20 billion",
+    "unit": "USD billions",
+    "scope": "Company-wide capital expenditures",
+    "note": "The investment program spans compute and data centers, production assets and other corporate infrastructure."
+  },
+  {
+    "id": "tsmc-2026-q3-guidance",
+    "companyId": "tsmc",
+    "type": "guidance",
+    "period": "Calendar 2026",
+    "sourceDate": "2026-10-15",
+    "sourceUrl": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/eba4fac72873bf546b669bd2b5d973df5c93215d/TSMC%203Q26%20Transcript.pdf",
+    "value": "$60–64 billion",
+    "unit": "USD billions",
+    "scope": "Consolidated capital budget",
+    "note": "Reiterated on the Q3 2026 call. The budget supports multiple markets and production technologies."
   }
 ]

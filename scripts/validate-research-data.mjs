@@ -9,8 +9,14 @@ const hbmEvents = JSON.parse(readFileSync(resolve(root, 'src/data/hbm-disclosure
 const memorySignals = JSON.parse(readFileSync(resolve(root, 'src/data/memory-signals.json'), 'utf8'));
 const projects = JSON.parse(readFileSync(resolve(root, 'src/data/data-center-projects.json'), 'utf8'));
 const spendingDisclosures = JSON.parse(readFileSync(resolve(root, 'src/data/spending-disclosures.json'), 'utf8'));
+const buildoutRoster = JSON.parse(readFileSync(resolve(root, 'src/data/buildout-roster.json'), 'utf8'));
+const buildoutFinancials = ['buildout-financials', 'buildout-quarter-review'].flatMap(name => JSON.parse(readFileSync(resolve(root, 'src/data', name + '.json'), 'utf8')));
+const buildoutCases = JSON.parse(readFileSync(resolve(root, 'src/data/buildout-milestones.json'), 'utf8'));
+const buildoutCompanyContext = JSON.parse(readFileSync(resolve(root, 'src/data/buildout-company-context.json'), 'utf8'));
+const financingEvidence = JSON.parse(readFileSync(resolve(root, 'src/data/financing-evidence.json'), 'utf8'));
 const evidenceTypes = new Set(['reported', 'derived', 'guidance', 'announced', 'estimate']);
 const projectStatuses = new Set(['announced', 'permitted', 'under construction', 'energized', 'operating']);
+const projectScopes = new Set(['single campus', 'campus expansion', 'multi-campus program', 'AI cluster']);
 const memorySignalKinds = new Set(['capacity_expansion', 'customer_commitment']);
 const errors = [];
 
@@ -142,9 +148,13 @@ for (const project of projects) {
   if (!project.name || !project.location || !project.country || !project.owner) errors.push(project.id + ' is missing a name, location, country, or owner/sponsor statement.');
   if (!Array.isArray(project.partners) || !Array.isArray(project.capacities)) errors.push(project.id + ' must include partners and capacity arrays.');
   if (!projectStatuses.has(project.status)) errors.push(project.id + ' has an invalid pipeline status.');
+  if (!projectScopes.has(project.scope)) errors.push(project.id + ' has an invalid pipeline scope.');
   if (!project.expectedDates || !project.statusNote) errors.push(project.id + ' needs an expected-date disclosure and a status note.');
   if (!validSourceDate(project.sourceDate) || !validSourceDate(project.statusSourceDate)) errors.push(project.id + ' has an invalid source date.');
   if (!validUrl(project.sourceUrl) || !validUrl(project.statusSourceUrl)) errors.push(project.id + ' has an invalid project or status source URL.');
+  for (const source of project.additionalSources ?? []) {
+    if (!source.label || (source.date && !validSourceDate(source.date)) || !validUrl(source.url)) errors.push(project.id + ' has an invalid additional source.');
+  }
   for (const capacity of project.capacities ?? []) {
     if (!capacity.label || !capacity.basis || !capacity.scope) errors.push(project.id + ' has a capacity item missing its label, basis, or scope.');
     if (capacity.value !== null && (!Number.isFinite(capacity.value) || capacity.value < 0)) errors.push(project.id + ' has an invalid disclosed capacity value.');
@@ -161,9 +171,107 @@ for (const row of spendingDisclosures) {
   if (!validDate(row.sourceDate) || !validUrl(row.sourceUrl)) errors.push(row.id + ' has an invalid source date or URL.');
 }
 
+const buildoutCompanies = new Set();
+for (const row of buildoutRoster) {
+  if (!row.id || buildoutCompanies.has(row.id)) errors.push('Missing or duplicate buildout company id: ' + row.id);
+  buildoutCompanies.add(row.id);
+  if (!row.name || !row.role || !row.coverageNote || !row.signal || !['mag7', 'neocloud', 'other'].includes(row.group) || !['included', 'review'].includes(row.screening)) {
+    errors.push(row.id + ' has incomplete buildout roster fields.');
+  }
+  if (!validDate(row.reviewedOn) || !validDate(row.sourceDate) || row.reviewedOn < row.sourceDate || !validUrl(row.sourceUrl)) {
+    errors.push(row.id + ' has an invalid buildout review or source.');
+  }
+}
+const buildoutMetrics = new Set(['cash-capex', 'lease-inclusive-capex', 'finance-lease-additions', 'operating-cash-flow', 'revenue',
+  'operating-income', 'cloud-revenue', 'cloud-operating-income', 'accelerated-compute-revenue', 'contract-backlog', 'debt-principal',
+  'customer-concentration', 'depreciation', 'ai-hardware-cash-spending', 'compute-operating-expense', 'net-income']);
+const buildoutIds = new Set();
+const buildoutObservations = new Set();
+for (const row of buildoutFinancials) {
+  const key = [row.companyId, row.metric, row.periodStart, row.periodEnd, row.comparison].join('|');
+  if (!row.id || buildoutIds.has(row.id) || buildoutObservations.has(key)) errors.push('Missing or duplicate buildout observation: ' + row.id);
+  buildoutIds.add(row.id);
+  buildoutObservations.add(key);
+  if (!buildoutCompanies.has(row.companyId) || !buildoutMetrics.has(row.metric) || !row.periodLabel || !row.scope || !row.definition ||
+    !Number.isFinite(row.value) || (row.metric === 'customer-concentration' && (row.value < 0 || row.value > 100)) ||
+    !['reported', 'derived'].includes(row.evidenceType)) errors.push(row.id + ' has incomplete buildout observation fields.');
+  if (!validDate(row.periodStart) || !validDate(row.periodEnd) || !validDate(row.sourceDate) ||
+    row.periodStart >= row.periodEnd || row.periodEnd > row.sourceDate || !validUrl(row.sourceUrl)) {
+    errors.push(row.id + ' has an invalid buildout period or source.');
+  }
+  if (row.evidenceType === 'derived' && (!row.formula || !row.inputs?.length ||
+    row.inputs.some(input => !input.label || !Number.isFinite(input.value) || !validDate(input.sourceDate) || !validUrl(input.sourceUrl)))) {
+    errors.push(row.id + ' is missing a reproducible buildout derivation.');
+  }
+}
+const contextIds = new Set();
+for (const row of buildoutCompanyContext) {
+  if (!row.id || contextIds.has(row.id) || !buildoutCompanies.has(row.companyId) || !row.title || !row.period || !row.detail ||
+    !validDate(row.sourceDate) || !validUrl(row.sourceUrl)) errors.push('Incomplete or duplicate buildout context: ' + row.id);
+  contextIds.add(row.id);
+}
+
+const caseIds = new Set();
+const buildoutEventIds = new Set();
+for (const row of buildoutCases) {
+  if (!row.id || caseIds.has(row.id) || !row.title || !row.location || !row.roles?.length || !row.events?.length) {
+    errors.push('Incomplete or duplicate buildout timeline: ' + row.id);
+  }
+  caseIds.add(row.id);
+  if (!row.companyIds?.length || row.companyIds.some(id => !buildoutCompanies.has(id)) || (row.projectId && !projectIds.has(row.projectId))) {
+    errors.push(row.id + ' references an unknown buildout company or pipeline project.');
+  }
+  for (const event of row.events ?? []) {
+    if (!event.id || buildoutEventIds.has(event.id) || !event.title || !event.detail || !event.publisher ||
+      !(projectStatuses.has(event.stage) || ['revised', 'contracted'].includes(event.stage))) errors.push('Incomplete or duplicate buildout event: ' + event.id);
+    buildoutEventIds.add(event.id);
+    if (!validDate(event.sourceDate) || !validUrl(event.sourceUrl) || (event.eventDate && (!validDate(event.eventDate) || event.eventDate > event.sourceDate))) {
+      errors.push(event.id + ' has an invalid buildout milestone date or source.');
+    }
+  }
+}
+
+const financingCases = new Set();
+const financingTransactions = new Set();
+const coveredFinancingCases = new Set();
+const financingUnits = new Set(['USD million', 'USD billion', 'EUR million', 'GW', 'GW IT load', 'GW equivalent',
+  'MW', 'million TPUs', 'shares', 'million shares', 'percent']);
+const financingDateLabels = new Set(['Agreed', 'Announced', 'As of', 'Closed', 'Issued', 'Period ended']);
+if (!validDate(financingEvidence.reviewedOn)) errors.push('Financing evidence requires a review date.');
+for (const row of financingEvidence.cases) {
+  if (!row.id || financingCases.has(row.id) || !row.title || !row.summary ||
+    (row.projectId && !projectIds.has(row.projectId)) || (row.timelineId && !caseIds.has(row.timelineId))) {
+    errors.push('Incomplete, duplicate or unlinked financing case: ' + row.id);
+  }
+  financingCases.add(row.id);
+}
+for (const row of financingEvidence.transactions) {
+  if (!row.id || financingTransactions.has(row.id) || !financingCases.has(row.case) || !row.from_entity || !row.to_entity ||
+    !row.relationship || !row.status || !row.note || !row.source_locator || !validUrl(row.source_url) ||
+    (row.supporting_source_url && !validUrl(row.supporting_source_url))) {
+    errors.push('Incomplete or duplicate financing record: ' + row.id);
+  }
+  if (row.value === null ? row.unit !== null : !Number.isFinite(row.value) || row.value < 0 || !financingUnits.has(row.unit)) {
+    errors.push('Invalid financing amount or unit: ' + row.id);
+  }
+  if ((row.event_date !== null && (!validDate(row.event_date) || row.event_date > financingEvidence.reviewedOn)) ||
+    (row.event_month && (row.event_date !== null || !/^\d{4}-(0[1-9]|1[0-2])$/.test(row.event_month) ||
+      row.event_month > financingEvidence.reviewedOn.slice(0, 7))) ||
+    (row.date_label && (!financingDateLabels.has(row.date_label) || (!row.event_date && !row.event_month)))) {
+    errors.push('Invalid financing date: ' + row.id);
+  }
+  financingTransactions.add(row.id);
+  coveredFinancingCases.add(row.case);
+}
+for (const id of financingCases) {
+  if (!coveredFinancingCases.has(id)) errors.push('Financing case has no transactions: ' + id);
+}
+
 if (errors.length) {
   process.stderr.write(errors.slice(0, 40).join('\n') + '\n');
   process.exitCode = 1;
 } else {
   process.stdout.write('Validated ' + series.length + ' series, ' + observationCount + ' observations (' + derivedCount + ' derived), ' + estimates.length + ' independent estimates, ' + hbmEvents.length + ' HBM milestones, ' + memorySignals.length + ' memory signals, and ' + projects.length + ' data-center projects.\n');
+  process.stdout.write('Validated ' + buildoutRoster.length + ' buildout companies, ' + buildoutFinancials.length + ' supplemental financial observations, ' + contextIds.size + ' company context records, and ' + buildoutEventIds.size + ' deployment events.\n');
+  process.stdout.write('Validated ' + financingCases.size + ' financing cases and ' + financingTransactions.size + ' transaction records.\n');
 }

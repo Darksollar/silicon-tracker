@@ -1,0 +1,2469 @@
+[
+  {
+    "id": "apple-cash-capex-2025-12-27",
+    "companyId": "apple",
+    "metric": "cash-capex",
+    "periodLabel": "Q1 FY2026",
+    "periodStart": "2025-09-28",
+    "periodEnd": "2025-12-27",
+    "value": 2.373,
+    "sourceDate": "2026-01-30",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/aapl-20251227.htm",
+    "scope": "Apple consolidated",
+    "definition": "Cash payments for acquisition of property, plant and equipment across the company.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, investing activities"
+  },
+  {
+    "id": "apple-cash-capex-2026-03-28",
+    "companyId": "apple",
+    "metric": "cash-capex",
+    "periodLabel": "Q2 FY2026",
+    "periodStart": "2025-12-28",
+    "periodEnd": "2026-03-28",
+    "value": 1.971,
+    "sourceDate": "2026-05-01",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm",
+    "scope": "Apple consolidated",
+    "definition": "Cash payments for acquisition of property, plant and equipment across the company.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-03-28",
+        "value": 4.344,
+        "sourceDate": "2026-05-01",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm"
+      },
+      {
+        "label": "Fiscal year to 2025-12-27",
+        "value": 2.373,
+        "sourceDate": "2026-01-30",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/aapl-20251227.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "apple-cash-capex-2026-06-27",
+    "companyId": "apple",
+    "metric": "cash-capex",
+    "periodLabel": "Q3 FY2026",
+    "periodStart": "2026-03-29",
+    "periodEnd": "2026-06-27",
+    "value": 2.455,
+    "sourceDate": "2026-07-31",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+    "scope": "Apple consolidated",
+    "definition": "Cash payments for acquisition of property, plant and equipment across the company.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-06-27",
+        "value": 6.799,
+        "sourceDate": "2026-07-31",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-03-28",
+        "value": 4.344,
+        "sourceDate": "2026-05-01",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "apple-cash-capex-2026-09-26",
+    "companyId": "apple",
+    "metric": "cash-capex",
+    "periodLabel": "Q4 FY2026",
+    "periodStart": "2026-06-28",
+    "periodEnd": "2026-09-26",
+    "value": 2.242,
+    "sourceDate": "2026-11-03",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "scope": "Apple consolidated",
+    "definition": "Cash payments for acquisition of property, plant and equipment across the company.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-09-26",
+        "value": 9.041,
+        "sourceDate": "2026-11-03",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-06-27",
+        "value": 6.799,
+        "sourceDate": "2026-07-31",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "apple-revenue-2025-12-27",
+    "companyId": "apple",
+    "metric": "revenue",
+    "periodLabel": "Q1 FY2026",
+    "periodStart": "2025-09-28",
+    "periodEnd": "2025-12-27",
+    "value": 143.756,
+    "sourceDate": "2026-01-30",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/aapl-20251227.htm",
+    "scope": "Apple consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "apple-revenue-2026-03-28",
+    "companyId": "apple",
+    "metric": "revenue",
+    "periodLabel": "Q2 FY2026",
+    "periodStart": "2025-12-28",
+    "periodEnd": "2026-03-28",
+    "value": 111.184,
+    "sourceDate": "2026-05-01",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm",
+    "scope": "Apple consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "apple-revenue-2026-06-27",
+    "companyId": "apple",
+    "metric": "revenue",
+    "periodLabel": "Q3 FY2026",
+    "periodStart": "2026-03-29",
+    "periodEnd": "2026-06-27",
+    "value": 109.417,
+    "sourceDate": "2026-07-31",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+    "scope": "Apple consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "apple-revenue-2026-09-26",
+    "companyId": "apple",
+    "metric": "revenue",
+    "periodLabel": "Q4 FY2026",
+    "periodStart": "2026-06-28",
+    "periodEnd": "2026-09-26",
+    "value": 114.477,
+    "sourceDate": "2026-11-03",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "scope": "Apple consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of operations, total revenue",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-09-26",
+        "value": 478.834,
+        "sourceDate": "2026-11-03",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-06-27",
+        "value": 364.357,
+        "sourceDate": "2026-07-31",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "apple-operating-income-2025-12-27",
+    "companyId": "apple",
+    "metric": "operating-income",
+    "periodLabel": "Q1 FY2026",
+    "periodStart": "2025-09-28",
+    "periodEnd": "2025-12-27",
+    "value": 50.852,
+    "sourceDate": "2026-01-30",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/aapl-20251227.htm",
+    "scope": "Apple consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "apple-operating-income-2026-03-28",
+    "companyId": "apple",
+    "metric": "operating-income",
+    "periodLabel": "Q2 FY2026",
+    "periodStart": "2025-12-28",
+    "periodEnd": "2026-03-28",
+    "value": 35.885,
+    "sourceDate": "2026-05-01",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm",
+    "scope": "Apple consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "apple-operating-income-2026-06-27",
+    "companyId": "apple",
+    "metric": "operating-income",
+    "periodLabel": "Q3 FY2026",
+    "periodStart": "2026-03-29",
+    "periodEnd": "2026-06-27",
+    "value": 35.695,
+    "sourceDate": "2026-07-31",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+    "scope": "Apple consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "apple-operating-income-2026-09-26",
+    "companyId": "apple",
+    "metric": "operating-income",
+    "periodLabel": "Q4 FY2026",
+    "periodStart": "2026-06-28",
+    "periodEnd": "2026-09-26",
+    "value": 35.631,
+    "sourceDate": "2026-11-03",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "scope": "Apple consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of operations, income or loss from operations",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-09-26",
+        "value": 158.063,
+        "sourceDate": "2026-11-03",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-06-27",
+        "value": 122.432,
+        "sourceDate": "2026-07-31",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "apple-operating-cash-flow-2025-12-27",
+    "companyId": "apple",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q1 FY2026",
+    "periodStart": "2025-09-28",
+    "periodEnd": "2025-12-27",
+    "value": 53.925,
+    "sourceDate": "2026-01-30",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/aapl-20251227.htm",
+    "scope": "Apple consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "apple-operating-cash-flow-2026-03-28",
+    "companyId": "apple",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q2 FY2026",
+    "periodStart": "2025-12-28",
+    "periodEnd": "2026-03-28",
+    "value": 28.702,
+    "sourceDate": "2026-05-01",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm",
+    "scope": "Apple consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-03-28",
+        "value": 82.627,
+        "sourceDate": "2026-05-01",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm"
+      },
+      {
+        "label": "Fiscal year to 2025-12-27",
+        "value": 53.925,
+        "sourceDate": "2026-01-30",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/aapl-20251227.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "apple-operating-cash-flow-2026-06-27",
+    "companyId": "apple",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q3 FY2026",
+    "periodStart": "2026-03-29",
+    "periodEnd": "2026-06-27",
+    "value": 34.369,
+    "sourceDate": "2026-07-31",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+    "scope": "Apple consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-06-27",
+        "value": 116.996,
+        "sourceDate": "2026-07-31",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-03-28",
+        "value": 82.627,
+        "sourceDate": "2026-05-01",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "apple-operating-cash-flow-2026-09-26",
+    "companyId": "apple",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q4 FY2026",
+    "periodStart": "2026-06-28",
+    "periodEnd": "2026-09-26",
+    "value": 28.101,
+    "sourceDate": "2026-11-03",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "scope": "Apple consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-09-26",
+        "value": 145.097,
+        "sourceDate": "2026-11-03",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-06-27",
+        "value": 116.996,
+        "sourceDate": "2026-07-31",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "apple-depreciation-2025-12-27",
+    "companyId": "apple",
+    "metric": "depreciation",
+    "periodLabel": "Q1 FY2026",
+    "periodStart": "2025-09-28",
+    "periodEnd": "2025-12-27",
+    "value": 3.214,
+    "sourceDate": "2026-01-30",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/aapl-20251227.htm",
+    "scope": "Apple consolidated",
+    "definition": "Consolidated depreciation and amortization.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "apple-depreciation-2026-03-28",
+    "companyId": "apple",
+    "metric": "depreciation",
+    "periodLabel": "Q2 FY2026",
+    "periodStart": "2025-12-28",
+    "periodEnd": "2026-03-28",
+    "value": 3.439,
+    "sourceDate": "2026-05-01",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm",
+    "scope": "Apple consolidated",
+    "definition": "Consolidated depreciation and amortization.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-03-28",
+        "value": 6.653,
+        "sourceDate": "2026-05-01",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm"
+      },
+      {
+        "label": "Fiscal year to 2025-12-27",
+        "value": 3.214,
+        "sourceDate": "2026-01-30",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/aapl-20251227.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "apple-depreciation-2026-06-27",
+    "companyId": "apple",
+    "metric": "depreciation",
+    "periodLabel": "Q3 FY2026",
+    "periodStart": "2026-03-29",
+    "periodEnd": "2026-06-27",
+    "value": 3.32,
+    "sourceDate": "2026-07-31",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+    "scope": "Apple consolidated",
+    "definition": "Consolidated depreciation and amortization.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-06-27",
+        "value": 9.973,
+        "sourceDate": "2026-07-31",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-03-28",
+        "value": 6.653,
+        "sourceDate": "2026-05-01",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "apple-depreciation-2026-09-26",
+    "companyId": "apple",
+    "metric": "depreciation",
+    "periodLabel": "Q4 FY2026",
+    "periodStart": "2026-06-28",
+    "periodEnd": "2026-09-26",
+    "value": 3.45,
+    "sourceDate": "2026-11-03",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "scope": "Apple consolidated",
+    "definition": "Consolidated depreciation and amortization.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-09-26",
+        "value": 13.423,
+        "sourceDate": "2026-11-03",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-06-27",
+        "value": 9.973,
+        "sourceDate": "2026-07-31",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "nvidia-cash-capex-2026-01-25",
+    "companyId": "nvidia",
+    "metric": "cash-capex",
+    "periodLabel": "Q4 FY2026",
+    "periodStart": "2025-10-27",
+    "periodEnd": "2026-01-25",
+    "value": 1.284,
+    "sourceDate": "2026-02-25",
+    "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026/",
+    "scope": "NVIDIA consolidated",
+    "definition": "Cash purchases related to property and equipment and intangible assets in investing activities. The line excludes principal payments reported in financing activities.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "comparison": "ppe-and-intangibles"
+  },
+  {
+    "id": "nvidia-cash-capex-2026-04-26",
+    "companyId": "nvidia",
+    "metric": "cash-capex",
+    "periodLabel": "Q1 FY2027",
+    "periodStart": "2026-01-26",
+    "periodEnd": "2026-04-26",
+    "value": 1.757,
+    "sourceDate": "2026-05-20",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm",
+    "scope": "NVIDIA consolidated",
+    "definition": "Cash purchases related to property and equipment and intangible assets in investing activities. The line excludes principal payments reported in financing activities.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "comparison": "ppe-and-intangibles"
+  },
+  {
+    "id": "nvidia-cash-capex-2026-07-26",
+    "companyId": "nvidia",
+    "metric": "cash-capex",
+    "periodLabel": "Q2 FY2027",
+    "periodStart": "2026-04-27",
+    "periodEnd": "2026-07-26",
+    "value": 2.677,
+    "sourceDate": "2026-08-26",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+    "scope": "NVIDIA consolidated",
+    "definition": "Cash purchases related to property and equipment and intangible assets in investing activities. The line excludes principal payments reported in financing activities.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "comparison": "ppe-and-intangibles",
+    "inputs": [
+      {
+        "label": "FY2027 first half",
+        "value": 4.434,
+        "sourceDate": "2026-08-26",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+      },
+      {
+        "label": "Q1 FY2027",
+        "value": 1.757,
+        "sourceDate": "2026-05-20",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm"
+      }
+    ],
+    "formula": "First-half purchases minus Q1 purchases."
+  },
+  {
+    "id": "nvidia-cash-capex-2026-10-25",
+    "companyId": "nvidia",
+    "metric": "cash-capex",
+    "periodLabel": "Q3 FY2027",
+    "periodStart": "2026-07-27",
+    "periodEnd": "2026-10-25",
+    "value": 4.422,
+    "sourceDate": "2026-11-17",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm",
+    "scope": "NVIDIA consolidated",
+    "definition": "Cash purchases related to property and equipment and intangible assets in investing activities. The line excludes principal payments reported in financing activities.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "comparison": "ppe-and-intangibles"
+  },
+  {
+    "id": "nvidia-revenue-2026-01-25",
+    "companyId": "nvidia",
+    "metric": "revenue",
+    "periodLabel": "Q4 FY2026",
+    "periodStart": "2025-10-27",
+    "periodEnd": "2026-01-25",
+    "value": 68.127,
+    "sourceDate": "2026-02-25",
+    "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026/",
+    "scope": "NVIDIA consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "nvidia-revenue-2026-04-26",
+    "companyId": "nvidia",
+    "metric": "revenue",
+    "periodLabel": "Q1 FY2027",
+    "periodStart": "2026-01-26",
+    "periodEnd": "2026-04-26",
+    "value": 81.615,
+    "sourceDate": "2026-05-20",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm",
+    "scope": "NVIDIA consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "nvidia-revenue-2026-07-26",
+    "companyId": "nvidia",
+    "metric": "revenue",
+    "periodLabel": "Q2 FY2027",
+    "periodStart": "2026-04-27",
+    "periodEnd": "2026-07-26",
+    "value": 96.221,
+    "sourceDate": "2026-08-26",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+    "scope": "NVIDIA consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "nvidia-revenue-2026-10-25",
+    "companyId": "nvidia",
+    "metric": "revenue",
+    "periodLabel": "Q3 FY2027",
+    "periodStart": "2026-07-27",
+    "periodEnd": "2026-10-25",
+    "value": 115.844,
+    "sourceDate": "2026-11-17",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm",
+    "scope": "NVIDIA consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "nvidia-operating-income-2026-01-25",
+    "companyId": "nvidia",
+    "metric": "operating-income",
+    "periodLabel": "Q4 FY2026",
+    "periodStart": "2025-10-27",
+    "periodEnd": "2026-01-25",
+    "value": 44.299,
+    "sourceDate": "2026-02-25",
+    "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026/",
+    "scope": "NVIDIA consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "nvidia-operating-income-2026-04-26",
+    "companyId": "nvidia",
+    "metric": "operating-income",
+    "periodLabel": "Q1 FY2027",
+    "periodStart": "2026-01-26",
+    "periodEnd": "2026-04-26",
+    "value": 53.536,
+    "sourceDate": "2026-05-20",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm",
+    "scope": "NVIDIA consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "nvidia-operating-income-2026-07-26",
+    "companyId": "nvidia",
+    "metric": "operating-income",
+    "periodLabel": "Q2 FY2027",
+    "periodStart": "2026-04-27",
+    "periodEnd": "2026-07-26",
+    "value": 63.734,
+    "sourceDate": "2026-08-26",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+    "scope": "NVIDIA consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "nvidia-operating-income-2026-10-25",
+    "companyId": "nvidia",
+    "metric": "operating-income",
+    "periodLabel": "Q3 FY2027",
+    "periodStart": "2026-07-27",
+    "periodEnd": "2026-10-25",
+    "value": 77.52,
+    "sourceDate": "2026-11-17",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm",
+    "scope": "NVIDIA consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "nvidia-operating-cash-flow-2026-01-25",
+    "companyId": "nvidia",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q4 FY2026",
+    "periodStart": "2025-10-27",
+    "periodEnd": "2026-01-25",
+    "value": 36.19,
+    "sourceDate": "2026-02-25",
+    "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026/",
+    "scope": "NVIDIA consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "nvidia-operating-cash-flow-2026-04-26",
+    "companyId": "nvidia",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q1 FY2027",
+    "periodStart": "2026-01-26",
+    "periodEnd": "2026-04-26",
+    "value": 50.344,
+    "sourceDate": "2026-05-20",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm",
+    "scope": "NVIDIA consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "nvidia-operating-cash-flow-2026-07-26",
+    "companyId": "nvidia",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q2 FY2027",
+    "periodStart": "2026-04-27",
+    "periodEnd": "2026-07-26",
+    "value": 24.077,
+    "sourceDate": "2026-08-26",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+    "scope": "NVIDIA consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-07-26",
+        "value": 74.421,
+        "sourceDate": "2026-08-26",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-04-26",
+        "value": 50.344,
+        "sourceDate": "2026-05-20",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "nvidia-operating-cash-flow-2026-10-25",
+    "companyId": "nvidia",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q3 FY2027",
+    "periodStart": "2026-07-27",
+    "periodEnd": "2026-10-25",
+    "value": 48.253,
+    "sourceDate": "2026-11-17",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm",
+    "scope": "NVIDIA consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "nvidia-depreciation-2026-01-25",
+    "companyId": "nvidia",
+    "metric": "depreciation",
+    "periodLabel": "Q4 FY2026",
+    "periodStart": "2025-10-27",
+    "periodEnd": "2026-01-25",
+    "value": 0.811,
+    "sourceDate": "2026-02-25",
+    "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026/",
+    "scope": "NVIDIA consolidated",
+    "definition": "Consolidated depreciation and amortization.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "nvidia-depreciation-2026-04-26",
+    "companyId": "nvidia",
+    "metric": "depreciation",
+    "periodLabel": "Q1 FY2027",
+    "periodStart": "2026-01-26",
+    "periodEnd": "2026-04-26",
+    "value": 0.997,
+    "sourceDate": "2026-05-20",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm",
+    "scope": "NVIDIA consolidated",
+    "definition": "Consolidated depreciation and amortization.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "nvidia-depreciation-2026-07-26",
+    "companyId": "nvidia",
+    "metric": "depreciation",
+    "periodLabel": "Q2 FY2027",
+    "periodStart": "2026-04-27",
+    "periodEnd": "2026-07-26",
+    "value": 1.127,
+    "sourceDate": "2026-08-26",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+    "scope": "NVIDIA consolidated",
+    "definition": "Consolidated depreciation and amortization.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-07-26",
+        "value": 2.124,
+        "sourceDate": "2026-08-26",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-04-26",
+        "value": 0.997,
+        "sourceDate": "2026-05-20",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "nvidia-depreciation-2026-10-25",
+    "companyId": "nvidia",
+    "metric": "depreciation",
+    "periodLabel": "Q3 FY2027",
+    "periodStart": "2026-07-27",
+    "periodEnd": "2026-10-25",
+    "value": 1.254,
+    "sourceDate": "2026-11-17",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm",
+    "scope": "NVIDIA consolidated",
+    "definition": "Consolidated depreciation and amortization.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "tesla-cash-capex-2025-12-31",
+    "companyId": "tesla",
+    "metric": "cash-capex",
+    "periodLabel": "Q4 2025",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": 2.393,
+    "sourceDate": "2026-01-29",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+    "scope": "Tesla consolidated",
+    "definition": "Cash purchases of property and equipment across the company, minus proceeds from sales. Excludes finance leases.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2025-12-31",
+        "value": 8.527,
+        "sourceDate": "2026-01-29",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+      },
+      {
+        "label": "Fiscal year to 2025-09-30",
+        "value": 6.134,
+        "sourceDate": "2025-10-23",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025045968/tsla-20250930.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end.",
+    "comparison": "ppe-net-of-sales"
+  },
+  {
+    "id": "tesla-cash-capex-2026-03-31",
+    "companyId": "tesla",
+    "metric": "cash-capex",
+    "periodLabel": "Q1 2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": 2.493,
+    "sourceDate": "2026-04-23",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026026673/tsla-20260331.htm",
+    "scope": "Tesla consolidated",
+    "definition": "Cash purchases of property and equipment across the company, minus proceeds from sales. Excludes finance leases.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "comparison": "ppe-net-of-sales"
+  },
+  {
+    "id": "tesla-cash-capex-2026-06-30",
+    "companyId": "tesla",
+    "metric": "cash-capex",
+    "periodLabel": "Q2 2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": 5.789,
+    "sourceDate": "2026-07-23",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026049270/tsla-20260630.htm",
+    "scope": "Tesla consolidated",
+    "definition": "Cash purchases of property and equipment across the company, minus proceeds from sales. Excludes finance leases.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-06-30",
+        "value": 8.282,
+        "sourceDate": "2026-07-23",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026049270/tsla-20260630.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-03-31",
+        "value": 2.493,
+        "sourceDate": "2026-04-23",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026026673/tsla-20260331.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end.",
+    "comparison": "ppe-net-of-sales"
+  },
+  {
+    "id": "tesla-cash-capex-2026-09-30",
+    "companyId": "tesla",
+    "metric": "cash-capex",
+    "periodLabel": "Q3 2026",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 4.732,
+    "sourceDate": "2026-10-22",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+    "scope": "Tesla consolidated",
+    "definition": "Cash purchases of property and equipment across the company, minus proceeds from sales. Excludes finance leases.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-09-30",
+        "value": 13.014,
+        "sourceDate": "2026-10-22",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-06-30",
+        "value": 8.282,
+        "sourceDate": "2026-07-23",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026049270/tsla-20260630.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end.",
+    "comparison": "ppe-net-of-sales"
+  },
+  {
+    "id": "tesla-revenue-2025-12-31",
+    "companyId": "tesla",
+    "metric": "revenue",
+    "periodLabel": "Q4 2025",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": 24.901,
+    "sourceDate": "2026-01-29",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+    "scope": "Tesla consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of operations, total revenue",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2025-12-31",
+        "value": 94.827,
+        "sourceDate": "2026-01-29",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+      },
+      {
+        "label": "Fiscal year to 2025-09-30",
+        "value": 69.926,
+        "sourceDate": "2025-10-23",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025045968/tsla-20250930.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "tesla-revenue-2026-03-31",
+    "companyId": "tesla",
+    "metric": "revenue",
+    "periodLabel": "Q1 2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": 22.387,
+    "sourceDate": "2026-04-23",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026026673/tsla-20260331.htm",
+    "scope": "Tesla consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "tesla-revenue-2026-06-30",
+    "companyId": "tesla",
+    "metric": "revenue",
+    "periodLabel": "Q2 2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": 28.236,
+    "sourceDate": "2026-07-23",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026049270/tsla-20260630.htm",
+    "scope": "Tesla consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "tesla-revenue-2026-09-30",
+    "companyId": "tesla",
+    "metric": "revenue",
+    "periodLabel": "Q3 2026",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 28.046,
+    "sourceDate": "2026-10-22",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+    "scope": "Tesla consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "tesla-operating-income-2025-12-31",
+    "companyId": "tesla",
+    "metric": "operating-income",
+    "periodLabel": "Q4 2025",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": 1.409,
+    "sourceDate": "2026-01-29",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+    "scope": "Tesla consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of operations, income or loss from operations",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2025-12-31",
+        "value": 4.355,
+        "sourceDate": "2026-01-29",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+      },
+      {
+        "label": "Fiscal year to 2025-09-30",
+        "value": 2.946,
+        "sourceDate": "2025-10-23",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025045968/tsla-20250930.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "tesla-operating-income-2026-03-31",
+    "companyId": "tesla",
+    "metric": "operating-income",
+    "periodLabel": "Q1 2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": 0.941,
+    "sourceDate": "2026-04-23",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026026673/tsla-20260331.htm",
+    "scope": "Tesla consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "tesla-operating-income-2026-06-30",
+    "companyId": "tesla",
+    "metric": "operating-income",
+    "periodLabel": "Q2 2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": 0.398,
+    "sourceDate": "2026-07-23",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026049270/tsla-20260630.htm",
+    "scope": "Tesla consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "tesla-operating-income-2026-09-30",
+    "companyId": "tesla",
+    "metric": "operating-income",
+    "periodLabel": "Q3 2026",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 0.718,
+    "sourceDate": "2026-10-22",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+    "scope": "Tesla consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "tesla-operating-cash-flow-2025-12-31",
+    "companyId": "tesla",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q4 2025",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": 3.813,
+    "sourceDate": "2026-01-29",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+    "scope": "Tesla consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2025-12-31",
+        "value": 14.747,
+        "sourceDate": "2026-01-29",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+      },
+      {
+        "label": "Fiscal year to 2025-09-30",
+        "value": 10.934,
+        "sourceDate": "2025-10-23",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025045968/tsla-20250930.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "tesla-operating-cash-flow-2026-03-31",
+    "companyId": "tesla",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q1 2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": 3.937,
+    "sourceDate": "2026-04-23",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026026673/tsla-20260331.htm",
+    "scope": "Tesla consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "tesla-operating-cash-flow-2026-06-30",
+    "companyId": "tesla",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q2 2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": 4.697,
+    "sourceDate": "2026-07-23",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026049270/tsla-20260630.htm",
+    "scope": "Tesla consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-06-30",
+        "value": 8.634,
+        "sourceDate": "2026-07-23",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026049270/tsla-20260630.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-03-31",
+        "value": 3.937,
+        "sourceDate": "2026-04-23",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026026673/tsla-20260331.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "tesla-operating-cash-flow-2026-09-30",
+    "companyId": "tesla",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q3 2026",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 6.263,
+    "sourceDate": "2026-10-22",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+    "scope": "Tesla consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-09-30",
+        "value": 14.897,
+        "sourceDate": "2026-10-22",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-06-30",
+        "value": 8.634,
+        "sourceDate": "2026-07-23",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026049270/tsla-20260630.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "tesla-depreciation-2025-12-31",
+    "companyId": "tesla",
+    "metric": "depreciation",
+    "periodLabel": "Q4 2025",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": 1.38,
+    "sourceDate": "2026-01-29",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+    "scope": "Tesla consolidated",
+    "definition": "Depreciation of property, plant and equipment as disclosed in the corresponding note.",
+    "evidenceType": "derived",
+    "locator": "Notes to consolidated financial statements, property, plant and equipment, net",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2025-12-31",
+        "value": 5.03,
+        "sourceDate": "2026-01-29",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+      },
+      {
+        "label": "Fiscal year to 2025-09-30",
+        "value": 3.65,
+        "sourceDate": "2025-10-23",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025045968/tsla-20250930.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end.",
+    "comparison": "ppe-depreciation"
+  },
+  {
+    "id": "tesla-depreciation-2026-03-31",
+    "companyId": "tesla",
+    "metric": "depreciation",
+    "periodLabel": "Q1 2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": 1.34,
+    "sourceDate": "2026-04-23",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026026673/tsla-20260331.htm",
+    "scope": "Tesla consolidated",
+    "definition": "Depreciation of property, plant and equipment as disclosed in the corresponding note.",
+    "evidenceType": "reported",
+    "locator": "Notes to consolidated financial statements, property, plant and equipment, net",
+    "comparison": "ppe-depreciation"
+  },
+  {
+    "id": "tesla-depreciation-2026-06-30",
+    "companyId": "tesla",
+    "metric": "depreciation",
+    "periodLabel": "Q2 2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": 1.37,
+    "sourceDate": "2026-07-23",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026049270/tsla-20260630.htm",
+    "scope": "Tesla consolidated",
+    "definition": "Depreciation of property, plant and equipment as disclosed in the corresponding note.",
+    "evidenceType": "reported",
+    "locator": "Notes to consolidated financial statements, property, plant and equipment, net",
+    "comparison": "ppe-depreciation"
+  },
+  {
+    "id": "tesla-depreciation-2026-09-30",
+    "companyId": "tesla",
+    "metric": "depreciation",
+    "periodLabel": "Q3 2026",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 1.58,
+    "sourceDate": "2026-10-22",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+    "scope": "Tesla consolidated",
+    "definition": "Depreciation of property, plant and equipment as disclosed in the corresponding note.",
+    "evidenceType": "reported",
+    "locator": "Notes to consolidated financial statements, property, plant and equipment, net",
+    "comparison": "ppe-depreciation"
+  },
+  {
+    "id": "coreweave-cash-capex-2025-12-31",
+    "companyId": "coreweave",
+    "metric": "cash-capex",
+    "periodLabel": "Q4 2025",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": 4.06,
+    "sourceDate": "2026-02-26",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000094/coreweave4q25earningspress.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "Cash purchases of property and equipment, including capitalized internal-use software. The company separately reports unpaid and noncash infrastructure additions.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, investing activities"
+  },
+  {
+    "id": "coreweave-cash-capex-2026-03-31",
+    "companyId": "coreweave",
+    "metric": "cash-capex",
+    "periodLabel": "Q1 2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": 7.695,
+    "sourceDate": "2026-05-07",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000220/coreweave1q26earningspress.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "Cash purchases of property and equipment, including capitalized internal-use software. The company separately reports unpaid and noncash infrastructure additions.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, investing activities"
+  },
+  {
+    "id": "coreweave-cash-capex-2026-06-30",
+    "companyId": "coreweave",
+    "metric": "cash-capex",
+    "periodLabel": "Q2 2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": 6.422,
+    "sourceDate": "2026-08-11",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000362/coreweave2q26earningspress.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "Cash purchases of property and equipment, including capitalized internal-use software. The company separately reports unpaid and noncash infrastructure additions.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, investing activities"
+  },
+  {
+    "id": "coreweave-cash-capex-2026-09-30",
+    "companyId": "coreweave",
+    "metric": "cash-capex",
+    "periodLabel": "Q3 2026",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 9.441,
+    "sourceDate": "2026-11-10",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "Cash purchases of property and equipment, including capitalized internal-use software. The company separately reports unpaid and noncash infrastructure additions.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, investing activities"
+  },
+  {
+    "id": "coreweave-revenue-2025-12-31",
+    "companyId": "coreweave",
+    "metric": "revenue",
+    "periodLabel": "Q4 2025",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": 1.571904,
+    "sourceDate": "2026-03-02",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000104/crwv-20251231.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of operations, total revenue",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2025-12-31",
+        "value": 5.131,
+        "sourceDate": "2026-03-02",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000104/crwv-20251231.htm"
+      },
+      {
+        "label": "Fiscal year to 2025-09-30",
+        "value": 3.559096,
+        "sourceDate": "2025-11-13",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962825000062/crwv-20250930.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "coreweave-revenue-2026-03-31",
+    "companyId": "coreweave",
+    "metric": "revenue",
+    "periodLabel": "Q1 2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": 2.078,
+    "sourceDate": "2026-05-08",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000222/crwv-20260331.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "coreweave-revenue-2026-06-30",
+    "companyId": "coreweave",
+    "metric": "revenue",
+    "periodLabel": "Q2 2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": 2.575,
+    "sourceDate": "2026-08-12",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000366/crwv-20260630.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "coreweave-revenue-2026-09-30",
+    "companyId": "coreweave",
+    "metric": "revenue",
+    "periodLabel": "Q3 2026",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 3.661,
+    "sourceDate": "2026-11-12",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000465/crwv-20260930.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "coreweave-operating-income-2025-12-31",
+    "companyId": "coreweave",
+    "metric": "operating-income",
+    "periodLabel": "Q4 2025",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": -0.089589,
+    "sourceDate": "2026-03-02",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000104/crwv-20251231.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of operations, income or loss from operations",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2025-12-31",
+        "value": -0.046,
+        "sourceDate": "2026-03-02",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000104/crwv-20251231.htm"
+      },
+      {
+        "label": "Fiscal year to 2025-09-30",
+        "value": 0.043589,
+        "sourceDate": "2025-11-13",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962825000062/crwv-20250930.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "coreweave-operating-income-2026-03-31",
+    "companyId": "coreweave",
+    "metric": "operating-income",
+    "periodLabel": "Q1 2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": -0.144,
+    "sourceDate": "2026-05-08",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000222/crwv-20260331.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "coreweave-operating-income-2026-06-30",
+    "companyId": "coreweave",
+    "metric": "operating-income",
+    "periodLabel": "Q2 2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": -0.049,
+    "sourceDate": "2026-08-12",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000366/crwv-20260630.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "coreweave-operating-income-2026-09-30",
+    "companyId": "coreweave",
+    "metric": "operating-income",
+    "periodLabel": "Q3 2026",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 0.207,
+    "sourceDate": "2026-11-12",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000465/crwv-20260930.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "coreweave-operating-cash-flow-2025-12-31",
+    "companyId": "coreweave",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q4 2025",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": 1.558949,
+    "sourceDate": "2026-03-02",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000104/crwv-20251231.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2025-12-31",
+        "value": 3.058,
+        "sourceDate": "2026-03-02",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000104/crwv-20251231.htm"
+      },
+      {
+        "label": "Fiscal year to 2025-09-30",
+        "value": 1.499051,
+        "sourceDate": "2025-11-13",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962825000062/crwv-20250930.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "coreweave-operating-cash-flow-2026-03-31",
+    "companyId": "coreweave",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q1 2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": 2.984,
+    "sourceDate": "2026-05-08",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000222/crwv-20260331.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "coreweave-operating-cash-flow-2026-06-30",
+    "companyId": "coreweave",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q2 2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": 0.679,
+    "sourceDate": "2026-08-12",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000366/crwv-20260630.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-06-30",
+        "value": 3.663,
+        "sourceDate": "2026-08-12",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000366/crwv-20260630.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-03-31",
+        "value": 2.984,
+        "sourceDate": "2026-05-08",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000222/crwv-20260331.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "coreweave-operating-cash-flow-2026-09-30",
+    "companyId": "coreweave",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q3 2026",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 1.975,
+    "sourceDate": "2026-11-12",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000465/crwv-20260930.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-09-30",
+        "value": 5.638,
+        "sourceDate": "2026-11-12",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000465/crwv-20260930.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-06-30",
+        "value": 3.663,
+        "sourceDate": "2026-08-12",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000366/crwv-20260630.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "coreweave-depreciation-2025-12-31",
+    "companyId": "coreweave",
+    "metric": "depreciation",
+    "periodLabel": "Q4 2025",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": 0.820543,
+    "sourceDate": "2026-03-02",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000104/crwv-20251231.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "Consolidated depreciation and amortization.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2025-12-31",
+        "value": 2.454,
+        "sourceDate": "2026-03-02",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000104/crwv-20251231.htm"
+      },
+      {
+        "label": "Fiscal year to 2025-09-30",
+        "value": 1.633457,
+        "sourceDate": "2025-11-13",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962825000062/crwv-20250930.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "coreweave-depreciation-2026-03-31",
+    "companyId": "coreweave",
+    "metric": "depreciation",
+    "periodLabel": "Q1 2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": 1.147,
+    "sourceDate": "2026-05-08",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000222/crwv-20260331.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "Consolidated depreciation and amortization.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "coreweave-depreciation-2026-06-30",
+    "companyId": "coreweave",
+    "metric": "depreciation",
+    "periodLabel": "Q2 2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": 1.393,
+    "sourceDate": "2026-08-12",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000366/crwv-20260630.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "Consolidated depreciation and amortization.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-06-30",
+        "value": 2.54,
+        "sourceDate": "2026-08-12",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000366/crwv-20260630.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-03-31",
+        "value": 1.147,
+        "sourceDate": "2026-05-08",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000222/crwv-20260331.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "coreweave-depreciation-2026-09-30",
+    "companyId": "coreweave",
+    "metric": "depreciation",
+    "periodLabel": "Q3 2026",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 1.889,
+    "sourceDate": "2026-11-12",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000465/crwv-20260930.htm",
+    "scope": "CoreWeave consolidated",
+    "definition": "Consolidated depreciation and amortization.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-09-30",
+        "value": 4.429,
+        "sourceDate": "2026-11-12",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000465/crwv-20260930.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-06-30",
+        "value": 2.54,
+        "sourceDate": "2026-08-12",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000366/crwv-20260630.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "nebius-cash-capex-2025-12-31",
+    "companyId": "nebius",
+    "metric": "cash-capex",
+    "periodLabel": "Q4 2025",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": 2.056,
+    "sourceDate": "2026-02-12",
+    "sourceUrl": "https://assets.nebius.com/assets/04f48f4e-48e9-468e-a428-ef16565c3fb5/Financial%20results_Q4%202025_11022026.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "Cash purchases of property and equipment and intangible assets. The filing attributes these primarily to the AI cloud business.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "comparison": "ppe-and-intangibles"
+  },
+  {
+    "id": "nebius-cash-capex-2026-03-31",
+    "companyId": "nebius",
+    "metric": "cash-capex",
+    "periodLabel": "Q1 2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": 2.4729,
+    "sourceDate": "2026-05-13",
+    "sourceUrl": "https://assets.nebius.com/assets/6fc0ea6c-0884-4a1f-bed8-1f797eb9628f/Financial%20results_Q1%202026.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "Cash purchases of property and equipment and intangible assets. The filing attributes these primarily to the AI cloud business.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "comparison": "ppe-and-intangibles"
+  },
+  {
+    "id": "nebius-cash-capex-2026-06-30",
+    "companyId": "nebius",
+    "metric": "cash-capex",
+    "periodLabel": "Q2 2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": 5.6574,
+    "sourceDate": "2026-08-12",
+    "sourceUrl": "https://assets.nebius.com/assets/72a8c258-bbb7-4df7-ab9d-8698f6cb88fc/PR.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "Cash purchases of property and equipment and intangible assets. The filing attributes these primarily to the AI cloud business.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "comparison": "ppe-and-intangibles"
+  },
+  {
+    "id": "nebius-cash-capex-2026-09-30",
+    "companyId": "nebius",
+    "metric": "cash-capex",
+    "periodLabel": "Q3 2026",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 7.3004,
+    "sourceDate": "2026-11-12",
+    "sourceUrl": "https://assets.nebius.com/assets/e2ac679c-fc62-4799-ba0e-6611e59c6863/Nebius-2026-Q3.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "Cash purchases of property and equipment and intangible assets. The filing attributes these primarily to the AI cloud business.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "comparison": "ppe-and-intangibles"
+  },
+  {
+    "id": "nebius-revenue-2025-12-31",
+    "companyId": "nebius",
+    "metric": "revenue",
+    "periodLabel": "Q4 2025",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": 0.2277,
+    "sourceDate": "2026-02-12",
+    "sourceUrl": "https://assets.nebius.com/assets/04f48f4e-48e9-468e-a428-ef16565c3fb5/Financial%20results_Q4%202025_11022026.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "nebius-revenue-2026-03-31",
+    "companyId": "nebius",
+    "metric": "revenue",
+    "periodLabel": "Q1 2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": 0.399,
+    "sourceDate": "2026-05-13",
+    "sourceUrl": "https://assets.nebius.com/assets/6fc0ea6c-0884-4a1f-bed8-1f797eb9628f/Financial%20results_Q1%202026.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "nebius-revenue-2026-06-30",
+    "companyId": "nebius",
+    "metric": "revenue",
+    "periodLabel": "Q2 2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": 0.5823,
+    "sourceDate": "2026-08-12",
+    "sourceUrl": "https://assets.nebius.com/assets/72a8c258-bbb7-4df7-ab9d-8698f6cb88fc/PR.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "nebius-revenue-2026-09-30",
+    "companyId": "nebius",
+    "metric": "revenue",
+    "periodLabel": "Q3 2026",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 0.9808,
+    "sourceDate": "2026-11-12",
+    "sourceUrl": "https://assets.nebius.com/assets/e2ac679c-fc62-4799-ba0e-6611e59c6863/Nebius-2026-Q3.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "nebius-operating-income-2025-12-31",
+    "companyId": "nebius",
+    "metric": "operating-income",
+    "periodLabel": "Q4 2025",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": -0.2345,
+    "sourceDate": "2026-02-12",
+    "sourceUrl": "https://assets.nebius.com/assets/04f48f4e-48e9-468e-a428-ef16565c3fb5/Financial%20results_Q4%202025_11022026.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "nebius-operating-income-2026-03-31",
+    "companyId": "nebius",
+    "metric": "operating-income",
+    "periodLabel": "Q1 2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": -0.128,
+    "sourceDate": "2026-05-13",
+    "sourceUrl": "https://assets.nebius.com/assets/6fc0ea6c-0884-4a1f-bed8-1f797eb9628f/Financial%20results_Q1%202026.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "nebius-operating-income-2026-06-30",
+    "companyId": "nebius",
+    "metric": "operating-income",
+    "periodLabel": "Q2 2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": -0.1759,
+    "sourceDate": "2026-08-12",
+    "sourceUrl": "https://assets.nebius.com/assets/72a8c258-bbb7-4df7-ab9d-8698f6cb88fc/PR.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "nebius-operating-income-2026-09-30",
+    "companyId": "nebius",
+    "metric": "operating-income",
+    "periodLabel": "Q3 2026",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 0.0504,
+    "sourceDate": "2026-11-12",
+    "sourceUrl": "https://assets.nebius.com/assets/e2ac679c-fc62-4799-ba0e-6611e59c6863/Nebius-2026-Q3.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "nebius-operating-cash-flow-2025-12-31",
+    "companyId": "nebius",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q4 2025",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": 0.8343,
+    "sourceDate": "2026-02-12",
+    "sourceUrl": "https://assets.nebius.com/assets/04f48f4e-48e9-468e-a428-ef16565c3fb5/Financial%20results_Q4%202025_11022026.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "nebius-operating-cash-flow-2026-03-31",
+    "companyId": "nebius",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q1 2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": 2.258,
+    "sourceDate": "2026-05-13",
+    "sourceUrl": "https://assets.nebius.com/assets/6fc0ea6c-0884-4a1f-bed8-1f797eb9628f/Financial%20results_Q1%202026.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "nebius-operating-cash-flow-2026-06-30",
+    "companyId": "nebius",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q2 2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": 2.2461,
+    "sourceDate": "2026-08-12",
+    "sourceUrl": "https://assets.nebius.com/assets/72a8c258-bbb7-4df7-ab9d-8698f6cb88fc/PR.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "nebius-operating-cash-flow-2026-09-30",
+    "companyId": "nebius",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q3 2026",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": -0.273,
+    "sourceDate": "2026-11-12",
+    "sourceUrl": "https://assets.nebius.com/assets/e2ac679c-fc62-4799-ba0e-6611e59c6863/Nebius-2026-Q3.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "nebius-depreciation-2025-12-31",
+    "companyId": "nebius",
+    "metric": "depreciation",
+    "periodLabel": "Q4 2025",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": 0.1807,
+    "sourceDate": "2026-02-12",
+    "sourceUrl": "https://assets.nebius.com/assets/04f48f4e-48e9-468e-a428-ef16565c3fb5/Financial%20results_Q4%202025_11022026.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "Consolidated depreciation of property and equipment and amortization of intangible assets.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, depreciation and amortization"
+  },
+  {
+    "id": "nebius-depreciation-2026-03-31",
+    "companyId": "nebius",
+    "metric": "depreciation",
+    "periodLabel": "Q1 2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": 0.212,
+    "sourceDate": "2026-05-13",
+    "sourceUrl": "https://assets.nebius.com/assets/6fc0ea6c-0884-4a1f-bed8-1f797eb9628f/Financial%20results_Q1%202026.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "Consolidated depreciation of property and equipment and amortization of intangible assets.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, depreciation and amortization"
+  },
+  {
+    "id": "nebius-depreciation-2026-06-30",
+    "companyId": "nebius",
+    "metric": "depreciation",
+    "periodLabel": "Q2 2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": 0.2597,
+    "sourceDate": "2026-08-12",
+    "sourceUrl": "https://assets.nebius.com/assets/72a8c258-bbb7-4df7-ab9d-8698f6cb88fc/PR.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "Consolidated depreciation of property and equipment and amortization of intangible assets.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, depreciation and amortization"
+  },
+  {
+    "id": "nebius-depreciation-2026-09-30",
+    "companyId": "nebius",
+    "metric": "depreciation",
+    "periodLabel": "Q3 2026",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 0.3547,
+    "sourceDate": "2026-11-12",
+    "sourceUrl": "https://assets.nebius.com/assets/e2ac679c-fc62-4799-ba0e-6611e59c6863/Nebius-2026-Q3.pdf",
+    "scope": "Nebius Group consolidated, continuing operations",
+    "definition": "Consolidated depreciation of property and equipment and amortization of intangible assets.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, depreciation and amortization"
+  },
+  {
+    "id": "iren-cash-capex-2025-12-31",
+    "companyId": "iren",
+    "metric": "cash-capex",
+    "periodLabel": "Q2 FY2026",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": 0.719098,
+    "sourceDate": "2026-02-05",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000015/iren-20251231.htm",
+    "scope": "IREN consolidated",
+    "definition": "Cash payments for property, plant and equipment and separately reported computer hardware across AI Cloud and Bitcoin mining. Excludes intangible assets and other prepayments.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "inputs": [
+      {
+        "label": "Through 2025-12-31 · PP&E excluding hardware",
+        "value": 0.720001,
+        "sourceDate": "2026-02-05",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000015/iren-20251231.htm"
+      },
+      {
+        "label": "Through 2025-12-31 · Hardware",
+        "value": 0.279708,
+        "sourceDate": "2026-02-05",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000015/iren-20251231.htm"
+      },
+      {
+        "label": "Through 2025-09-30 · PP&E excluding hardware",
+        "value": 0.180307,
+        "sourceDate": "2025-11-06",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884825000081/iren-20250930.htm"
+      },
+      {
+        "label": "Through 2025-09-30 · Hardware",
+        "value": 0.100304,
+        "sourceDate": "2025-11-06",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884825000081/iren-20250930.htm"
+      }
+    ],
+    "formula": "Add fiscal year-to-date PP&E and hardware payments at the quarter end, then subtract the same two lines at the prior quarter end."
+  },
+  {
+    "id": "iren-cash-capex-2026-03-31",
+    "companyId": "iren",
+    "metric": "cash-capex",
+    "periodLabel": "Q3 FY2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": 1.355225,
+    "sourceDate": "2026-05-08",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000026/iren-20260331.htm",
+    "scope": "IREN consolidated",
+    "definition": "Cash payments for property, plant and equipment and separately reported computer hardware across AI Cloud and Bitcoin mining. Excludes intangible assets and other prepayments.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "inputs": [
+      {
+        "label": "Through 2026-03-31 · PP&E excluding hardware",
+        "value": 1.669157,
+        "sourceDate": "2026-05-08",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000026/iren-20260331.htm"
+      },
+      {
+        "label": "Through 2026-03-31 · Hardware",
+        "value": 0.685777,
+        "sourceDate": "2026-05-08",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000026/iren-20260331.htm"
+      },
+      {
+        "label": "Through 2025-12-31 · PP&E excluding hardware",
+        "value": 0.720001,
+        "sourceDate": "2026-02-05",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000015/iren-20251231.htm"
+      },
+      {
+        "label": "Through 2025-12-31 · Hardware",
+        "value": 0.279708,
+        "sourceDate": "2026-02-05",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000015/iren-20251231.htm"
+      }
+    ],
+    "formula": "Add fiscal year-to-date PP&E and hardware payments at the quarter end, then subtract the same two lines at the prior quarter end."
+  },
+  {
+    "id": "iren-cash-capex-2026-06-30",
+    "companyId": "iren",
+    "metric": "cash-capex",
+    "periodLabel": "Q4 FY2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": 1.978153,
+    "sourceDate": "2026-08-27",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000052/iren-20260630.htm",
+    "scope": "IREN consolidated",
+    "definition": "Cash payments for property, plant and equipment and separately reported computer hardware across AI Cloud and Bitcoin mining. Excludes intangible assets and other prepayments.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "inputs": [
+      {
+        "label": "Through 2026-06-30 · PP&E excluding hardware",
+        "value": 2.998006,
+        "sourceDate": "2026-08-27",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000052/iren-20260630.htm"
+      },
+      {
+        "label": "Through 2026-06-30 · Hardware",
+        "value": 1.335081,
+        "sourceDate": "2026-08-27",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000052/iren-20260630.htm"
+      },
+      {
+        "label": "Through 2026-03-31 · PP&E excluding hardware",
+        "value": 1.669157,
+        "sourceDate": "2026-05-08",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000026/iren-20260331.htm"
+      },
+      {
+        "label": "Through 2026-03-31 · Hardware",
+        "value": 0.685777,
+        "sourceDate": "2026-05-08",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000026/iren-20260331.htm"
+      }
+    ],
+    "formula": "Add fiscal year-to-date PP&E and hardware payments at the quarter end, then subtract the same two lines at the prior quarter end."
+  },
+  {
+    "id": "iren-cash-capex-2026-09-30",
+    "companyId": "iren",
+    "metric": "cash-capex",
+    "periodLabel": "Q1 FY2027",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 4.824,
+    "sourceDate": "2026-11-05",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000066/iren-20260930.htm",
+    "scope": "IREN consolidated",
+    "definition": "Cash payments for property, plant and equipment and separately reported computer hardware across AI Cloud and Bitcoin mining. Excludes intangible assets and other prepayments.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, investing activities",
+    "inputs": [
+      {
+        "label": "Through 2026-09-30 · PP&E excluding hardware",
+        "value": 2.131,
+        "sourceDate": "2026-11-05",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000066/iren-20260930.htm"
+      },
+      {
+        "label": "Through 2026-09-30 · Hardware",
+        "value": 2.693,
+        "sourceDate": "2026-11-05",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000066/iren-20260930.htm"
+      }
+    ],
+    "formula": "Payments for PP&E excluding hardware plus payments for computer hardware."
+  },
+  {
+    "id": "iren-revenue-2025-12-31",
+    "companyId": "iren",
+    "metric": "revenue",
+    "periodLabel": "Q2 FY2026",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": 0.184692,
+    "sourceDate": "2026-02-05",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000015/iren-20251231.htm",
+    "scope": "IREN consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "iren-revenue-2026-03-31",
+    "companyId": "iren",
+    "metric": "revenue",
+    "periodLabel": "Q3 FY2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": 0.144795,
+    "sourceDate": "2026-05-08",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000026/iren-20260331.htm",
+    "scope": "IREN consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "iren-revenue-2026-06-30",
+    "companyId": "iren",
+    "metric": "revenue",
+    "periodLabel": "Q4 FY2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": 0.137225,
+    "sourceDate": "2026-08-27",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000052/iren-20260630.htm",
+    "scope": "IREN consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of operations, total revenue",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-06-30",
+        "value": 0.707007,
+        "sourceDate": "2026-08-27",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000052/iren-20260630.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-03-31",
+        "value": 0.569782,
+        "sourceDate": "2026-05-08",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000026/iren-20260331.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "iren-revenue-2026-09-30",
+    "companyId": "iren",
+    "metric": "revenue",
+    "periodLabel": "Q1 FY2027",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 0.228,
+    "sourceDate": "2026-11-05",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000066/iren-20260930.htm",
+    "scope": "IREN consolidated",
+    "definition": "Consolidated revenue recognized in the quarter.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, total revenue"
+  },
+  {
+    "id": "iren-operating-income-2025-12-31",
+    "companyId": "iren",
+    "metric": "operating-income",
+    "periodLabel": "Q2 FY2026",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": -0.116403,
+    "sourceDate": "2026-02-05",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000015/iren-20251231.htm",
+    "scope": "IREN consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "iren-operating-income-2026-03-31",
+    "companyId": "iren",
+    "metric": "operating-income",
+    "periodLabel": "Q3 FY2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": -0.233523,
+    "sourceDate": "2026-05-08",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000026/iren-20260331.htm",
+    "scope": "IREN consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "iren-operating-income-2026-06-30",
+    "companyId": "iren",
+    "metric": "operating-income",
+    "periodLabel": "Q4 FY2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": -0.620383,
+    "sourceDate": "2026-08-27",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000052/iren-20260630.htm",
+    "scope": "IREN consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of operations, income or loss from operations",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-06-30",
+        "value": -1.046714,
+        "sourceDate": "2026-08-27",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000052/iren-20260630.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-03-31",
+        "value": -0.426331,
+        "sourceDate": "2026-05-08",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000026/iren-20260331.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "iren-operating-income-2026-09-30",
+    "companyId": "iren",
+    "metric": "operating-income",
+    "periodLabel": "Q1 FY2027",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": -0.186,
+    "sourceDate": "2026-11-05",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000066/iren-20260930.htm",
+    "scope": "IREN consolidated",
+    "definition": "GAAP consolidated income or loss from operations.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of operations, income or loss from operations"
+  },
+  {
+    "id": "iren-operating-cash-flow-2025-12-31",
+    "companyId": "iren",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q2 FY2026",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": 0.071651,
+    "sourceDate": "2026-02-05",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000015/iren-20251231.htm",
+    "scope": "IREN consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2025-12-31",
+        "value": 0.214004,
+        "sourceDate": "2026-02-05",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000015/iren-20251231.htm"
+      },
+      {
+        "label": "Fiscal year to 2025-09-30",
+        "value": 0.142353,
+        "sourceDate": "2025-11-06",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884825000081/iren-20250930.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "iren-operating-cash-flow-2026-03-31",
+    "companyId": "iren",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q3 FY2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": 0.075322,
+    "sourceDate": "2026-05-08",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000026/iren-20260331.htm",
+    "scope": "IREN consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-03-31",
+        "value": 0.289326,
+        "sourceDate": "2026-05-08",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000026/iren-20260331.htm"
+      },
+      {
+        "label": "Fiscal year to 2025-12-31",
+        "value": 0.214004,
+        "sourceDate": "2026-02-05",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000015/iren-20251231.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "iren-operating-cash-flow-2026-06-30",
+    "companyId": "iren",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q4 FY2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": 1.811092,
+    "sourceDate": "2026-08-27",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000052/iren-20260630.htm",
+    "scope": "IREN consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-06-30",
+        "value": 2.100418,
+        "sourceDate": "2026-08-27",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000052/iren-20260630.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-03-31",
+        "value": 0.289326,
+        "sourceDate": "2026-05-08",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000026/iren-20260331.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "iren-operating-cash-flow-2026-09-30",
+    "companyId": "iren",
+    "metric": "operating-cash-flow",
+    "periodLabel": "Q1 FY2027",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 0.529,
+    "sourceDate": "2026-11-05",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000066/iren-20260930.htm",
+    "scope": "IREN consolidated",
+    "definition": "Consolidated net cash provided by or used in operating activities.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "iren-depreciation-2025-12-31",
+    "companyId": "iren",
+    "metric": "depreciation",
+    "periodLabel": "Q2 FY2026",
+    "periodStart": "2025-10-01",
+    "periodEnd": "2025-12-31",
+    "value": 0.099176,
+    "sourceDate": "2026-02-05",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000015/iren-20251231.htm",
+    "scope": "IREN consolidated",
+    "definition": "Consolidated depreciation and amortization.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "iren-depreciation-2026-03-31",
+    "companyId": "iren",
+    "metric": "depreciation",
+    "periodLabel": "Q3 FY2026",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-03-31",
+    "value": 0.121245,
+    "sourceDate": "2026-05-08",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000026/iren-20260331.htm",
+    "scope": "IREN consolidated",
+    "definition": "Consolidated depreciation and amortization.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  },
+  {
+    "id": "iren-depreciation-2026-06-30",
+    "companyId": "iren",
+    "metric": "depreciation",
+    "periodLabel": "Q4 FY2026",
+    "periodStart": "2026-04-01",
+    "periodEnd": "2026-06-30",
+    "value": 0.112082,
+    "sourceDate": "2026-08-27",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000052/iren-20260630.htm",
+    "scope": "IREN consolidated",
+    "definition": "Consolidated depreciation and amortization.",
+    "evidenceType": "derived",
+    "locator": "Consolidated statements of cash flows, operating activities",
+    "inputs": [
+      {
+        "label": "Fiscal year to 2026-06-30",
+        "value": 0.417729,
+        "sourceDate": "2026-08-27",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000052/iren-20260630.htm"
+      },
+      {
+        "label": "Fiscal year to 2026-03-31",
+        "value": 0.305647,
+        "sourceDate": "2026-05-08",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000026/iren-20260331.htm"
+      }
+    ],
+    "formula": "Fiscal year-to-date amount at quarter end minus fiscal year-to-date amount at the prior quarter end."
+  },
+  {
+    "id": "iren-depreciation-2026-09-30",
+    "companyId": "iren",
+    "metric": "depreciation",
+    "periodLabel": "Q1 FY2027",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-09-30",
+    "value": 0.148,
+    "sourceDate": "2026-11-05",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000066/iren-20260930.htm",
+    "scope": "IREN consolidated",
+    "definition": "Consolidated depreciation and amortization.",
+    "evidenceType": "reported",
+    "locator": "Consolidated statements of cash flows, operating activities"
+  }
+]

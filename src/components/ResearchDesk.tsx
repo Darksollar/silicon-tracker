@@ -21,7 +21,7 @@ interface Props {
   onAsset: (site: Facility) => void;
 }
 
-export function ResearchDesk({ company, series, pending, error, sites, relationships, onCompany, onAsset }: Props) {
+export default function ResearchDesk({ company, series, pending, error, sites, relationships, onCompany, onAsset }: Props) {
   const [query, setQuery] = useState('');
   const [metric, setMetric] = useState('');
   const companyList = useRef<HTMLUListElement>(null);

@@ -161,7 +161,7 @@ const groups: SiteSeed[] = [
     inputs: ['Semiconductor dies and packaging materials'], outputs: ['Assembled and tested semiconductors'],
     sites: [
       ['ase-chungli', 'ASE Chungli', 'Zhongli, Taiwan', 'east-asia', [121.23, 24.96], 'ASE lists its Chungli operation in the manufacturing network.'],
-      ['ase-penang', 'ASE Penang', 'Penang, Malaysia', 'east-asia', [100.28, 5.32], 'ASE lists its Penang packaging and test operations.'],
+      ['ase-penang', 'ASE Penang', 'Penang, Malaysia', 'east-asia', [100.28, 5.32], 'ASE lists multiple Penang packaging and test facilities. It reports acquiring Analog Devices’ Penang manufacturing facility in May 2026. The pin represents the local footprint.'],
     ],
   },
   {
@@ -251,7 +251,7 @@ const groups: SiteSeed[] = [
     sites: [
       ['amat-santa-clara', 'Applied Materials Santa Clara', 'Santa Clara, California, United States', 'north-america', [-121.98, 37.39], 'Applied Materials is headquartered and manufactures in Santa Clara.', 'Deposition and process equipment'],
       ['amat-austin', 'Applied Materials Austin', 'Austin, Texas, United States', 'north-america', [-97.67, 30.29], 'Applied Materials operates a major manufacturing and R&D site in Austin.'],
-      ['amat-singapore', 'Applied Materials Singapore', 'Singapore', 'east-asia', [103.79, 1.33], 'Applied Materials operates a regional manufacturing and support hub in Singapore.'],
+      ['amat-singapore', 'Applied Materials Singapore', 'Singapore', 'east-asia', [103.79, 1.33], 'Applied Materials operates several Singapore locations, including the Tampines manufacturing and R&D campus opened in June 2026. The pin represents the Singapore footprint.'],
     ],
   },
   {
