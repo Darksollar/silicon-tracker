@@ -14,6 +14,9 @@ const buildoutFinancials = ['buildout-financials', 'buildout-quarter-review'].fl
 const buildoutCases = JSON.parse(readFileSync(resolve(root, 'src/data/buildout-milestones.json'), 'utf8'));
 const buildoutCompanyContext = JSON.parse(readFileSync(resolve(root, 'src/data/buildout-company-context.json'), 'utf8'));
 const financingEvidence = JSON.parse(readFileSync(resolve(root, 'src/data/financing-evidence.json'), 'utf8'));
+const financingSupplement = JSON.parse(readFileSync(resolve(root, 'src/data/circular-financing-supplement.json'), 'utf8'));
+const financingSites = JSON.parse(readFileSync(resolve(root, 'src/data/circular-financing-sites.json'), 'utf8'));
+const financingInstruments = JSON.parse(readFileSync(resolve(root, 'src/data/financing-instruments.json'), 'utf8'));
 const evidenceTypes = new Set(['reported', 'derived', 'guidance', 'announced', 'estimate']);
 const projectStatuses = new Set(['announced', 'permitted', 'under construction', 'energized', 'operating']);
 const projectScopes = new Set(['single campus', 'campus expansion', 'multi-campus program', 'AI cluster']);
@@ -235,22 +238,30 @@ const financingCases = new Set();
 const financingTransactions = new Set();
 const coveredFinancingCases = new Set();
 const financingUnits = new Set(['USD million', 'USD billion', 'EUR million', 'GW', 'GW IT load', 'GW equivalent',
-  'MW', 'million TPUs', 'shares', 'million shares', 'percent']);
+  'MW', 'MW critical IT capacity', 'million TPUs', 'shares', 'million shares', 'percent']);
 const financingDateLabels = new Set(['Agreed', 'Announced', 'As of', 'Closed', 'Issued', 'Period ended']);
+const instrumentTypes = ['credit', 'equity', 'services', 'supply'];
+const classifiedInstruments = Object.values(financingInstruments).flat();
+const instrumentNames = new Set(classifiedInstruments);
+if (Object.keys(financingInstruments).sort().join('|') !== instrumentTypes.join('|') ||
+  instrumentNames.size !== classifiedInstruments.length || classifiedInstruments.some(name => typeof name !== 'string' || !name)) {
+  errors.push('Financing instruments require one supported category each.');
+}
 if (!validDate(financingEvidence.reviewedOn)) errors.push('Financing evidence requires a review date.');
-for (const row of financingEvidence.cases) {
+for (const row of [...financingEvidence.cases, ...financingSupplement.cases]) {
   if (!row.id || financingCases.has(row.id) || !row.title || !row.summary ||
     (row.projectId && !projectIds.has(row.projectId)) || (row.timelineId && !caseIds.has(row.timelineId))) {
     errors.push('Incomplete, duplicate or unlinked financing case: ' + row.id);
   }
   financingCases.add(row.id);
 }
-for (const row of financingEvidence.transactions) {
+for (const row of [...financingEvidence.transactions, ...financingSupplement.transactions]) {
   if (!row.id || financingTransactions.has(row.id) || !financingCases.has(row.case) || !row.from_entity || !row.to_entity ||
     !row.relationship || !row.status || !row.note || !row.source_locator || !validUrl(row.source_url) ||
     (row.supporting_source_url && !validUrl(row.supporting_source_url))) {
     errors.push('Incomplete or duplicate financing record: ' + row.id);
   }
+  if (!instrumentNames.has(row.relationship)) errors.push('Unclassified financing instrument: ' + row.id);
   if (row.value === null ? row.unit !== null : !Number.isFinite(row.value) || row.value < 0 || !financingUnits.has(row.unit)) {
     errors.push('Invalid financing amount or unit: ' + row.id);
   }
@@ -265,6 +276,14 @@ for (const row of financingEvidence.transactions) {
 }
 for (const id of financingCases) {
   if (!coveredFinancingCases.has(id)) errors.push('Financing case has no transactions: ' + id);
+}
+for (const [party, entry] of Object.entries(financingSites)) {
+  const projects = entry.projectIds ?? [];
+  const assets = entry.assetIds ?? [];
+  if (!party || !(projects.length || assets.length) || projects.some(id => !projectIds.has(id)) ||
+    new Set(projects).size !== projects.length || new Set(assets).size !== assets.length) {
+    errors.push('Invalid financing infrastructure links: ' + party);
+  }
 }
 
 if (errors.length) {

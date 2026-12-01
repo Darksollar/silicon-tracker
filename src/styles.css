@@ -332,6 +332,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .wordmark { gap: 6px; font-size: 1.09rem; }
   .wordmark img { width: 31px; height: 31px; }
   .nav-buildout-prefix { display: none; }
+  .nav-financing-prefix { display: none; }
   .atlas-workspace, .atlas-workspace.has-inspector { height: auto; min-height: 0; display: flex; flex-direction: column; --dock: 0px; }
   .atlas-tools { order: -1; position: static; display: block; padding: 10px; background: var(--panel); border-bottom: 1px solid var(--border); }
   .atlas-heading { padding: 4px 30px 6px 8px; margin-bottom: 6px; }
@@ -548,7 +549,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hbm-event-foot { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 580px) {
-  .main-nav { display: grid; grid-template-columns: repeat(6, auto); gap: 1px; }
+  .main-nav { display: grid; grid-template-columns: repeat(7, auto); gap: 1px; }
   .main-nav a { justify-content: center; padding-inline: 2px; font-size: .75rem; }
   .main-nav a svg { display: none; }
 }
@@ -560,9 +561,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .is-compact .metric-svg text { font-size: 8px; }
 }
 
-@media (max-width: 355px) {
+@media (max-width: 420px) {
   :root { --header-height: 133px; }
-  .main-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .main-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 355px) {
   .open-search { justify-content: center; min-width: 38px; padding-inline: 8px; }
   .open-search > span { display: none; }
 }

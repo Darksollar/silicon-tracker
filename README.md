@@ -51,6 +51,8 @@ The November 29 research collection adds contract backlog, cash spending on AI h
 
 Open **Financing relationships** in Corporate Buildout to inspect reciprocal investments, purchase commitments, loans, leases, warrants and guarantees by case. The cases link to supporting disclosures and named projects where the evidence establishes the connection. See the [financing and facility research audit](docs/audits/2026-12-01-financing-and-facilities.md) for the scope of this import.
 
+Open **Circular Financing** or go to `?view=circular-financing` for the interactive network. Select an organization or line to see the original parties and records, and use the case and instrument filters to isolate a relationship. Participant details link to company disclosures, facilities, and deployment evidence where available. See [Circular Financing data and updates](docs/circular-financing.md).
+
 The [research audit](SILICON-TRACKER-RESEARCH-AUDIT.md) describes how the additions were checked, what changed, and which sources still disagree.
 The [December 1 handoff](HANDOFF-2026-12-01-REVISION-1.1.md) lists the current data files, verification commands, and open research leads.
 

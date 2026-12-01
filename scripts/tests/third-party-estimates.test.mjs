@@ -12,7 +12,7 @@ function validate(estimates, alterSeries = false) {
     mkdirSync(join(dir, 'scripts'), { recursive: true });
     for (const file of ['series.json', 'hbm-disclosures.json', 'memory-signals.json', 'data-center-projects.json', 'spending-disclosures.json',
       'buildout-roster.json', 'buildout-financials.json', 'buildout-quarter-review.json', 'buildout-milestones.json', 'buildout-company-context.json',
-      'financing-evidence.json']) {
+      'financing-evidence.json', 'circular-financing-supplement.json', 'circular-financing-sites.json', 'financing-instruments.json']) {
       copyFileSync(resolve('src/data', file), join(dir, 'src/data', file));
     }
     if (alterSeries) {

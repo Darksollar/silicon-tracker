@@ -1,0 +1,160 @@
+{
+  "alphabet": {
+    "projectIds": [
+      "google-west-memphis",
+      "google-wilbarger",
+      "google-jackson-county",
+      "google-wyoming",
+      "google-armstrong-county",
+      "google-haskell-county",
+      "google-meitner",
+      "google-visakhapatnam",
+      "google-malaysia-expansion",
+      "google-lea-county",
+      "google-horndal",
+      "google-cedar-rapids",
+      "google-chesterfield",
+      "google-michigan-city"
+    ],
+    "assetIds": [
+      "google-michigan-city"
+    ]
+  },
+  "amazon": {
+    "projectIds": [
+      "amazon-project-rainier",
+      "amazon-northern-indiana",
+      "aws-canton-campus",
+      "aws-ridgeland-campus",
+      "aws-madison-expansion",
+      "aws-vicksburg-campus",
+      "aws-clinton-delphi",
+      "aws-georgia-campus-program",
+      "aws-pa-salem-township",
+      "aws-pa-falls-township",
+      "aws-north-carolina-richmond",
+      "aws-louisiana-campus-program",
+      "aws-pecos-county",
+      "aws-wharton-county",
+      "aws-somervell-county"
+    ]
+  },
+  "anthropic": {
+    "projectIds": [
+      "amazon-project-rainier",
+      "nscale-monarch"
+    ]
+  },
+  "meta": {
+    "projectIds": [
+      "meta-hyperion",
+      "meta-el-paso",
+      "meta-sturgeon-county",
+      "meta-prometheus"
+    ],
+    "assetIds": [
+      "meta-hyperion"
+    ]
+  },
+  "microsoft": {
+    "projectIds": [
+      "microsoft-mount-pleasant",
+      "crusoe-microsoft-abilene"
+    ],
+    "assetIds": [
+      "microsoft-mount-pleasant",
+      "iren-childress"
+    ]
+  },
+  "oracle": {
+    "projectIds": [
+      "crusoe-oracle-abilene",
+      "oracle-shackelford",
+      "vantage-lighthouse"
+    ],
+    "assetIds": [
+      "stargate-abilene"
+    ]
+  },
+  "openai": {
+    "projectIds": [
+      "crusoe-oracle-abilene",
+      "softbank-milam-county",
+      "softbank-ports-pike",
+      "openai-stargate-norway",
+      "openai-stargate-uae"
+    ],
+    "assetIds": [
+      "stargate-abilene"
+    ]
+  },
+  "nscale": {
+    "projectIds": [
+      "nscale-monarch",
+      "openai-stargate-norway"
+    ]
+  },
+  "nvidia": {
+    "projectIds": [
+      "crusoe-oracle-abilene",
+      "oracle-shackelford",
+      "softbank-ports-pike",
+      "nscale-monarch"
+    ],
+    "assetIds": [
+      "phoenix",
+      "wistron-fort-worth-d1",
+      "foxconn-houston-ai-systems"
+    ]
+  },
+  "crusoe": {
+    "projectIds": [
+      "crusoe-oracle-abilene",
+      "crusoe-microsoft-abilene",
+      "crusoe-childress",
+      "google-armstrong-county"
+    ],
+    "assetIds": [
+      "stargate-abilene"
+    ]
+  },
+  "iren": {
+    "assetIds": [
+      "iren-childress"
+    ]
+  },
+  "xai": {
+    "projectIds": [
+      "xai-colossus",
+      "xai-southaven"
+    ]
+  },
+  "sb-energy": {
+    "projectIds": [
+      "softbank-ports-pike"
+    ],
+    "assetIds": [
+      "sb-energy-orion-solar-belt"
+    ]
+  },
+  "foxconn": {
+    "assetIds": [
+      "foxconn-houston-ai-systems"
+    ]
+  },
+  "wistron": {
+    "assetIds": [
+      "wistron-fort-worth-d1"
+    ]
+  },
+  "tsmc": {
+    "assetIds": [
+      "phoenix"
+    ]
+  },
+  "g42": {
+    "projectIds": [
+      "openai-stargate-uae"
+    ]
+  }
+}

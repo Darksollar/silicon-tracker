@@ -1,5 +1,5 @@
 import { geoDistance, geoInterpolate } from 'd3-geo';
-import { BarChart3, BookOpen, Building2, Factory, Globe2, List, PanelRight, Search } from 'lucide-react';
+import { BarChart3, BookOpen, Building2, Factory, Globe2, List, Network, PanelRight, Search } from 'lucide-react';
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { AtlasCanvas } from './components/AtlasCanvas';
@@ -13,14 +13,17 @@ import { corporations, corporationFor, loadMetrics } from './data/corporations';
 import type { MetricSeries } from './data/research-schema';
 import { defaultBuildoutSelection, readBuildoutSelection, writeBuildoutSelection } from './data/buildout-selection';
 import type { BuildoutSelection } from './data/buildout-selection';
+import { defaultFinancingSelection, readFinancingSelection, writeFinancingSelection } from './data/financing-selection';
+import type { FinancingSelection } from './data/financing-selection';
 import { TraceRail } from './components/TraceRail';
 import { layers, regions } from './data/catalog';
 import type { AtlasDataProvider, AtlasDataset, Coordinates, Facility, LayerId, Region, SupplyTrace } from './data/schema';
 import { wrapLongitude } from './globe/renderer';
 import type { Camera, MapConnection, Projection } from './globe/renderer';
 
-type View = 'atlas' | 'locations' | 'research' | 'buildout' | 'pipeline' | 'methodology';
+type View = 'atlas' | 'locations' | 'research' | 'buildout' | 'circular-financing' | 'pipeline' | 'methodology';
 const CorporateBuildout = lazy(() => import('./components/CorporateBuildout'));
+const CircularFinancing = lazy(() => import('./components/CircularFinancing'));
 const ResearchDesk = lazy(() => import('./components/ResearchDesk'));
 
 interface Route {
@@ -33,6 +36,7 @@ interface Route {
   connectionId: string | null;
   company: string;
   buildout: BuildoutSelection | null;
+  financing: FinancingSelection | null;
   project: string | null;
 }
 
@@ -41,6 +45,7 @@ const pages = [
   { id: 'locations', label: 'Assets', icon: List },
   { id: 'research', label: 'Companies', icon: BarChart3 },
   { id: 'buildout', label: 'Corporate Buildout', icon: Building2 },
+  { id: 'circular-financing', label: 'Circular Financing', icon: Network },
   { id: 'pipeline', label: 'Pipeline', icon: Factory },
   { id: 'methodology', label: 'Method', icon: BookOpen },
 ] as const;
@@ -68,6 +73,7 @@ function readRoute(traces?: SupplyTrace[]): Route {
     connectionId: traceId ? parameters.get('link') : null,
     company: parameters.get('company') || 'tsmc',
     buildout: view === 'buildout' ? readBuildoutSelection(parameters) : null,
+    financing: view === 'circular-financing' ? readFinancingSelection(parameters) : null,
     project: view === 'pipeline' ? parameters.get('project') : null,
   };
 }
@@ -81,6 +87,7 @@ function routeLink(route: Route) {
   if (route.traceId && !route.trace) url.set('trace', 'off');
   if (route.view === 'research' && route.company !== 'tsmc') url.set('company', route.company);
   if (route.view === 'buildout' && route.buildout) writeBuildoutSelection(url, route.buildout);
+  if (route.view === 'circular-financing' && route.financing) writeFinancingSelection(url, route.financing);
   if (route.view === 'pipeline' && route.project) url.set('project', route.project);
   if (route.traceId) url.set('chain', route.traceId);
   if (route.traceId && route.connectionId) url.set('link', route.connectionId);
@@ -293,9 +300,10 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
           <nav aria-label="Main navigation" className="main-nav">
             {pages.map(({ id, label, icon: Icon }) => (
               <a key={id} href={routeLink({ ...route, view: id })} aria-current={route.view === id ? 'page' : undefined}
-                aria-label={id === 'buildout' ? label : undefined} onClick={event => changeView(id, event)}>
+                aria-label={id === 'buildout' || id === 'circular-financing' ? label : undefined} onClick={event => changeView(id, event)}>
                 <Icon size={16} aria-hidden="true" />
-                <span>{id === 'buildout' && <span className="nav-buildout-prefix">Corporate </span>}{id === 'buildout' ? 'Buildout' : label}</span>
+                <span>{id === 'buildout' ? <><span className="nav-buildout-prefix">Corporate </span>Buildout</> :
+                  id === 'circular-financing' ? <><span className="nav-financing-prefix">Circular </span>Financing</> : label}</span>
               </a>
             ))}
           </nav>
@@ -309,6 +317,11 @@ export function App({ provider }: { provider: AtlasDataProvider }) {
           <div className="status-panel" role="alert"><h1>The asset dataset couldn't be loaded.</h1><button className="button" onClick={() => window.location.reload()}>Reload atlas</button></div>
         ) : !dataset ? (
           <div className="status-panel" role="status">Loading the atlas…</div>
+        ) : route.view === 'circular-financing' ? (
+          <Suspense fallback={<div className="status-panel" role="status">Loading financing relationships…</div>}>
+            <CircularFinancing selection={route.financing ?? defaultFinancingSelection} sites={sites}
+              onChange={financing => navigate({ ...route, financing })} />
+          </Suspense>
         ) : route.view === 'buildout' ? (
           <Suspense fallback={<div className="status-panel" role="status">Loading corporate buildout…</div>}>
             <CorporateBuildout selection={route.buildout ?? defaultBuildoutSelection} series={series ?? []}

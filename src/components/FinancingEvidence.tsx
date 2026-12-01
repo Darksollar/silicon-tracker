@@ -1,16 +1,5 @@
 import { ArrowRight, ArrowUpRight, Link2 } from 'lucide-react';
-import financingEvidence from '../data/financing-evidence.json';
-import { buildoutDate } from '../data/buildout';
-
-const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
-const month = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-
-function formatAmount(value: number, unit: string) {
-  if (unit.startsWith('USD ')) return '$' + number.format(value) + ' ' + unit.slice(4);
-  if (unit.startsWith('EUR ')) return '€' + number.format(value) + ' ' + unit.slice(4);
-  if (unit === 'percent') return number.format(value) + '%';
-  return number.format(value) + ' ' + unit;
-}
+import { financingAmount, financingCases, financingDate, financingRecords } from '../data/financing-network';
 
 export function FinancingEvidence({ selection, onSelect, permalink, timelineLink }: {
   selection?: string;
@@ -18,8 +7,8 @@ export function FinancingEvidence({ selection, onSelect, permalink, timelineLink
   permalink: (id: string) => string;
   timelineLink: (project: string, financing: string) => string;
 }) {
-  const selected = financingEvidence.cases.find(item => item.id === selection) ?? financingEvidence.cases[0];
-  const records = financingEvidence.transactions.filter(row => row.case === selected.id);
+  const selected = financingCases.find(item => item.id === selection) ?? financingCases[0];
+  const records = financingRecords.filter(row => row.case === selected.id);
 
   return (
     <section id="buildout-financing" className="buildout-panel buildout-financing" aria-labelledby="buildout-financing-title">
@@ -31,7 +20,7 @@ export function FinancingEvidence({ selection, onSelect, permalink, timelineLink
         <label className="buildout-project-select">
           <span>Financing case</span>
           <select value={selected.id} onChange={event => onSelect(event.target.value)}>
-            {financingEvidence.cases.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
+            {financingCases.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
           </select>
         </label>
       </div>
@@ -41,6 +30,7 @@ export function FinancingEvidence({ selection, onSelect, permalink, timelineLink
         <p>Amounts use each disclosure’s basis and can overlap. The arrows follow the stated relationship between parties. They do not trace individual payments.</p>
         <div className="buildout-project-links">
           <a href={permalink(selected.id)}><Link2 size={14} aria-hidden="true" /> Case permalink</a>
+          <a href={'?view=circular-financing&case=' + encodeURIComponent(selected.id)}>Explore relationship map <ArrowUpRight size={14} aria-hidden="true" /></a>
           {selected.projectId && <a href={'?view=pipeline&project=' + encodeURIComponent(selected.projectId)}>
             Pipeline project <ArrowUpRight size={14} aria-hidden="true" />
           </a>}
@@ -53,10 +43,9 @@ export function FinancingEvidence({ selection, onSelect, permalink, timelineLink
         {records.map(row => (
           <li key={row.id}>
             <div className="buildout-financing-amount">
-              <strong>{row.value != null && row.unit ? formatAmount(row.value, row.unit) : 'Amount undisclosed'}</strong>
+              <strong>{financingAmount(row)}</strong>
               <span>{row.status}</span>
-              {row.event_date && <time dateTime={row.event_date}>{row.date_label && row.date_label + ' '}{buildoutDate(row.event_date)}</time>}
-              {!row.event_date && row.event_month && <time dateTime={row.event_month}>{row.date_label && row.date_label + ' '}{month.format(new Date(row.event_month + '-01T00:00:00Z'))}</time>}
+              {(row.event_date || row.event_month) && <time dateTime={row.event_date ?? row.event_month}>{financingDate(row)}</time>}
             </div>
             <div>
               <h4>{row.from_entity} <ArrowRight size={15} role="img" aria-label="to" /> {row.to_entity}</h4>
@@ -74,7 +63,6 @@ export function FinancingEvidence({ selection, onSelect, permalink, timelineLink
           </li>
         ))}
       </ul>
-      <p className="buildout-locator">Research reviewed {buildoutDate(financingEvidence.reviewedOn)}.</p>
     </section>
   );
 }
