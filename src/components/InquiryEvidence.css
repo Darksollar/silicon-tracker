@@ -1,0 +1,25 @@
+.iq-data { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; font-size: .86rem; line-height: 1.55; color: var(--muted); }
+.iq-data p { margin: 0; }
+.iq-data strong, .iq-data a, .iq-data summary { color: var(--accent); }
+.iq-data .iq-capex { color: #fbb975; }
+.iq-controls, .iq-controls [role=group] { display: flex; align-items: end; flex-wrap: wrap; gap: 6px; }
+.iq-controls label { display: grid; gap: 4px; color: var(--muted); font-size: .78rem; }
+.iq-controls button, .iq-controls select { padding: 6px 9px; border: 1px solid var(--control-border); border-radius: 7px; background: var(--field); color: var(--text); min-height: 36px; font-size: .82rem; }
+.iq-controls button[aria-pressed=true] { background: var(--accent-fill); color: var(--accent); border-color: var(--accent-border); }
+.iq-controls button:disabled { cursor: default; }
+.iq-bars { display: flex; border-bottom: 1px solid var(--control-border); }
+.iq-bars button { background: none; height: 132px; display: flex; align-items: end; justify-content: center; flex: 1; min-width: 0; padding: 0 1px; border: none; }
+.iq-bars button span { width: 100%; max-width: 55px; background: var(--quiet); border-radius: 3px 3px 0 0; }
+.iq-bars button[data-above=true] span { background: var(--accent); }
+.iq-bars button[aria-pressed=true] { background: var(--layer); box-shadow: inset 0 3px var(--text); }
+.iq-axis { margin-top: -8px; display: flex; justify-content: space-between; font: .72rem var(--mono); }
+.iq-data details { padding-top: 8px; border-top: 1px solid var(--border); }
+.iq-data summary { font-weight: 650; cursor: pointer; font-variant-numeric: tabular-nums; }
+.iq-data details > div, .iq-data details > p { margin-top: 9px; }
+.iq-data a { display: inline-block; margin-right: 12px; }
+.iq-pair { display: grid; gap: 3px; margin-top: 6px; }
+.iq-pair i { height: 6px; background: var(--accent); border-radius: 2px; }
+.iq-pair i + i { background: #fbb975; }
+.iq-bars { position: relative; }
+.iq-bars > i { position: absolute; inset-inline: 0; border-top: 1px dashed var(--text); mix-blend-mode: difference; pointer-events: none; }
+.iq-data > .button { justify-self: start; }

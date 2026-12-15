@@ -5,15 +5,21 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-function validate(estimates, alterSeries = false) {
+function validate(estimates, alterSeries = false, alterPrices) {
   const dir = mkdtempSync(join(tmpdir(), 'silicon-estimates-'));
   try {
     mkdirSync(join(dir, 'src/data'), { recursive: true });
     mkdirSync(join(dir, 'scripts'), { recursive: true });
-    for (const file of ['series.json', 'hbm-disclosures.json', 'memory-signals.json', 'data-center-projects.json', 'spending-disclosures.json',
+    for (const file of ['series.json', 'hbm-disclosures.json', 'memory-signals.json', 'memory-prices.json', 'data-center-projects.json', 'spending-disclosures.json',
       'buildout-roster.json', 'buildout-financials.json', 'buildout-quarter-review.json', 'buildout-milestones.json', 'buildout-company-context.json',
       'financing-evidence.json', 'circular-financing-supplement.json', 'circular-financing-sites.json', 'financing-instruments.json']) {
       copyFileSync(resolve('src/data', file), join(dir, 'src/data', file));
+    }
+    if (alterPrices) {
+      const path = join(dir, 'src/data/memory-prices.json');
+      const markets = JSON.parse(awaitRead(path, 'utf8'));
+      alterPrices(markets);
+      writeFileSync(path, JSON.stringify(markets));
     }
     if (alterSeries) {
       const data = JSON.parse((awaitRead(join(dir, 'src/data/series.json'))));
@@ -46,4 +52,12 @@ test('validates comparable chart periods and preserves dated revisions', () => {
     { unit: 'revenue' },
     { chart: { ...first.chart, quarter: 1 } },
   ]) assert.match(validate([first, { ...revision, ...patch }]).stderr, /mixes incompatible observations/);
+});
+
+test('retail prices preserve evidence type, publication limits and one quote per product per period', () => {
+  const invalid = mutate => validate([], false, mutate).stderr;
+  assert.match(invalid(([ram]) => { ram.evidenceType = 'reported'; }), /Invalid retail price market/);
+  assert.match(invalid(([ram]) => { ram.observations.at(-1).through = 31; }), /Invalid retail prices/);
+  assert.match(invalid(([, ssd]) => { ssd.observations[0].prices.pop(); }), /Invalid retail prices/);
+  assert.match(invalid(([, ssd]) => { ssd.observations[1].month = ssd.observations[0].month; }), /Invalid retail prices/);
 });

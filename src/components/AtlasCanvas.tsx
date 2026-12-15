@@ -1,7 +1,8 @@
+import { loadNightEarth } from '../globe/nightEarth';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { geoDistance } from 'd3-geo';
-import { Compass, Crosshair, Globe2, Map, Minus, Mouse, Plus, Search, X } from 'lucide-react';
+import { Compass, Crosshair, Globe2, Map as MapIcon, Minus, Mouse, Plus, Search, X } from 'lucide-react';
 import { layerById } from '../data/catalog';
 import type { Coordinates, Facility } from '../data/schema';
 import { drawAtlas, hitAt, wrapLongitude, zoomAt } from '../globe/renderer';
@@ -19,28 +20,28 @@ interface Props {
   onSelect: (site: Facility) => void;
   onList: () => void;
   connections: MapConnection[];
+  automatic: boolean;
   focusedConnection: boolean;
   highlighted: ReadonlySet<string>;
-  reserveInspector: boolean;
 }
 
-const initialCamera: Camera = { center: [-137, 36], zoom: 1 };
+const initialCamera: Camera = { center: [-108, 34], zoom: 1 };
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 const minZoom = .72;
 const maxZoom = 7;
 
-export function AtlasCanvas({ sites, selected, projection, setProjection, focus, onSelect, onList, connections, focusedConnection, highlighted, reserveInspector }: Props) {
+export function AtlasCanvas({ sites, selected, projection, setProjection, focus, onSelect, onList, connections, automatic, focusedConnection, highlighted }: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const camera = useRef<Camera>(projection === 'globe' ? initialCamera : { ...initialCamera, center: [initialCamera.center[0], 0] });
-  const dimensions = useRef({ width: 0, height: 0, density: 1 });
-  const viewport = useRef({ width: 0, height: 0, inset: 0 });
+  const dimensions = useRef({ width: 0, height: 0, density: 1, rail: 0 });
   const hits = useRef<MarkerHit[]>([]);
   const hovered = useRef<string | null>(null);
   const geography = useRef<AtlasGeography | null>(null);
   const detailedGeography = useRef<AtlasGeography | null>(null);
   const interacting = useRef(false);
-  const drag = useRef({ x: 0, y: 0, distance: 0 });
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const dragDistance = useRef(0);
   const repaintFrame = useRef(0);
   const travelFrame = useRef(0);
   const wheelIdle = useRef(0);
@@ -48,8 +49,8 @@ export function AtlasCanvas({ sites, selected, projection, setProjection, focus,
   const [mapStatus, setMapStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [dragging, setDragging] = useState(false);
   const [zoomPercent, setZoomPercent] = useState(100);
-  const props = useRef({ sites, selected, projection, connections, focusedConnection, highlighted, reserveInspector });
-  props.current = { sites, selected, projection, connections, focusedConnection, highlighted, reserveInspector };
+  const props = useRef({ sites, selected, projection, connections, automatic, focusedConnection, highlighted });
+  props.current = { sites, selected, projection, connections, automatic, focusedConnection, highlighted };
 
   const repaint = useCallback(() => {
     if (repaintFrame.current) return;
@@ -61,14 +62,16 @@ export function AtlasCanvas({ sites, selected, projection, setProjection, focus,
       const context = surface?.getContext('2d');
       const { width, height, density } = dimensions.current;
       if (!surface || !element || !container || !context || !geography.current || width === 0 || height === 0) return;
+      // Setting a canvas dimension clears its contents. Resize only when ready
+      // to paint the replacement frame, including during mobile toolbar changes.
+      const pixelWidth = Math.round(width * density);
+      const pixelHeight = Math.round(height * density);
+      if (surface.width !== pixelWidth) surface.width = pixelWidth;
+      if (surface.height !== pixelHeight) surface.height = pixelHeight;
       context.setTransform(density, 0, 0, density, 0, 0);
-      const { projection, sites, selected, connections, focusedConnection, highlighted, reserveInspector } = props.current;
-      const detail = interacting.current || travelFrame.current || wheelIdle.current ? geography.current : detailedGeography.current ?? geography.current;
-      const sidebar = reserveInspector && width > 710 ? Math.min(418, Math.max(320, width * .285)) + 24 : 0;
-      viewport.current = { width, height, inset: sidebar };
-      const railHeight = width > 710 ? container.querySelector('.trace-rail')?.getBoundingClientRect().height ?? 0 : 0;
-      const railSize = Math.ceil(railHeight) + 'px';
-      if (element.style.getPropertyValue('--trace-rail-height') !== railSize) element.style.setProperty('--trace-rail-height', railSize);
+      const { projection, sites, selected, connections, automatic, focusedConnection, highlighted } = props.current;
+      const moving = !!(interacting.current || travelFrame.current || wheelIdle.current);
+      const detail = moving ? geography.current : detailedGeography.current ?? geography.current;
       const bounds = surface.getBoundingClientRect();
       const blocked: Rectangle[] = [];
       for (const item of container.querySelectorAll('[data-map-overlay]')) {
@@ -77,10 +80,17 @@ export function AtlasCanvas({ sites, selected, projection, setProjection, focus,
           blocked.push([rect.left - bounds.left, rect.top - bounds.top, rect.width, rect.height]);
         }
       }
-      hits.current = drawAtlas(context, viewport.current, projection, camera.current, detail, sites, selected, hovered.current, connections, focusedConnection, highlighted, blocked);
+      hits.current = drawAtlas(context, dimensions.current, projection, camera.current, detail, sites, selected, hovered.current, connections, focusedConnection, highlighted, blocked, moving, automatic);
       setZoomPercent(Math.round(camera.current.zoom * 100));
     });
   }, []);
+
+  useEffect(() => {
+    if (projection !== 'globe') return;
+    let active = true;
+    void loadNightEarth().then(() => { if (active) repaint(); }, () => { /* Keep vector geography. */ });
+    return () => { active = false; };
+  }, [projection, repaint]);
 
   useEffect(() => {
     const element = stage.current;
@@ -94,9 +104,8 @@ export function AtlasCanvas({ sites, selected, projection, setProjection, focus,
       if (resizedStage) {
         const { width, height } = resizedStage.contentRect;
         const density = Math.min(window.devicePixelRatio || 1, 2);
-        dimensions.current = { width, height, density };
-        surface.width = Math.round(width * density);
-        surface.height = Math.round(height * density);
+        const rail = parseFloat(getComputedStyle(element).getPropertyValue('--map-rail')) || 0;
+        dimensions.current = { width, height, density, rail };
       }
       repaint();
     });
@@ -131,10 +140,10 @@ export function AtlasCanvas({ sites, selected, projection, setProjection, focus,
     const surface = canvas.current;
     if (!surface || mapStatus !== 'ready') return;
     function wheel(event: WheelEvent) {
-      if (!surface || event.ctrlKey || event.metaKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-      event.preventDefault();
-      const frame = viewport.current;
+      if (!surface || document.activeElement !== surface || event.ctrlKey || event.metaKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      const frame = dimensions.current;
       if (!frame.width || !frame.height) return;
+      event.preventDefault();
       const units = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? frame.height : 1;
       const delta = clamp(event.deltaY * units, -220, 220);
       const current = camera.current;
@@ -196,7 +205,7 @@ export function AtlasCanvas({ sites, selected, projection, setProjection, focus,
     setCluster(null);
     hovered.current = null;
     repaint();
-  }, [projection, sites, selected, connections, focusedConnection, highlighted, reserveInspector, repaint]);
+  }, [projection, sites, selected, connections, automatic, focusedConnection, highlighted, repaint]);
 
   function zoomBy(factor: number) {
     moveTo({ ...camera.current, zoom: clamp(camera.current.zoom * factor, minZoom, maxZoom) });
@@ -221,9 +230,14 @@ export function AtlasCanvas({ sites, selected, projection, setProjection, focus,
   }
 
   function start(event: PointerEvent<HTMLCanvasElement>) {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (event.button !== 0 || pointers.current.size >= 2) return;
+    cancelAnimationFrame(travelFrame.current);
+    travelFrame.current = 0;
     event.currentTarget.setPointerCapture(event.pointerId);
-    drag.current = { ...pointerPosition(event), distance: 0 };
+    pointers.current.set(event.pointerId, pointerPosition(event));
+    // A pinch must never turn into a marker tap when the last finger lifts.
+    dragDistance.current = 0;
+    if (pointers.current.size === 2) interacting.current = true;
     setDragging(true);
     setCluster(null);
     clearHover();
@@ -231,7 +245,9 @@ export function AtlasCanvas({ sites, selected, projection, setProjection, focus,
 
   function move(event: PointerEvent<HTMLCanvasElement>) {
     const { x, y } = pointerPosition(event);
-    if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
+    const previous = pointers.current.get(event.pointerId);
+    if (!previous) {
+      if (event.pointerType === 'touch' || pointers.current.size) return;
       const id = hitAt(hits.current, x, y)?.sites[0].id ?? null;
       event.currentTarget.style.cursor = id ? 'pointer' : 'grab';
       if (id !== hovered.current) {
@@ -240,11 +256,27 @@ export function AtlasCanvas({ sites, selected, projection, setProjection, focus,
       }
       return;
     }
-    const dx = x - drag.current.x;
-    const dy = y - drag.current.y;
-    const distance = drag.current.distance + Math.hypot(dx, dy);
-    drag.current = { x, y, distance };
-    if (distance > 4) { interacting.current = true; shift(dx, dy); }
+    const point = { x, y };
+    pointers.current.set(event.pointerId, point);
+    if (pointers.current.size === 2) {
+      const other = [...pointers.current.values()].find(entry => entry !== point)!;
+      const before = Math.hypot(previous.x - other.x, previous.y - other.y);
+      const after = Math.hypot(x - other.x, y - other.y);
+      if (Math.min(before, after) < 8) return;
+      const zoom = clamp(camera.current.zoom * after / before, minZoom, maxZoom);
+      const midpoint: Coordinates = [(x + other.x) / 2, (y + other.y) / 2];
+      interacting.current = true;
+      camera.current = zoomAt(projection, camera.current, dimensions.current, midpoint, zoom);
+      repaint();
+      return;
+    }
+    const dx = x - previous.x;
+    const dy = y - previous.y;
+    dragDistance.current += Math.hypot(dx, dy);
+    if (dragDistance.current > (event.pointerType === 'touch' ? 8 : 4)) {
+      interacting.current = true;
+      shift(dx, dy);
+    }
   }
 
   function clearHover() {
@@ -258,21 +290,22 @@ export function AtlasCanvas({ sites, selected, projection, setProjection, focus,
     canvas.current?.focus({ preventScroll: true });
   }
 
-  function pick(event: PointerEvent<HTMLCanvasElement>) {
-    if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
-    event.currentTarget.releasePointerCapture(event.pointerId);
+  function finishPointer(event: PointerEvent<HTMLCanvasElement>) {
+    if (!pointers.current.delete(event.pointerId) || pointers.current.size) return;
+    const tapped = event.type === 'pointerup' && !interacting.current;
     setDragging(false);
     interacting.current = false;
     repaint();
-    if (drag.current.distance > 4) return;
+    if (!tapped) return;
     const { x, y } = pointerPosition(event);
-    const hit = hitAt(hits.current, x, y);
+    const hit = hitAt(hits.current, x, y, event.pointerType === 'touch' ? 18 : 0);
     if (!hit) return;
     if (hit.sites.length > 1) setCluster(hit);
     else onSelect(hit.sites[0]);
   }
 
   function keyboard(event: KeyboardEvent<HTMLCanvasElement>) {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
     const vectors: Record<string, [number, number]> = {
       ArrowLeft: [52, 0], ArrowRight: [-52, 0], ArrowUp: [0, 52], ArrowDown: [0, -52],
     };
@@ -307,21 +340,22 @@ export function AtlasCanvas({ sites, selected, projection, setProjection, focus,
         onPointerDown={start}
         onPointerMove={move}
         onPointerLeave={clearHover}
-        onPointerUp={pick}
-        onLostPointerCapture={() => { setDragging(false); interacting.current = false; repaint(); }}
+        onPointerUp={finishPointer}
+        onPointerCancel={finishPointer}
+        onLostPointerCapture={finishPointer}
         onKeyDown={keyboard}
         aria-label={projection === 'globe' ? 'Interactive globe' : 'Interactive world map'}
         aria-describedby="atlas-map-instructions"
       />
       <p className="screen-reader" id="atlas-map-instructions">
-        Scroll over the map to zoom. Use the arrow keys to move, plus and minus to zoom, and Home to reset. Open Assets for keyboard access to every location.
+        Use the scroll wheel or plus and minus to zoom while the map has focus. Use the arrow keys to pan and Home to reset. Open Assets to browse any location by keyboard.
       </p>
       <div className="projection" role="group" aria-label="Projection" data-map-overlay>
         <button type="button" aria-pressed={projection === 'globe'} onClick={() => changeProjection('globe')}>
           <Globe2 size={16} /> Globe
         </button>
         <button type="button" aria-pressed={projection === 'flat'} onClick={() => changeProjection('flat')}>
-          <Map size={16} /> Flat map
+          <MapIcon size={16} /> Flat map
         </button>
       </div>
       <div className="map-compass" aria-hidden="true"><Compass size={17} /> <span>N</span></div>
@@ -331,10 +365,13 @@ export function AtlasCanvas({ sites, selected, projection, setProjection, focus,
         <button type="button" onClick={() => zoomBy(1 / 1.33)} title="Zoom out" aria-label="Zoom out"><Minus size={19} /></button>
         <button type="button" onClick={resetView} title="Reset view" aria-label="Reset view"><Crosshair size={18} /></button>
       </div>
-      <div className="map-caption"><Mouse size={13} aria-hidden="true" />{projection === 'globe' ? 'Drag to rotate' : 'Drag to pan'} <span className="wheel-hint">· Scroll to zoom</span></div>
-      <a className="map-credit" href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a>
+      <div className="map-caption" data-map-overlay><span className="touch-hint">Drag · Pinch to zoom</span><Mouse size={13} aria-hidden="true" /><span className="drag-hint">{projection === 'globe' ? 'Drag to rotate' : 'Drag to pan'}</span> <span className="wheel-hint">· Click map to enable wheel zoom</span></div>
+      <span className="map-credit" data-map-overlay>
+        {projection === 'globe' && <><a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/" target="_blank" rel="noreferrer">NASA 2016</a> · </>}
+        <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a>
+      </span>
       {mapStatus === 'loading' && <div className="canvas-loading" role="status">Loading geography…</div>}
-      {mapStatus === 'error' && <div className="canvas-error"><p>Map rendering is unavailable in this browser.</p><button className="button" onClick={onList}>Browse locations</button></div>}
+      {mapStatus === 'error' && <div className="canvas-error"><p role="alert">The map could not load.</p><button className="button" onClick={onList}>Browse assets</button></div>}
       {cluster && (
         <div className="cluster" role="region" aria-label="Nearby assets" onKeyDown={event => {
           if (event.key === 'Escape') { event.stopPropagation(); closeCluster(); }

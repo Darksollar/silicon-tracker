@@ -1,0 +1,61 @@
+html:has(.asset-compare[open]) { overflow: hidden; }
+.asset-compare {
+  width: min(760px, 96vw);
+  max-width: none;
+  max-height: 90dvh;
+  padding: 0;
+  color: var(--text);
+  background: #0b1424;
+  border: 1px solid #415977;
+  border-radius: 18px;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--control-border) transparent;
+  overflow-wrap: anywhere;
+}
+.asset-compare::backdrop { background: #020715c9; backdrop-filter: blur(6px); }
+.asset-compare header, .compare-actions, .compare-options button {
+  display: flex; gap: 10px; align-items: center; padding: 12px 18px;
+}
+.asset-compare header { height: 57px; background: var(--heading-bg); color: var(--accent); position: sticky; top: 0; z-index: 2; }
+.asset-compare h2 { font: 650 1.35rem var(--display); color: var(--text); margin: 0 auto 0 0; outline: none; }
+.compare-picker { padding: 18px; color: var(--muted); line-height: 1.6; font-size: .92rem; }
+.compare-picker strong { color: var(--text); }
+.compare-picker input { background: var(--field); border: 1px solid var(--control-border); color: var(--text); border-radius: 9px; width: 100%; margin: 14px 0 8px; padding: 12px; font-size: 1rem; }
+.asset-compare [role=status] { color: var(--accent); font: 500 .75rem var(--mono); }
+.compare-options { margin-top: 10px; overflow-y: auto; max-height: 48dvh; }
+.compare-options button, .compare-pair button {
+  background: transparent; border: 0; border-top: 1px solid var(--line); width: 100%; color: var(--text);
+  font-weight: 700; text-align: left; padding: 12px;
+}
+.compare-options button:hover, .compare-pair button:hover { background: var(--accent-fill); }
+.compare-options small { display: block; font-weight: 500; color: var(--muted); margin-top: 4px; }
+.compare-options svg:last-child { margin-left: auto; flex-shrink: 0; }
+.compare-actions { flex-wrap: wrap; }
+.compare-pair, .asset-compare dl > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.compare-pair { position: sticky; top: 57px; background: #14243b; box-shadow: 0 6px 14px #0003; }
+.compare-pair button { color: var(--accent); font: 650 clamp(.87rem,2vw,1.14rem)/1.4 var(--display); }
+.compare-pair svg { vertical-align: middle; }
+.asset-compare dl { margin: 0; }
+.asset-compare dt { grid-column: span 2; font: 500 .71rem var(--mono); color: var(--quiet); text-transform: uppercase; letter-spacing: .08em; padding: 12px 12px 4px; border-top: 1px solid var(--line); }
+.asset-compare dd { margin: 0; padding: 0 12px 12px; font-size: .88rem; line-height: 1.6; }
+.asset-compare dd + dd, .compare-pair button + button { border-left: 1px solid var(--line); }
+.asset-compare dd a { display: block; color: var(--accent); margin-bottom: 8px; }
+.inspector-actions .compare-trigger { min-height: 32px; padding: 4px 8px; font-size: .76rem; align-self: center; color: var(--accent); background: var(--accent-fill); border-color: var(--accent-border); }
+@media (max-width: 370px) {
+  .location-panel .inspector-label { padding-inline: 8px; letter-spacing: 0; font-size: .63rem; }
+  .compare-actions { padding-inline: 10px; }
+}
+@media (pointer: coarse), (max-width: 520px) {
+  .asset-compare header { padding: 6px 8px 6px 14px; }
+  .asset-compare .icon-button { width: 42px; height: 42px; }
+  .compare-picker { padding: 12px; }
+}
+@media (max-height: 480px) and (min-width: 500px) {
+  .asset-compare { max-height: 96dvh; }
+  .compare-picker { display: grid; grid-template-columns: 38% 1fr; gap: 6px 16px; padding: 10px 14px; }
+  .compare-picker p { grid-row: span 2; font-size: .8rem; }
+  .compare-picker input { margin: 0; padding: 8px; }
+  .compare-options { grid-column: 1 / -1; margin-top: 0; max-height: max(100px, 96dvh - 161px); }
+  .compare-options button { padding-block: 7px; }
+  .compare-actions { padding-block: 6px; }
+}

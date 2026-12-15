@@ -1,0 +1,40 @@
+.metric-tools, .metric-legend, .metric-legend span, .metric-sources, .metric-sources a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  align-items: center;
+}
+.metric-tools {
+  justify-content: space-between;
+  font-size: .79rem;
+  color: var(--muted);
+}
+.metric-legend span, .metric-sources a { gap: 4px; }
+.metric-tools select {
+  padding: 5px 8px;
+  min-height: 34px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
+  background: var(--field);
+  color: var(--text);
+}
+.metric-mark { fill: var(--accent); stroke: var(--panel); stroke-width: 1px; }
+.metric-mark[data-type="derived"] { fill: #efd18f; }
+.metric-mark[data-type="guidance"] { fill: #c3aafa; }
+.metric-mark[data-type="announced"] { fill: #8fc8ff; }
+.metric-mark[data-type="estimate"] { fill: #ffb18f; }
+.metric-ring { stroke: var(--text); stroke-width: 1.5; fill: var(--panel); }
+.metric-evidence {
+  margin: 10px 0;
+  padding: 10px 12px;
+  background: var(--field);
+  border-radius: var(--control-radius);
+  font-size: .81rem;
+  line-height: 1.55;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.metric-evidence strong { color: var(--text); }
+.metric-evidence p, .metric-evidence details, .metric-evidence details > div { margin-top: 7px; }
+.metric-evidence summary { cursor: pointer; }
+.metric-sources a { color: var(--accent); text-underline-offset: 3px; min-height: 26px; }

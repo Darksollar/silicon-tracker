@@ -1,3 +1,4 @@
+import { nightEarth } from './nightEarth';
 import { geoDistance, geoEquirectangular, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo';
 import type { GeoProjection } from 'd3-geo';
 import { layerById } from '../data/catalog';
@@ -6,11 +7,12 @@ import { graticule } from './geography';
 import type { AtlasGeography } from './geography';
 
 export type Projection = 'globe' | 'flat';
-export interface MapConnection { id: string; from: Facility; to: Facility; scope: 'site' | 'context' }
+type Endpoint = Facility | (Pick<Facility, 'id' | 'label' | 'name' | 'coordinates'> & { headquarters: true });
+export interface MapConnection { id: string; from: Endpoint; to: Endpoint; scope: 'site' | 'context' }
 export interface Camera { center: Coordinates; zoom: number }
 export interface MarkerHit { x: number; y: number; radius: number; label?: Rectangle; sites: Facility[] }
 export type Rectangle = [number, number, number, number];
-interface Frame { width: number; height: number; inset: number }
+interface Frame { width: number; height: number; rail?: number }
 type EndpointRole = 'from' | 'to' | 'both';
 interface EndpointHit extends MarkerHit {
   color: string;
@@ -21,29 +23,9 @@ type Canvas = CanvasRenderingContext2D;
 
 const sphere = { type: 'Sphere' } as const;
 const radians = Math.PI / 180;
-const textures = new WeakMap<Canvas, CanvasPattern>();
 const geometryCache = new WeakMap<MapConnection, { type: 'LineString'; coordinates: Coordinates[] }>();
 
-function fillTexture(context: Canvas, width: number, height: number) {
-  let pattern = textures.get(context);
-  if (!pattern) {
-    const tile = document.createElement('canvas');
-    tile.width = 8;
-    tile.height = 8;
-    const surface = tile.getContext('2d');
-    if (!surface) return;
-    surface.fillStyle = '#b9e8ff28';
-    surface.fillRect(0, 0, 1, 1);
-    surface.fillRect(4, 4, 1, 1);
-    pattern = context.createPattern(tile, 'repeat') ?? undefined;
-    if (pattern) textures.set(context, pattern);
-  }
-  if (!pattern) return;
-  context.fillStyle = pattern;
-  context.fillRect(0, 0, width, height);
-}
-
-const connectionColor = (scope: MapConnection['scope']) => scope === 'site' ? '#7cf5ff' : '#f6aaff';
+const connectionColor = (scope: MapConnection['scope']) => scope === 'site' ? '#8de9ed' : '#e7afe9';
 
 function renderConnections(context: Canvas, project: GeoProjection, connections: MapConnection[], focused: boolean) {
   const path = geoPath(project, context);
@@ -58,7 +40,15 @@ function renderConnections(context: Canvas, project: GeoProjection, connections:
       geometryCache.set(edge, geometry);
     }
     context.beginPath();
-    path(geometry);
+    const start = project(edge.from.coordinates);
+    const end = project(edge.to.coordinates);
+    if (start && end && geoDistance(edge.from.coordinates, edge.to.coordinates) < .1 &&
+        Math.hypot(start[0] - end[0], start[1] - end[1]) < 55 &&
+        path.bounds(geometry)[0][0] !== Infinity) {
+      // Separate nearby endpoints whose markers would cover the entire line.
+      context.moveTo(...start);
+      context.bezierCurveTo(start[0] - 44, start[1] - 65, end[0] + 44, end[1] - 65, ...end);
+    } else path(geometry);
     const site = edge.scope === 'site';
     context.setLineDash(site ? [] : [7, 5]);
     context.lineWidth = focused ? 6 : 4.5;
@@ -84,59 +74,30 @@ const geoLabels: { label: string; position: Coordinates }[] = [
 ];
 
 function backdrop(context: Canvas, width: number, height: number, cx: number, cy: number, radius: number, globe: boolean) {
-  const haze = context.createRadialGradient(cx, cy, radius * .16, cx, cy, Math.max(width, height) * .66);
-  haze.addColorStop(0, '#172a43');
-  haze.addColorStop(.56, '#10192c');
-  haze.addColorStop(1, '#070c16');
+  const haze = context.createRadialGradient(cx, cy, radius * .2, cx, cy, Math.max(width, height) * .68);
+  haze.addColorStop(0, '#0d1b39');
+  haze.addColorStop(.65, '#060c1b');
+  haze.addColorStop(1, '#040711');
   context.fillStyle = haze;
   context.fillRect(0, 0, width, height);
 
-  context.fillStyle = '#92b5dc2b';
-  for (let y = 12; y < height; y += 24) {
-    for (let x = 12; x < width; x += 24) context.fillRect(x, y, 1, 1);
-  }
-
   if (!globe) return;
-  context.lineWidth = 1;
-  [15, 37, 72].forEach((padding, index) => {
-    context.beginPath();
-    context.strokeStyle = index === 0 ? '#6889b04f' : '#4f688b3c';
-    context.arc(cx, cy, radius + padding, 0, Math.PI * 2);
-    context.stroke();
-  });
-  context.beginPath();
-  context.strokeStyle = '#6c84aa37';
-  context.setLineDash([3, 6]);
-  context.moveTo(cx - radius - 130, cy);
-  context.lineTo(cx + radius + 130, cy);
-  context.moveTo(cx, cy - radius - 120);
-  context.lineTo(cx, cy + radius + 120);
-  context.stroke();
-  context.setLineDash([]);
-  const segments = [
-    { angle: -2.96, length: .34, color: '#65fbff', offset: 15 },
-    { angle: -1.25, length: .25, color: '#cd6cff', offset: 37 },
-    { angle: -.42, length: .32, color: '#e6a5e7', offset: 15 },
-    { angle: 1.02, length: .29, color: '#b2a8ec', offset: 15 },
-  ];
-  context.lineWidth = 2;
-  for (const { angle, length, color, offset } of segments) {
-    context.beginPath();
-    context.strokeStyle = color;
-    context.arc(cx, cy, radius + offset, angle, angle + length);
-    context.stroke();
+  // Keep the stars fixed as the camera moves.
+  context.fillStyle = '#b2daff66';
+  for (let i = 1; i < width * height / 1500; i++) {
+    const size = i % 9 ? .85 : 1.65;
+    context.fillRect((i * 137.53) % width, (i * i * 43.17) % height, size, size);
   }
+  const glow = context.createRadialGradient(cx, cy, radius, cx, cy, radius * 1.32);
+  glow.addColorStop(0, '#2cbbff77');
+  glow.addColorStop(.22, '#117dff32');
+  glow.addColorStop(1, '#145cff00');
+  context.fillStyle = glow;
+  context.fillRect(0, 0, width, height);
   context.beginPath();
+  context.arc(cx, cy, radius + 13, 0, Math.PI * 2);
   context.lineWidth = 1;
-  context.strokeStyle = '#8badd454';
-  for (let tick = 0; tick < 72; tick++) {
-    const angle = tick * Math.PI / 36;
-    const offset = tick % 6 === 0 ? 25 : 20;
-    const x = Math.cos(angle);
-    const y = Math.sin(angle);
-    context.moveTo(cx + x * (radius + 15), cy + y * (radius + 15));
-    context.lineTo(cx + x * (radius + offset), cy + y * (radius + offset));
-  }
+  context.strokeStyle = '#7ea4b52b';
   context.stroke();
 }
 
@@ -187,11 +148,11 @@ function renderMarker(context: Canvas, { x, y, sites }: MarkerHit, active: boole
   const radius = active ? 10.5 : 8;
   context.beginPath();
   context.arc(x, y, active ? 16 : 11, 0, Math.PI * 2);
-  context.fillStyle = active ? '#75efc229' : color + '20';
+  context.fillStyle = active ? '#a4ebcf32' : '#101d2bc9';
   context.fill();
   context.beginPath();
   context.arc(x, y, radius, 0, Math.PI * 2);
-  context.strokeStyle = active ? '#8ff2cd' : color + 'a0';
+  context.strokeStyle = active ? '#a4ebcf' : color + 'a0';
   context.lineWidth = active ? 1.4 : 1;
   context.stroke();
   renderShape(context, shape, x, y, color, 5);
@@ -220,6 +181,7 @@ function labelPosition({ x, y, radius }: MarkerHit, w: number, h: number, width:
     [x + offset, y - h / 2, w, h], [x - w - offset, y - h / 2, w, h],
     [x - w / 2, y - offset - h, w, h], [x - w / 2, y + offset, w, h],
     [x + offset, y - offset - h, w, h], [x - w - offset, y + offset, w, h],
+    [x - w / 2, y - offset - h - 17, w, h], [x - w / 2, y + offset + 17, w, h],
   ];
   return candidates.find(box => {
     const [bx, by] = box;
@@ -238,6 +200,7 @@ function placeEndpoints(context: Canvas, connections: MapConnection[], project: 
   for (const edge of connections) {
     for (const role of ['from', 'to'] as const) {
       const site = edge[role];
+      if ('headquarters' in site) continue;
       const previous = sites.get(site.id);
       sites.set(site.id, {
         site, role: previous && previous.role !== role ? 'both' : role,
@@ -332,7 +295,7 @@ function placeMarkers(project: GeoProjection, visible: (point: Coordinates) => b
   selected: string | null, highlighted: ReadonlySet<string>, width: number, height: number, zoom: number, blocked: Rectangle[]) {
   const priority = (site: Facility) => site.id === selected ? 3 : highlighted.has(site.id) ? 2 : Number(Boolean(site.featured));
   const hits: MarkerHit[] = [];
-  const clusterDistance = zoom < 1.45 ? 12 : zoom < 2.3 ? 9 : 7;
+  const clusterDistance = zoom < 1.45 ? 24 : zoom < 2.3 ? 20 : 16;
   for (const site of [...sites].sort((a, b) => priority(b) - priority(a))) {
     if (!visible(site.coordinates)) continue;
     const point = project(site.coordinates);
@@ -387,10 +350,10 @@ function renderMarkers(context: Canvas, hits: MarkerHit[], selected: string | nu
     context.lineWidth = 1;
     context.stroke();
     context.beginPath();
-    context.roundRect(bx, by, w, h, [2, 7, 2, 2]);
-    context.fillStyle = active ? '#19364b' : '#111b2c';
+    context.roundRect(bx, by, w, h, 5);
+    context.fillStyle = active ? '#213b3b' : '#0a192b';
     context.fill();
-    context.strokeStyle = active ? '#68e5fb' : '#556387';
+    context.strokeStyle = active ? '#a4ebcf' : '#526878';
     context.stroke();
     context.fillStyle = color;
     context.fillRect(bx + 1, by + 5, 2, h - 10);
@@ -412,22 +375,29 @@ function renderMarkers(context: Canvas, hits: MarkerHit[], selected: string | nu
     context.strokeStyle = '#080d1c';
     context.fillStyle = '#eaf3ff';
     const count = String(sites.length);
+    const badge: Rectangle = [x + 9, y - 17, context.measureText(count).width + 2, 13];
+    if (badge[0] + badge[2] > width || badge[1] < 0 ||
+      [...blocked, ...labels].some(rect => overlaps(badge, rect)) ||
+      hits.some(other => other !== hit && overlaps(badge, markerBounds(other)))) continue;
     context.strokeText(count, x + 10, y - 6);
     context.fillText(count, x + 10, y - 6);
   }
   context.restore();
 }
 
-function projectionFor(mode: Projection, camera: Camera, { width, height, inset }: Frame) {
-  const usable = width - inset;
+function projectionFor(mode: Projection, camera: Camera, { width, height, rail = 0 }: Frame) {
   const globe = mode === 'globe';
-  const cx = usable / 2 + (width > 710 ? 48 : 0);
-  const cy = height / 2 - (width > 710 ? 28 : 3);
-  const scale = (globe ? Math.min(height * .475, usable * .455) : Math.min(usable / (2 * Math.PI + .03), height / (Math.PI + .24))) * camera.zoom;
+  const available = width - rail;
+  const cx = (width + rail) / 2;
+  const inset = globe && available < 730 ? 56 : 0;
+  const cy = (height + inset) / 2 - (globe ? 6 : 20);
+  const scale = (globe
+    ? Math.min((height - inset) * .452, available * .44)
+    : Math.min(available / (2 * Math.PI + .03), height / (Math.PI + .24))) * camera.zoom;
   const project = globe
     ? geoOrthographic().rotate([-camera.center[0], -camera.center[1]]).translate([cx, cy]).scale(scale).precision(.45)
     : geoEquirectangular().rotate([-camera.center[0], 0]).translate([cx, cy + camera.center[1] * radians * scale]).scale(scale).precision(.45);
-  return { project, cx, cy, scale, usable };
+  return { project, cx, cy, scale };
 }
 
 export const wrapLongitude = (longitude: number) => ((longitude + 180) % 360 + 360) % 360 - 180;
@@ -467,10 +437,10 @@ export function zoomAt(mode: Projection, camera: Camera, frame: Frame, point: [n
 
 export function drawAtlas(context: Canvas, frame: Frame, mode: Projection, camera: Camera, geography: AtlasGeography,
   sites: Facility[], selected: string | null, hovered: string | null, connections: MapConnection[], focusedConnection: boolean,
-  highlighted: ReadonlySet<string>, blocked: Rectangle[]): MarkerHit[] {
+  highlighted: ReadonlySet<string>, blocked: Rectangle[], moving = false, automatic = false): MarkerHit[] {
   const { width, height } = frame;
   const globe = mode === 'globe';
-  const { project, cx, cy, scale, usable } = projectionFor(mode, camera, frame);
+  const { project, cx, cy, scale } = projectionFor(mode, camera, frame);
 
   backdrop(context, width, height, cx, cy, scale, globe);
   const path = geoPath(project, context);
@@ -480,48 +450,51 @@ export function drawAtlas(context: Canvas, frame: Frame, mode: Projection, camer
   context.clip();
 
   const water = context.createRadialGradient(cx - scale * .4, cy - scale * .46, scale * .03, cx, cy, scale * 1.28);
-  water.addColorStop(0, '#19354b');
-  water.addColorStop(.58, '#111e32');
-  water.addColorStop(1, '#17192d');
+  water.addColorStop(0, '#123466');
+  water.addColorStop(.58, '#061127');
+  water.addColorStop(1, '#010510');
   context.fillStyle = water;
   context.fillRect(0, 0, width, height);
 
   const terrain = context.createLinearGradient(cx - scale, cy - scale, cx + scale, cy + scale);
-  terrain.addColorStop(0, '#327588');
-  terrain.addColorStop(.43, '#295366');
-  terrain.addColorStop(.67, '#253052');
-  terrain.addColorStop(1, '#35334d');
+  terrain.addColorStop(0, globe ? '#215587' : '#51beb9');
+  terrain.addColorStop(.45, globe ? '#0c254b' : '#237890');
+  terrain.addColorStop(1, globe ? '#091227' : '#183762');
   context.beginPath();
   path(geography.land);
   context.fillStyle = terrain;
   context.fill();
-  context.strokeStyle = '#a1ddea8c';
-  context.lineWidth = .8;
+  if (globe) nightEarth(context, camera, cx, cy, scale, width, height, moving);
+  context.strokeStyle = '#71b9ff77';
+  context.lineWidth = .72;
   context.stroke();
-
-  context.save();
-  context.clip();
-  fillTexture(context, width, height);
-  context.restore();
 
   context.beginPath();
   path(geography.borders);
-  context.strokeStyle = '#a9c8e35c';
+  context.strokeStyle = '#d4e6df4a';
   context.lineWidth = .72;
   context.stroke();
 
   context.beginPath();
   path(graticule);
   context.lineWidth = .55;
-  context.strokeStyle = '#83a8d14d';
+  context.strokeStyle = '#82bdff20';
   context.stroke();
 
   if (globe) {
     const shadow = context.createRadialGradient(cx - scale * .19, cy - scale * .24, scale * .39, cx + scale * .05, cy + scale * .06, scale * 1.03);
     shadow.addColorStop(0, '#09182300');
     shadow.addColorStop(.76, '#09182322');
-    shadow.addColorStop(1, '#07131b99');
+    shadow.addColorStop(1, '#010419a0');
     context.fillStyle = shadow;
+    context.fillRect(0, 0, width, height);
+  }
+  if (globe) {
+    const light = context.createRadialGradient(cx, cy, scale * .85, cx, cy, scale);
+    light.addColorStop(0, '#005aff00');
+    light.addColorStop(.85, '#337dff45');
+    light.addColorStop(1, '#80dfff99');
+    context.fillStyle = light;
     context.fillRect(0, 0, width, height);
   }
   context.restore();
@@ -530,41 +503,55 @@ export function drawAtlas(context: Canvas, frame: Frame, mode: Projection, camer
     context.beginPath();
     context.arc(cx, cy, scale, 0, Math.PI * 2);
     const rim = context.createLinearGradient(cx - scale, cy - scale, cx + scale, cy + scale);
-    rim.addColorStop(0, '#7effff');
-    rim.addColorStop(.35, '#4de9ff');
-    rim.addColorStop(.66, '#a275ff');
-    rim.addColorStop(1, '#d689d5');
+    rim.addColorStop(0, '#ccffff');
+    rim.addColorStop(.5, '#57c9ff');
+    rim.addColorStop(1, '#2159ae');
     context.strokeStyle = rim;
-    context.shadowColor = '#7555ff';
-    context.shadowBlur = 22;
-    context.lineWidth = 5;
-    context.globalAlpha = .24;
+    context.lineWidth = 1.4;
     context.stroke();
-    context.globalAlpha = 1;
-    context.lineWidth = 1.2;
-    context.stroke();
-    context.shadowBlur = 0;
   }
   const visible = (point: Coordinates) => !globe || geoDistance(camera.center, point) < Math.PI / 2 - .045;
-  context.fillStyle = '#b1cbd5b8';
+  context.fillStyle = '#c1d6d8bf';
   context.font = '500 9px "IBM Plex Mono", monospace';
   context.textAlign = 'center';
   for (const { label, position } of geoLabels) {
     if (!visible(position)) continue;
     const point = project(position);
-    if (point) context.fillText(label, ...point);
+    if (!point) continue;
+    const half = context.measureText(label).width / 2;
+    if (point[0] < half || point[0] + half > width ||
+      blocked.some(rect => overlaps([point[0] - half, point[1] - 10, half * 2, 12], rect))) continue;
+    context.fillText(label, ...point);
   }
 
-  renderConnections(context, project, connections, focusedConnection);
-  const endpoints = placeEndpoints(context, connections, project, visible, usable, height, blocked, focusedConnection);
+  renderConnections(context, project, connections, focusedConnection || (automatic && connections.length <= 6));
+  // Keep ordinary pins and cluster hit targets while browsing an asset’s links.
+  const endpoints = placeEndpoints(context, automatic ? [] : connections, project, visible, width, height, blocked, focusedConnection);
+  for (const edge of connections) {
+    for (const point of [edge.from, edge.to]) {
+      if (!('headquarters' in point) || !visible(point.coordinates)) continue;
+      const xy = project(point.coordinates);
+      if (!xy) continue;
+      const [x, y] = xy;
+      context.fillStyle = connectionColor('context');
+      context.fillRect(x - 4, y - 4, 8, 8);
+      if (focusedConnection) {
+        context.font = 'bold 13px "Manrope Variable", sans-serif';
+        context.strokeStyle = '#050e1f';
+        context.lineWidth = 4;
+        context.strokeText(point.label, x, y - 14);
+        context.fillText(point.label, x, y - 14);
+      }
+    }
+  }
   const ordinary = endpoints.sites.size ? sites.filter(site => !endpoints.sites.has(site.id)) : sites;
-  const hits = placeMarkers(project, visible, ordinary, selected, highlighted, usable, height, camera.zoom, blocked);
-  renderMarkers(context, hits, selected, hovered, highlighted, usable, height, [...blocked, ...endpoints.labels, ...endpoints.hits.map(markerBounds)]);
+  const hits = placeMarkers(project, visible, ordinary, selected, highlighted, width, height, camera.zoom, blocked);
+  renderMarkers(context, hits, selected, hovered, highlighted, width, height, [...blocked, ...endpoints.labels, ...endpoints.hits.map(markerBounds)]);
   renderEndpoints(context, endpoints.hits);
   return [...endpoints.hits, ...hits];
 }
 
-export function hitAt(hits: MarkerHit[], x: number, y: number) {
+export function hitAt(hits: MarkerHit[], x: number, y: number, minRadius = 0) {
   let nearest: MarkerHit | undefined;
   let distance = Infinity;
   for (const hit of hits) {
@@ -573,7 +560,7 @@ export function hitAt(hits: MarkerHit[], x: number, y: number) {
       if (x >= bx && x <= bx + width && y >= by && y <= by + height) return hit;
     }
     const offset = Math.hypot(hit.x - x, hit.y - y);
-    if (offset <= hit.radius && offset < distance) {
+    if (offset <= Math.max(hit.radius, minRadius) && offset < distance) {
       distance = offset;
       nearest = hit;
     }

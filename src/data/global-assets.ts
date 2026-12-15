@@ -356,7 +356,7 @@ const groups: SiteSeed[] = [
     inputs: ['Silicon wafers and process tools'], outputs: ['Specialty foundry wafers'],
     sites: [
       ['powerchip-hsinchu', 'Powerchip Hsinchu', 'Hsinchu, Taiwan', 'east-asia', [121.00, 24.80], 'Powerchip lists Hsinchu among its manufacturing sites.'],
-      ['powerchip-miaoli', 'Powerchip Miaoli', 'Miaoli, Taiwan', 'east-asia', [120.90, 24.56], 'Powerchip operates a 300 mm fab in Miaoli.', '300 mm'],
+      ['powerchip-miaoli', 'Powerchip Miaoli', 'Miaoli, Taiwan', 'east-asia', [120.90, 24.56], 'Powerchip built the Tongluo P5 fab in Miaoli. Micron completed its acquisition in March 2026. See Connections for the closing announcement.', '300 mm'],
     ],
   },
   {

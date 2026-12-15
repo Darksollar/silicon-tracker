@@ -59,6 +59,7 @@ export interface MetricPoint {
   comparisonSourceUrl?: string;
   comparisonSourceDate?: string;
   derivationNote?: string;
+  inputs?: { label: string; value: number; sourceDate: string; sourceUrl: string }[];
 }
 
 /**

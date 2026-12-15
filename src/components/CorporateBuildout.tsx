@@ -1,4 +1,5 @@
-import { ArrowUpRight, ChevronDown, Download, Link2, MapPin } from 'lucide-react';
+import EvidencePanel from './EvidencePanel';
+import { ArrowUp, ArrowUpRight, ChevronDown, Download, Link2, MapPin } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { buildoutCompanyContext, buildoutComparisonRows, buildoutCsv, buildoutDate, buildoutObservations, buildoutProjects, buildoutRoster, buildoutTimelineCsv, comparisonPeriodLabel, includedBuildoutCompanies, periodKey } from '../data/buildout';
 import type { BuildoutObservation } from '../data/buildout';
@@ -108,9 +109,11 @@ export default function CorporateBuildout({ selection, series, pending, error, o
   function inspectObservation(id: string) {
     update({ evidence: id });
     if (window.matchMedia('(max-width: 760px)').matches) {
-      const evidence = document.getElementById('buildout-evidence');
-      evidence?.focus({ preventScroll: true });
-      evidence?.scrollIntoView({ block: 'start' });
+      requestAnimationFrame(() => {
+        const evidence = document.getElementById('buildout-evidence');
+        evidence?.focus({ preventScroll: true });
+        evidence?.scrollIntoView({ block: 'start' });
+      });
     }
   }
 
@@ -139,7 +142,7 @@ export default function CorporateBuildout({ selection, series, pending, error, o
         </nav>
       </header>
 
-      <section id="buildout-comparison" className="buildout-panel buildout-comparison" aria-labelledby="buildout-comparison-title">
+      <section id="buildout-comparison" className="buildout-panel buildout-comparison" tabIndex={-1} aria-labelledby="buildout-comparison-title">
         <div className="buildout-section-heading">
           <h2 id="buildout-comparison-title">Quarterly comparison</h2>
           <div className="buildout-actions" aria-label="Comparison actions">
@@ -220,28 +223,23 @@ export default function CorporateBuildout({ selection, series, pending, error, o
               })}
             </ul>
           </div>
-          <aside id="buildout-evidence" className="buildout-evidence" tabIndex={-1} aria-labelledby="buildout-evidence-title">
-            <h3 id="buildout-evidence-title">Observation evidence</h3>
+          <section id="buildout-evidence" className="buildout-evidence" tabIndex={-1} aria-labelledby="buildout-evidence-title">
+            <div className="buildout-evidence-heading">
+              <h3 id="buildout-evidence-title">Observation evidence</h3>
+              <a className="buildout-return" href="#buildout-comparison"><ArrowUp size={14} aria-hidden="true" /> Back to comparison</a>
+            </div>
             {selectedRow && selectedCompany ? <>
               <div className="buildout-evidence-value"><strong>{formatValue(selectedRow.value, true)}</strong><span>{selectedRow.evidenceType === 'derived' ? 'Calculated' : 'Reported'}</span></div>
               <p className="buildout-evidence-company">{selectedCompany.name} · {selectedRow.periodLabel}</p>
               <dl className="buildout-evidence-facts">
-                <div><dt>Scope</dt><dd>{selectedRow.scope}</dd></div>
+
                 <div><dt>Definition</dt><dd>{selectedRow.definition}</dd></div>
               {['cash-capex', 'lease-inclusive-capex', 'finance-lease-additions', 'revenue', 'operating-income', 'net-income', 'cloud-revenue', 'cloud-operating-income'].includes(selectedRow.metric) &&
                   <div><dt>AI-specific amount</dt><dd>Unavailable in this measure.</dd></div>}
               </dl>
               {selectedRow.locator && <p className="buildout-locator">{selectedRow.locator}</p>}
-              <a className="buildout-source" href={selectedRow.sourceUrl} target="_blank" rel="noreferrer">Original disclosure · {buildoutDate(selectedRow.sourceDate)} <ArrowUpRight size={14} aria-hidden="true" /></a>
-              {(selectedRow.formula || selectedRow.inputs?.length) && <details className="buildout-calculation" key={selectedRow.id}>
-                <summary>Calculation and inputs <ChevronDown size={14} aria-hidden="true" /></summary>
-                {selectedRow.formula && <p>{selectedRow.formula}</p>}
-                <ul>{selectedRow.inputs?.map((input, index) => <li key={input.sourceUrl + index}>
-                  <a href={input.sourceUrl} target="_blank" rel="noreferrer">{input.label} <ArrowUpRight size={12} aria-hidden="true" /></a>
-                  {input.value !== undefined && <strong>{formatValue(input.value, true)}</strong>}
-                  {input.sourceDate && <small>{buildoutDate(input.sourceDate)}</small>}
-                </li>)}</ul>
-              </details>}
+              <EvidencePanel {...selectedRow} period={selectedRow.periodStart + ' – ' + selectedRow.periodEnd}
+                category={selectedRow.evidenceType} unit={selectedRow.metric === 'customer-concentration' ? '%' : 'US$ bn'} />
             </> : <p className="buildout-empty">A sourced figure will appear here when one is available for the selection.</p>}
             {!!companyProjects.length && <div className="buildout-related" aria-label="Related deployment timelines">
               {companyProjects.map(entry => <button type="button" key={entry.id} onClick={() => {
@@ -251,14 +249,14 @@ export default function CorporateBuildout({ selection, series, pending, error, o
                 document.getElementById('buildout-deployment')?.scrollIntoView({ block: 'start' });
               }}>{entry.title} timeline <ArrowUpRight size={14} aria-hidden="true" /></button>)}
             </div>}
-          </aside>
+          </section>
         </div>}
         {guidanceByCompany.map(({ company, disclosures }) => <details className="buildout-disclosures" key={company.id}>
           <summary>{company.name} spending guidance and breakdowns <ChevronDown size={16} aria-hidden="true" /></summary>
           <ul>{disclosures.map(row => <li key={row.id}>
             <div className="buildout-disclosure-date"><time dateTime={row.sourceDate}>{buildoutDate(row.sourceDate)}</time><span>{row.type === 'guidance' ? 'Management guidance' : 'Reported breakdown'}</span></div>
             <div><h3>{row.value}</h3><p>{row.period} · {row.scope}</p><p>{row.note}</p>
-              <a className="buildout-source" href={row.sourceUrl} target="_blank" rel="noreferrer">Original disclosure <ArrowUpRight size={14} aria-hidden="true" /></a>
+              <EvidencePanel {...row} category={row.type === "guidance" ? "Guidance" : "Reported"} />
             </div>
           </li>)}</ul>
         </details>)}
@@ -291,7 +289,8 @@ export default function CorporateBuildout({ selection, series, pending, error, o
               <h4>{event.title}</h4>
               <p>{event.detail}</p>
               {event.locator && <p className="buildout-locator">{event.locator}</p>}
-              <a className="buildout-source" href={event.sourceUrl} target="_blank" rel="noreferrer">{event.publisher} · {buildoutDate(event.sourceDate)} <ArrowUpRight size={14} aria-hidden="true" /></a>
+              <EvidencePanel {...event} period={event.eventDate ?? 'Event date unspecified'} scope={project.title}
+                category={event.delivery?.evidence ?? (event.stage === 'announced' ? 'Announced' : 'Reported')} />
             </li>
           ))}</ol>
         </div>

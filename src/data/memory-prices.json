@@ -1,0 +1,216 @@
+[
+  {
+    "id": "ram",
+    "label": "RAM kits",
+    "unit": "32 GB kit (2 × 16 GB)",
+    "evidenceType": "estimate",
+    "publisher": "PCSP",
+    "sourceDate": "2026-11-26",
+    "url": "https://pcserverandparts.com/news/ram-price-chart-2026/",
+    "method": "Monthly means reconstructed from PCPartPicker charts. The mix of kits can change. Prices include shipping, promotions and rebates and exclude Amazon.",
+    "products": [
+      "DDR4-3200 (±$5)",
+      "DDR5-6000 (±$10)"
+    ],
+    "observations": [
+      {
+        "month": "2025-01",
+        "prices": [
+          69,
+          112
+        ]
+      },
+      {
+        "month": "2025-02",
+        "prices": [
+          69,
+          112
+        ]
+      },
+      {
+        "month": "2025-03",
+        "prices": [
+          69,
+          112
+        ]
+      },
+      {
+        "month": "2025-04",
+        "prices": [
+          74,
+          118
+        ]
+      },
+      {
+        "month": "2025-05",
+        "prices": [
+          71,
+          117
+        ]
+      },
+      {
+        "month": "2025-06",
+        "prices": [
+          81,
+          120
+        ]
+      },
+      {
+        "month": "2025-07",
+        "prices": [
+          98,
+          122
+        ]
+      },
+      {
+        "month": "2025-08",
+        "prices": [
+          103,
+          123
+        ]
+      },
+      {
+        "month": "2025-09",
+        "prices": [
+          108,
+          127
+        ]
+      },
+      {
+        "month": "2025-10",
+        "prices": [
+          124,
+          178
+        ]
+      },
+      {
+        "month": "2025-11",
+        "prices": [
+          164,
+          298
+        ]
+      },
+      {
+        "month": "2025-12",
+        "prices": [
+          207,
+          433
+        ]
+      },
+      {
+        "month": "2026-01",
+        "prices": [
+          262,
+          491
+        ]
+      },
+      {
+        "month": "2026-02",
+        "prices": [
+          287,
+          522
+        ]
+      },
+      {
+        "month": "2026-03",
+        "prices": [
+          290,
+          522
+        ]
+      },
+      {
+        "month": "2026-04",
+        "prices": [
+          291,
+          526
+        ]
+      },
+      {
+        "month": "2026-05",
+        "prices": [
+          293,
+          536
+        ]
+      },
+      {
+        "month": "2026-06",
+        "prices": [
+          291,
+          544
+        ]
+      },
+      {
+        "month": "2026-07",
+        "prices": [
+          284,
+          574
+        ]
+      },
+      {
+        "month": "2026-08",
+        "prices": [
+          282,
+          596
+        ]
+      },
+      {
+        "month": "2026-09",
+        "prices": [
+          283,
+          624
+        ]
+      },
+      {
+        "month": "2026-10",
+        "prices": [
+          291,
+          657
+        ]
+      },
+      {
+        "month": "2026-11",
+        "prices": [
+          292,
+          682
+        ],
+        "through": 22
+      }
+    ]
+  },
+  {
+    "id": "ssd",
+    "label": "SSDs",
+    "unit": "1 TB drive",
+    "evidenceType": "reported",
+    "publisher": "Tom’s Hardware",
+    "sourceDate": "2026-01-21",
+    "url": "https://www.tomshardware.com/pc-components/ssds/kioxia-exec-says-the-ai-boom-means-the-era-of-the-cheap-1tb-ssd-is-over-companys-nand-supply-is-sold-out-for-this-year-and-likely-through-2027",
+    "method": "Two retail snapshots. The retailer, stock and promotions may vary. Exact days and intervening prices are unknown. Changes use the published dollar amounts and differ from the article’s percentages.",
+    "products": [
+      "Samsung 990 Pro · PCIe 4 NVMe",
+      "WD SN700 · PCIe 3 NVMe",
+      "Corsair MP700 Pro XT · PCIe 5 NVMe",
+      "Samsung 870 Evo · SATA"
+    ],
+    "observations": [
+      {
+        "month": "2025-11",
+        "prices": [
+          109.99,
+          129.99,
+          159.99,
+          99.99
+        ]
+      },
+      {
+        "month": "2026-01",
+        "prices": [
+          199.99,
+          299.99,
+          219.99,
+          149.99
+        ]
+      }
+    ]
+  }
+]

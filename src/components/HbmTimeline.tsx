@@ -1,4 +1,4 @@
-import { CalendarDays, FileText } from 'lucide-react';
+import EvidencePanel from './EvidencePanel';
 import { useMemo, useState } from 'react';
 import disclosures from '../data/hbm-disclosures.json';
 import type { EvidenceType, HbmDisclosureEvent } from '../data/research-schema';
@@ -17,11 +17,6 @@ const filters = [
   { id: 'samsung', label: 'Samsung' },
   { id: 'micron', label: 'Micron' },
 ];
-function dateLabel(value: string) {
-  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
-    .format(new Date(value + 'T00:00:00Z'));
-}
-
 export function HbmTimeline() {
   const [companyFilter, setCompanyFilter] = useState('all');
   const visible = useMemo(() => events
@@ -53,11 +48,8 @@ export function HbmTimeline() {
             <p className="hbm-product">{event.product}</p>
             <h3>{event.title}</h3>
             <p className="hbm-summary">{event.summary}</p>
-            <p className="hbm-window"><span>Milestone window</span>{event.milestoneWindow}</p>
-            <div className="hbm-event-foot">
-              <span><CalendarDays size={14} aria-hidden="true" /> Disclosed {dateLabel(event.sourceDate)}</span>
-              <a href={event.sourceUrl} target="_blank" rel="noreferrer"><FileText size={14} aria-hidden="true" /> Company source</a>
-            </div>
+            <EvidencePanel period={event.milestoneWindow} scope={event.scope} category={evidenceLabels[event.evidenceType]}
+              publisher={event.companyName} sourceDate={event.sourceDate} sourceUrl={event.sourceUrl} />
           </li>
         ))}
       </ol>

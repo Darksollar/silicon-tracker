@@ -97,10 +97,65 @@
         "id": "childress-microsoft-contract",
         "stage": "contracted",
         "title": "Microsoft signs a five-year GPU cloud agreement",
-        "detail": "IREN announced approximately $9.7 billion in contract value across four phases originally scheduled for 2026. The contract covers 200 MW of critical IT load at IREN’s broader 750 MW Childress campus.",
+        "detail": "IREN agreed to provide Microsoft with approximately 200 MW of critical IT load across four phases. The roughly $9.7 billion covers cloud services over five years.",
         "sourceDate": "2025-11-03",
         "publisher": "IREN",
-        "sourceUrl": "https://www.iren.com/resources/blog/iren-signs97-billion-agreement-with-microsoft-to-deploy-ai-cloud-infrastructure"
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1878848/000114036125040072/ef20058139_8k.htm",
+        "eventDate": "2025-11-02",
+        "locator": "Form 8-K, Item 1.01",
+        "delivery": {
+          "stage": "Agreement",
+          "unknown": "How much capacity had Microsoft accepted?",
+          "evidence": "Reported",
+          "measure": {
+            "bucket": "Agreement",
+            "value": "≈$9.7 billion",
+            "scope": "Cloud service contract"
+          },
+          "contractedITMW": 200
+        }
+      },
+      {
+        "id": "childress-dell-order",
+        "stage": "contracted",
+        "title": "IREN agrees to buy equipment from Dell",
+        "detail": "The separate purchase agreement covers approximately $5.8 billion in GPUs and related products and services, payable in installments.",
+        "eventDate": "2025-11-02",
+        "sourceDate": "2025-11-03",
+        "publisher": "IREN",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1878848/000114036125040072/ef20058139_8k.htm",
+        "locator": "Form 8-K, Item 1.01",
+        "delivery": {
+          "stage": "Agreement",
+          "unknown": "How much had IREN paid against the order?",
+          "evidence": "Reported",
+          "measure": {
+            "bucket": "Procurement",
+            "value": "≈$5.8 billion",
+            "scope": "Dell purchase agreement"
+          }
+        }
+      },
+      {
+        "id": "childress-gpu-financing",
+        "stage": "contracted",
+        "title": "IREN signs financing for the Microsoft deployment",
+        "detail": "The package includes a delayed-draw loan of approximately $1.5 billion and $2.1 billion in notes. Funding is available in tranches.",
+        "eventDate": "2026-05-29",
+        "sourceDate": "2026-06-01",
+        "publisher": "IREN",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1878848/000114036126023427/ef20075181_8k.htm",
+        "locator": "Form 8-K, Item 1.01",
+        "delivery": {
+          "stage": "Financing",
+          "unknown": "How much had IREN drawn and spent on this deployment?",
+          "evidence": "Reported",
+          "measure": {
+            "bucket": "Financing",
+            "value": "≈$3.6 billion",
+            "scope": "Financing agreements"
+          }
+        }
       },
       {
         "id": "childress-horizon-one",
@@ -110,7 +165,18 @@
         "sourceDate": "2026-08-13",
         "publisher": "IREN",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1878848/000114036126032638/ef20080141_ex99-1.htm",
-        "locator": "Form 8-K, Exhibit 99.1"
+        "locator": "Form 8-K, Exhibit 99.1",
+        "delivery": {
+          "stage": "Operation",
+          "unknown": "What share of the accepted IT capacity was in use?",
+          "evidence": "Reported",
+          "measure": {
+            "bucket": "Operation",
+            "value": "50 MW",
+            "scope": "Accepted IT load"
+          },
+          "acceptedITMW": 50
+        }
       },
       {
         "id": "childress-horizon-network-change",
@@ -119,8 +185,13 @@
         "detail": "IREN confirmed Horizon 1 remained in service while the companies discussed dates, fees, credits and reimbursements for a requested network redesign. The filing left revised handover dates for the remaining phases open.",
         "sourceDate": "2026-11-05",
         "publisher": "IREN",
-        "sourceUrl": "https://irisenergy.gcs-web.com/static-files/67ed720a-021d-471a-8d9c-ea109edec817",
-        "locator": "Form 10-Q, Recent Developments · Customer Delivery"
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm",
+        "locator": "Form 10-Q, Recent Developments · Customer Delivery",
+        "delivery": {
+          "stage": "Revision",
+          "unknown": "When would Microsoft accept each remaining phase?",
+          "evidence": "Reported"
+        }
       },
       {
         "id": "childress-horizon-remaining-phases",
@@ -130,7 +201,12 @@
         "sourceDate": "2026-11-05",
         "publisher": "IREN",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm",
-        "locator": "Form 8-K, Exhibit 99.1 · Development and platform updates"
+        "locator": "Form 8-K, Exhibit 99.1 · Development and platform updates",
+        "delivery": {
+          "stage": "Construction",
+          "unknown": "How much would the remaining deployments cost to complete?",
+          "evidence": "Reported"
+        }
       }
     ]
   },
@@ -155,7 +231,17 @@
         "eventDate": "2024-05-08",
         "sourceDate": "2024-05-08",
         "publisher": "Microsoft",
-        "sourceUrl": "https://news.microsoft.com/source/2024/05/08/microsoft-announces-3-3-billion-investment-in-wisconsin-to-spur-artificial-intelligence-innovation-and-economic-growth/"
+        "sourceUrl": "https://news.microsoft.com/source/2024/05/08/microsoft-announces-3-3-billion-investment-in-wisconsin-to-spur-artificial-intelligence-innovation-and-economic-growth/",
+        "delivery": {
+          "stage": "Announcement",
+          "unknown": "How much of the statewide pledge went to this facility?",
+          "evidence": "Announced",
+          "measure": {
+            "bucket": "Investment",
+            "value": "$3.3 billion",
+            "scope": "Wisconsin pledge"
+          }
+        }
       },
       {
         "id": "fairwater-late-construction",
@@ -164,16 +250,31 @@
         "detail": "Microsoft expected the first facility to come online in early 2026. It separately pledged another $4 billion over three years to build a second Wisconsin data center.",
         "sourceDate": "2025-09-18",
         "publisher": "Microsoft",
-        "sourceUrl": "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/"
+        "sourceUrl": "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/",
+        "delivery": {
+          "stage": "Construction",
+          "unknown": "When would the first facility begin operating?",
+          "evidence": "Reported"
+        }
       },
       {
         "id": "fairwater-first-facility-operating",
         "stage": "operating",
         "title": "Microsoft confirms first facility is operational",
-        "detail": "Microsoft brought equipment online and began startup activities in April 2026. It confirmed construction completion and full operation of the first facility in June.",
+        "detail": "Microsoft brought equipment online and began startup activities in April 2026. It confirmed construction completion and full operation of the first facility in June. The second facility was still under construction.",
         "sourceDate": "2026-06-23",
         "publisher": "Microsoft",
-        "sourceUrl": "https://news.microsoft.com/source/2026/06/23/microsoft-completes-construction-on-first-datacenter-facility-in-mount-pleasant-wisconsin/"
+        "sourceUrl": "https://news.microsoft.com/source/2026/06/23/microsoft-completes-construction-on-first-datacenter-facility-in-mount-pleasant-wisconsin/",
+        "delivery": {
+          "stage": "Operation",
+          "unknown": "What was the first facility’s operating IT load and final cost?",
+          "evidence": "Reported",
+          "measure": {
+            "bucket": "Operation",
+            "value": "1 facility",
+            "scope": "Fully operational"
+          }
+        }
       }
     ]
   },
@@ -200,7 +301,17 @@
         "eventDate": "2024-12-04",
         "sourceDate": "2024-12-04",
         "publisher": "Louisiana Economic Development",
-        "sourceUrl": "https://www.opportunitylouisiana.gov/news/meta-selects-northeast-louisiana-as-site-of-10-billion-artificial-intelligence-optimized-data-center-governor-jeff-landry-calls-investment-a-new-chapter-for-state"
+        "sourceUrl": "https://www.opportunitylouisiana.gov/news/meta-selects-northeast-louisiana-as-site-of-10-billion-artificial-intelligence-optimized-data-center-governor-jeff-landry-calls-investment-a-new-chapter-for-state",
+        "delivery": {
+          "stage": "Announcement",
+          "unknown": "How much had Meta spent at the site?",
+          "evidence": "Announced",
+          "measure": {
+            "bucket": "Investment",
+            "value": "$10 billion",
+            "scope": "Initial project plan"
+          }
+        }
       },
       {
         "id": "hyperion-construction-power",
@@ -209,7 +320,12 @@
         "detail": "Entergy Louisiana reported completing work to provide 10 MW of power for construction at the Meta site. The figure describes the construction supply.",
         "sourceDate": "2025-04-22",
         "publisher": "Entergy Louisiana",
-        "sourceUrl": "https://www.entergy.com/news/entergy-louisiana-supports-metas-new-data-center-with-infrastructure-upgrades-in-richland-parish"
+        "sourceUrl": "https://www.entergy.com/news/entergy-louisiana-supports-metas-new-data-center-with-infrastructure-upgrades-in-richland-parish",
+        "delivery": {
+          "stage": "Construction",
+          "unknown": "How much power was serving live computing workloads?",
+          "evidence": "Reported"
+        }
       },
       {
         "id": "hyperion-first-power-settlement",
@@ -220,7 +336,12 @@
         "sourceDate": "2025-08-29",
         "publisher": "Louisiana Public Service Commission",
         "sourceUrl": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=nDWn%2Fjuc2%2BA%3D",
-        "locator": "Order U-37425, sections III–V"
+        "locator": "Order U-37425, sections III–V",
+        "delivery": {
+          "stage": "Agreement",
+          "unknown": "When would the approved infrastructure start supplying the data center?",
+          "evidence": "Reported"
+        }
       },
       {
         "id": "hyperion-blue-owl-financing",
@@ -230,7 +351,17 @@
         "eventDate": "2025-10-21",
         "sourceDate": "2025-10-21",
         "publisher": "Meta",
-        "sourceUrl": "https://about.fb.com/news/2025/10/meta-blue-owl-capital-develop-hyperion-data-center/"
+        "sourceUrl": "https://about.fb.com/news/2025/10/meta-blue-owl-capital-develop-hyperion-data-center/",
+        "delivery": {
+          "stage": "Financing",
+          "unknown": "How much of the committed funding had paid for completed assets?",
+          "evidence": "Reported",
+          "measure": {
+            "bucket": "Financing",
+            "value": "≈$27 billion",
+            "scope": "Joint venture commitment"
+          }
+        }
       },
       {
         "id": "hyperion-second-power-agreement",
@@ -239,7 +370,12 @@
         "detail": "Entergy announced a separate utility service agreement to support the expansion and projected about $2 billion in additional customer savings over 20 years. Its generation and transmission application proceeded under Louisiana docket U-37882.",
         "sourceDate": "2026-03-27",
         "publisher": "Entergy Louisiana",
-        "sourceUrl": "https://www.entergy.com/news/entergy-louisiana-announces-a-new-agreement-with-meta-that-will-deliver-an-additional-2b-in-customer-savings"
+        "sourceUrl": "https://www.entergy.com/news/entergy-louisiana-announces-a-new-agreement-with-meta-that-will-deliver-an-additional-2b-in-customer-savings",
+        "delivery": {
+          "stage": "Agreement",
+          "unknown": "When would the additional supply be available?",
+          "evidence": "Reported"
+        }
       },
       {
         "id": "hyperion-expansion-announced",
@@ -249,7 +385,17 @@
         "eventDate": "2026-07-13",
         "sourceDate": "2026-07-13",
         "publisher": "Meta",
-        "sourceUrl": "https://datacenters.atmeta.com/2026/07/deepening-our-investment-in-richland-parish-louisiana/"
+        "sourceUrl": "https://datacenters.atmeta.com/2026/07/deepening-our-investment-in-richland-parish-louisiana/",
+        "delivery": {
+          "stage": "Expansion",
+          "unknown": "How much of the planned 5 GW was operating?",
+          "evidence": "Announced",
+          "measure": {
+            "bucket": "Investment",
+            "value": ">$50 billion",
+            "scope": "Regional expansion plan"
+          }
+        }
       }
     ]
   },

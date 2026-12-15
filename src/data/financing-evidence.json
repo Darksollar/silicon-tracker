@@ -1,5 +1,5 @@
 {
-  "reviewedOn": "2026-12-01",
+  "reviewedOn": "2026-12-02",
   "cases": [
     {
       "id": "amazon-anthropic",
@@ -11,22 +11,22 @@
     {
       "id": "amazon-openai",
       "title": "Amazon, AWS and OpenAI",
-      "summary": "The initial and conditional tranches make up the announced $50 billion investment. The original AWS agreement and its expansion describe future purchases on a separate basis."
+      "summary": "Amazon reported its full USD 50 billion Series C investment by September 30, 2026. The earlier announcement describes the tranches of the same investment. AWS purchases are a separate commercial commitment."
     },
     {
       "id": "google-anthropic",
       "title": "Google and Anthropic",
-      "summary": "Series H equity, earlier convertible notes, and remaining conditional availability describe different stages of financing. Google Cloud also supplies TPUs."
+      "summary": "Google’s equity and convertible financing sit alongside Anthropic’s amended hosting agreement with Google. The hosting minimum, TPU deployment, and financing terms describe different measures."
     },
     {
       "id": "anthropic-broadcom",
       "title": "Anthropic, Broadcom and lessors",
-      "summary": "The note facility can finance part of the equipment rent. Some rights were assigned to financing entities. The lease and facility amounts overlap."
+      "summary": "Broadcom bought shares in Anthropic’s IPO placement. Anthropic separately placed cash in a restricted account for Broadcom’s benefit. The equipment leases and note facility retain their own scopes, including assignments to other financing entities."
     },
     {
       "id": "nvidia-openai-coreweave",
       "title": "NVIDIA, OpenAI and CoreWeave",
-      "summary": "This case connects equity investments, cloud purchases and shares issued to a customer. The disclosures establish individual relationships and leave the path of any particular investment dollar unresolved."
+      "summary": "Alongside equity investments and OpenAI’s CoreWeave purchases, CoreWeave reports NVIDIA’s supplier share and payments from NVIDIA for cloud services. The residual-capacity order describes a separate conditional obligation under that services agreement."
     },
     {
       "id": "nvidia-nscale",
@@ -44,7 +44,7 @@
     {
       "id": "nvidia-ohio",
       "title": "NVIDIA, SB Energy and OpenAI at PORTS",
-      "summary": "The guarantee covers the land, power and shell buildout for leases to an OpenAI affiliate. Compare the IT load covered by the guarantee with the wider campus plans in the Pipeline.",
+      "summary": "NVIDIA provides SB Energy credit support for leases to an OpenAI affiliate. SB Energy identifies a separate agreement under which OpenAI compensates NVIDIA. The guarantee cap, share purchase commitment, and any compensation have different bases.",
       "projectId": "softbank-ports-pike"
     },
     {
@@ -61,7 +61,7 @@
     {
       "id": "microsoft-openai",
       "title": "Microsoft and OpenAI",
-      "summary": "The ownership snapshots have their own dates and accounting bases. The April 2026 amendment revised the commercial relationship, including revenue share."
+      "summary": "Microsoft’s funded investment, OpenAI’s October 2025 Azure commitment, and Microsoft’s reported revenue describe different bases. Revenue includes revenue sharing, which continued under the April 2026 amendment."
     },
     {
       "id": "amd-openai",
@@ -101,12 +101,12 @@
     {
       "id": "cerebras-aws",
       "title": "Cerebras and Amazon",
-      "summary": "The warrant includes vesting conditions related to AWS payments. The share count measures the grant maximum."
+      "summary": "Cerebras signed a commercial agreement with AWS. Its separate warrant to Amazon.com NV Investment Holdings can vest as AWS meets payment thresholds."
     },
     {
       "id": "cerebras-g42",
       "title": "Cerebras and G42",
-      "summary": "The issuer reports that the warrant vested and was exercised. That status differs from an unvested grant maximum."
+      "summary": "Cerebras identifies G42 as a major customer and separately reports issuance and exercise of a customer warrant."
     },
     {
       "id": "microsoft-mistral",
@@ -237,8 +237,9 @@
       "event_date": "2026-02-27",
       "source_url": "https://openai.com/index/scaling-ai-for-everyone/",
       "source_locator": "Funding announcement",
-      "note": "Part of announced $110 billion round. Check closing.",
-      "date_label": "Announced"
+      "note": "OpenAI announced this NVIDIA allocation in February. The March closing release identifies NVIDIA as an anchor of the completed round and gives the total round size without restating NVIDIA’s allocation.",
+      "date_label": "Announced",
+      "supporting_source_url": "https://openai.com/index/accelerating-the-next-phase-ai/"
     },
     {
       "id": "nvidia-coreweave-equity",

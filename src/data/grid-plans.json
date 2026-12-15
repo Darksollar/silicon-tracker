@@ -1,0 +1,32 @@
+{
+  "childress-horizon": {
+    "title": "Transformers arrive for Horizon 1",
+    "detail": "IREN received two medium-voltage transformers for installation at Primary Substation 6. The equipment was intended to help power Horizon 1. Delivery alone did not establish when the facility began drawing power.",
+    "scope": "Site infrastructure · Horizon 1, Childress",
+    "sourceDate": "2025-07-21",
+    "sourceUrl": "https://iren.com/resources/video/iren-childress-ai-data-center-update-transformers-june-2025",
+    "publisher": "IREN",
+    "category": "Reported",
+    "period": "June 2025 delivery update"
+  },
+  "fairwater-mount-pleasant": {
+    "title": "Racine County Western Feed transmission plan",
+    "detail": "At approval, the schedule called for transmission lines by December 2026 and the Jupiter and Cosmos substations by June 2028. These regional upgrades serve expected growth around Mount Pleasant and Yorkville. The decision does not isolate Fairwater’s share.",
+    "scope": "Regional grid · Racine County, docket 137-CE-209",
+    "sourceDate": "2025-05-23",
+    "sourceUrl": "https://psc.wi.gov/Pages/CommissionActions/CasePages/RacineCountyWesternFeed.aspx",
+    "publisher": "Public Service Commission of Wisconsin",
+    "category": "Reported",
+    "period": "May 2025 decision · original 2026–2028 targets"
+  },
+  "hyperion-richland-parish": {
+    "title": "Louisiana approves generation for Meta’s campus",
+    "detail": "Entergy Louisiana reported approval to build three combined-cycle power plants under an agreement tied to Meta’s campus. It expected two in Richland Parish to begin operating in late 2028. The approval establishes no amount of power consumed by Meta.",
+    "scope": "Project-linked generation · Entergy Louisiana",
+    "sourceDate": "2025-08-20",
+    "sourceUrl": "https://www.entergy.com/news/entergy-louisiana-receives-lpsc-approval-for-major-infrastructure-investments-to-support-metas-data-center-and-improve-reliability",
+    "publisher": "Entergy Louisiana",
+    "category": "Reported",
+    "period": "August 2025 approval · late 2028 target"
+  }
+}

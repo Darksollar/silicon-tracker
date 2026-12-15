@@ -1,57 +1,57 @@
 .financing-page {
-  --equity: #74e5d5;
-  --services: #9baaff;
-  --credit: #ffce85;
-  --supply: #f8a4c7;
-  max-width: 1560px;
+  --equity: #89dcc6;
+  --services: #a6b4f0;
+  --credit: #e8be81;
+  --supply: #e4a5c4;
+  max-width: 2200px;
   margin: auto;
-  padding: clamp(14px, 2.5vw, 32px);
+  padding: clamp(14px, 1.75vw, 30px) var(--page-gutter);
 }
 .financing-page [data-kind="equity"] { --instrument: var(--equity); }
 .financing-page [data-kind="services"] { --instrument: var(--services); }
 .financing-page [data-kind="credit"] { --instrument: var(--credit); }
 .financing-page [data-kind="supply"] { --instrument: var(--supply); }
 .financing-hero {
+  background: var(--heading-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(16px, 2vw, 28px);
   display: flex;
   align-items: end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 18px 34px;
-  padding: clamp(16px, 2vw, 27px);
-  margin-bottom: 14px;
-  border: 1px solid #304a5d;
-  border-radius: 12px;
-  background: radial-gradient(ellipse at 82% 5%, #173d4d 0, transparent 57%), linear-gradient(120deg, #122231, #12196a14 79%);
+  gap: 16px 36px;
+  margin-bottom: 17px;
 }
-.financing-hero h1 { font: 620 clamp(2rem, 3.5vw, 3.25rem)/1.06 var(--display); letter-spacing: -.047em; }
-.financing-hero p { max-width: 60ch; color: var(--muted); font-size: .96rem; margin-top: 9px; line-height: 1.55; }
-.financing-counts { display: flex; flex-wrap: wrap; gap: 9px 21px; }
-.financing-counts > div { display: flex; flex-direction: column; gap: 4px; min-width: 82px; padding-left: 11px; border-left: 1px solid #446579; }
-.financing-counts dd { color: #dcf5fb; font: 600 1.55rem/1.1 var(--display); }
-.financing-counts dt { color: var(--muted); font: 500 .72rem/1.3 var(--mono); }
-.financing-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
-.financing-controls label { display: grid; gap: 4px; min-width: 0; flex: 1 1 180px; }
-.financing-controls label span { font: 500 .74rem var(--mono); color: #c4d5e7; }
+.financing-hero h1 { font: 650 clamp(2rem, 3.1vw, 2.95rem)/1.05 var(--display); letter-spacing: -.045em; }
+.financing-hero p { color: var(--muted); font-size: .94rem; margin-top: 8px; line-height: 1.5; }
+.financing-counts { background: #070f20df; border-radius: 12px; padding: 12px; display: flex; flex-wrap: wrap; gap: 12px 24px; font-variant-numeric: tabular-nums; }
+.financing-counts > div { display: grid; gap: 3px; min-width: 75px; padding-left: 12px; border-left: 1px solid var(--control-border); }
+.financing-counts dd { color: var(--accent); font: 650 1.5rem/1.1 var(--display); }
+.financing-counts dt { color: var(--quiet); font-size: .77rem; font-weight: 700; }
+.financing-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 9px 12px; padding: 11px 12px; margin-bottom: 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
+.financing-controls label { display: grid; gap: 5px; min-width: 0; flex: 1 1 150px; }
+.financing-controls label span { color: var(--muted); font-size: .77rem; font-weight: 740; }
 .financing-controls select {
   width: 100%;
   min-height: 40px;
   padding: 5px 10px;
   color: var(--text);
-  background: #132031;
-  border: 1px solid #3a4d66;
-  border-radius: 7px;
+  background: var(--field);
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
   font-size: .87rem;
 }
 .financing-kind-controls { display: flex; flex-wrap: wrap; gap: 5px; }
 .financing-kind-controls button {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-height: 40px; padding: 5px 9px;
-  border: 1px solid #34465e; border-radius: 6px;
-  background: #111a29; color: #c8d5e6;
+  border: 1px solid var(--control-border); border-radius: var(--control-radius);
+  background: var(--field); color: var(--muted);
   white-space: nowrap; font-size: .78rem; font-weight: 750;
 }
 .financing-kind-controls button:hover, .financing-kind-controls button[aria-pressed="true"] {
-  background: #1b3247; border-color: var(--instrument, #76bed7); color: #f1fbff;
+  background: var(--accent-fill); border-color: var(--instrument, var(--accent-border)); color: var(--text);
 }
 .financing-key { width: 16px; border-top: 2px solid var(--instrument); }
 [data-kind="services"] > .financing-key { border-top-style: dashed; }
@@ -59,78 +59,146 @@
 .financing-case-brief { margin: 0 12px 12px; padding: 12px 14px; border: 1px solid #324357; border-radius: 8px; background: #111b2a; }
 .financing-case-brief p { color: var(--muted); line-height: 1.55; font-size: .92rem; }
 .financing-case-brief strong { color: var(--text); }
-.financing-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 355px); align-items: start; gap: 14px; }
-.financing-network, .financing-inspector { min-width: 0; border: 1px solid #33485d; border-radius: 10px; background: #101a29; }
+.financing-workspace {
+  --stage-height: clamp(500px, calc(100dvh - 342px), 1000px);
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(268px, 20vw, 330px); align-items: start; gap: 14px;
+}
+.financing-workspace[data-evidence="false"] { grid-template-columns: minmax(0, 1fr); }
+.financing-workspace:fullscreen {
+  --stage-height: max(420px, calc(100dvh - 126px));
+  padding: 16px; background: var(--bg); overflow: auto;
+}
+.financing-network, .financing-inspector {
+  min-width: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel);
+}
 .financing-panel-heading {
-  display: flex; align-items: center; justify-content: space-between; gap: 6px 12px;
-  padding: 10px 13px; min-height: 48px;
-  border-bottom: 1px solid #33485d;
-  border-radius: 10px 10px 0 0;
-  background: linear-gradient(105deg, #172938, #121b2a 75%);
+  display: flex; align-items: center; justify-content: space-between; gap: 7px;
+  padding: 6px 14px; min-height: 50px;
+  border-bottom: 1px solid var(--line);
 }
-.financing-panel-heading h2 { font: 630 1.01rem/1.2 var(--display); }
-.financing-panel-heading a, .financing-clear, .financing-links a, .financing-context-entry a, .financing-context-sites a {
+.financing-panel-heading h2 { font: 650 1.08rem/1.1 var(--display); letter-spacing: -.02em; }
+.financing-map-actions { display: flex; align-items: center; gap: 3px; }
+.financing-map-actions button, .financing-map-actions a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px;
+  padding: 0 8px; border: 1px solid transparent; border-radius: 5px;
+  background: transparent; color: #c4d4e5; font-size: .75rem; font-weight: 720; text-decoration: none;
+}
+.financing-map-actions button:hover, .financing-map-actions a:hover { background: var(--layer); border-color: var(--control-border); color: var(--text); }
+.financing-map-actions button[aria-expanded="true"] { color: var(--accent); }
+.financing-clear, .financing-return, .financing-links a, .financing-context-entry a, .financing-context-sites a {
   display: inline-flex; align-items: center; gap: 5px;
-  color: #a8eaff; font-size: .8rem; font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  color: var(--accent); font-size: .8rem; font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 3px;
 }
-.financing-clear { padding: 3px 0; border: 0; background: none; }
+.financing-evidence-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 13px; }
+.financing-clear, .financing-return { min-height: 32px; padding: 3px 0; border: 0; background: none; }
+.financing-return { display: none; }
 .financing-graph {
-  position: relative; overflow: hidden; isolation: isolate;
-  background: radial-gradient(ellipse at 50% 42%, #1c3b533d, transparent 70%), radial-gradient(circle, #4f779449 1px, transparent 1.25px) 0 0 / 22px 22px, #091321;
+  position: relative; overflow: hidden; overflow: clip; isolation: isolate; height: var(--stage-height);
+  background: radial-gradient(#74a6d222 1px, transparent 1px) 0 0 / 18px 18px, radial-gradient(ellipse at 50% 42%, #102e45, #060d1a 72%);
 }
-.financing-graph > svg { display: block; width: 100%; aspect-ratio: 1080 / 750; max-height: clamp(440px, calc(100dvh - 330px), 665px); touch-action: pan-y; }
-.financing-graph[data-zoomed="true"] > svg { cursor: grab; touch-action: none; }
-.financing-graph[data-zoomed="true"] > svg:active { cursor: grabbing; }
-.financing-orbits { fill: none; stroke: #44708a; stroke-width: 1; opacity: .33; pointer-events: none; }
-.financing-orbits path { stroke-dasharray: 3 9; }
-.financing-arrow { fill: var(--instrument); }
-.financing-edge {
-  fill: none; stroke: var(--instrument); stroke-width: 1.8; opacity: .56;
-  pointer-events: none; transition: opacity .21s, stroke-width .21s;
+.financing-scene, .financing-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.financing-scene { cursor: grab; touch-action: none; user-select: none; isolation: isolate; }
+.financing-scene:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.financing-scene[data-route-hover="true"] { cursor: pointer; }
+.financing-scene[data-dragging="true"], .financing-scene[data-dragging="true"] button { cursor: grabbing; }
+.financing-node {
+  --disc-line: #648bb8;
+  --disc-fill: #182c49;
+  position: absolute; left: var(--node-x); top: var(--node-y); transform: translate(-50%, -50%);
+  display: grid; place-items: center;
+  width: max(24px, calc(2 * var(--node-radius))); height: max(24px, calc(2 * var(--node-radius)));
+  padding: 0; border: 0; border-radius: 50%; background: transparent;
+  z-index: 1; transition: opacity .15s;
 }
-.financing-edge[data-kind="services"] { stroke-dasharray: 7 5; }
-.financing-edge[data-kind="credit"] { stroke-dasharray: 2 5; }
-.financing-edge[data-kind="supply"] { stroke-dasharray: 9 4 2 4; }
-.financing-edge[data-active="true"] { opacity: 1; stroke-width: 2.7; }
-.financing-edge[data-muted="true"] { opacity: .12; }
-.financing-edge-hit { fill: none; stroke: transparent; stroke-width: 13; pointer-events: stroke; cursor: pointer; }
-.financing-node { cursor: pointer; outline: none; transition: opacity .22s; }
-.financing-node[data-muted="true"] { opacity: .37; }
-.financing-node:hover, .financing-node:focus-visible { opacity: 1; }
-.financing-node-core { fill: url(#financing-bubble); stroke: #77bfd4; stroke-width: 1.6; }
-.financing-node-ring { fill: #0a182a; stroke: #356178; stroke-width: 1.2; }
-.financing-node:hover .financing-node-ring, .financing-node:focus-visible .financing-node-ring, .financing-node[data-selected="true"] .financing-node-ring {
-  fill: #13394c; stroke: #a6f6ff; stroke-width: 2;
+.financing-node-disc {
+  grid-area: 1 / 1; width: calc(2 * var(--node-radius)); height: calc(2 * var(--node-radius));
+  border-radius: 50%; border: 1px solid var(--disc-line); background: var(--disc-fill);
+  box-shadow: 0 0 0 3px #091524, inset 0 5px 10px #ffffff0c, 0 0 18px #368fff30;
 }
-.financing-node[data-selected="true"] .financing-node-ring { animation: financing-pulse .42s ease-out; }
-.financing-node text { fill: #e8f7ff; font-family: var(--display); font-size: 12px; font-weight: 700; pointer-events: none; }
-.financing-graph[data-small="true"] .financing-node text { font-size: 20px; }
-.financing-zoom { display: flex; gap: 4px; position: absolute; bottom: 9px; right: 9px; }
-.financing-zoom button {
-  display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
-  border: 1px solid #455f74; border-radius: 6px;
-  background: #132338; color: #e5f3ff;
+.financing-node[data-core="true"] { --disc-line: #61e4ce; --disc-fill: #104143; }
+.financing-node[data-muted="true"] { opacity: .64; }
+.financing-node:hover, .financing-node:focus-visible { opacity: 1; z-index: 4; }
+.financing-node:hover .financing-node-disc, .financing-node:focus-visible .financing-node-disc,
+.financing-node[data-active="true"] .financing-node-disc { border-color: var(--accent); background: #2b4b44; }
+.financing-node[aria-pressed="true"] .financing-node-disc {
+  outline: 1px solid var(--accent); outline-offset: 4px; animation: financing-selection .25s ease-out;
 }
-.financing-zoom button:hover:not(:disabled) { background: #24445b; }
-.financing-zoom button:disabled { opacity: .52; cursor: default; }
-.financing-no-graph { position: absolute; inset: 45% 12px auto; text-align: center; color: #d1e0ef; font-size: .93rem; }
-.financing-map-note { padding: 9px 13px; border-top: 1px solid #283b50; }
-.financing-map-note p { color: var(--muted); font-size: .79rem; line-height: 1.55; }
-.financing-inspector { scroll-margin-top: 12px; }
-.financing-inspector:focus { outline: 2px solid #79c5de; outline-offset: 2px; }
-.financing-inspector-body { min-width: 0; padding: 14px; max-height: min(66vh, 700px); overflow: auto; }
+.financing-node-label {
+  position: absolute; pointer-events: none; top: calc(50% + var(--node-radius) + 5px); left: 50%; transform: translateX(-50%);
+  padding: 2px 4px; border-radius: 3px; background: #0d1929; color: #d3e2ef;
+  font: 620 .74rem/1.12 var(--display); white-space: nowrap;
+}
+.financing-node-label > span + span::before { content: ' '; white-space: pre; }
+.financing-node[data-label="inside"] .financing-node-label {
+  position: static; grid-area: 1 / 1; z-index: 1; transform: none;
+  color: #eef7fc; background: transparent; text-align: center; padding: 0; font-size: var(--node-type);
+}
+.financing-node[data-label="inside"] .financing-node-label > span { display: block; }
+.financing-node[data-label="inside"] .financing-node-label > span + span::before { content: none; }
+.financing-node[data-label="top"] .financing-node-label { top: auto; bottom: calc(50% + var(--node-radius) + 5px); }
+.financing-node[data-label="left"] .financing-node-label {
+  top: 50%; left: auto; right: calc(50% + var(--node-radius) + 5px); transform: translateY(-50%);
+}
+.financing-node[data-label="right"] .financing-node-label {
+  top: 50%; left: calc(50% + var(--node-radius) + 5px); transform: translateY(-50%);
+}
+.financing-node[data-label="hidden"]:not(:hover):not(:focus-visible) .financing-node-label { visibility: hidden; }
+.financing-annotation {
+  z-index: 2; position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: start; gap: 2px;
+  padding: 4px 6px; border: 1px solid color-mix(in srgb, var(--instrument) 53%, #263a51);
+  border-left: 2px solid var(--instrument); border-radius: 4px;
+  background: #0c1727; color: #e9f4ff; white-space: nowrap;
+  box-shadow: 0 2px 5px #02060f7a;
+}
+.financing-annotation strong { color: var(--instrument); font: 680 .86rem/1.15 var(--display); font-variant-numeric: tabular-nums; }
+.financing-annotation:hover, .financing-annotation[aria-pressed="true"] { border-color: var(--instrument); background: #1a2c42; }
+.financing-graph[data-compact="true"] .financing-node-label { font-size: .64rem; }
+.financing-graph[data-compact="true"] .financing-node[data-label="inside"] .financing-node-label { font-size: var(--node-type); }
+.financing-graph[data-compact="true"] .financing-annotation { padding: 3px 4px; }
+.financing-graph[data-compact="true"] .financing-annotation strong { font-size: .71rem; }
+.financing-route-tooltip {
+  position: absolute; z-index: 2; pointer-events: none; transform: translate(-50%, calc(-100% - 10px));
+  max-width: min(225px, 80%); padding: 7px 9px; border: 1px solid #526378; border-left: 2px solid var(--instrument);
+  border-radius: 6px; background: #0d1928; box-shadow: 0 6px 20px #0409118a; color: var(--text);
+  font-size: .72rem; line-height: 1.35;
+}
+.financing-route-tooltip span { display: block; color: var(--instrument); }
+.financing-camera, .financing-camera-hint {
+  position: absolute; z-index: 3; border: 1px solid var(--control-border); border-radius: var(--control-radius);
+  background: var(--overlay-bg);
+}
+.financing-camera { display: grid; top: 14px; right: 14px; }
+.financing-camera output { display: grid; place-items: center; min-height: 25px; color: #b2cedf; font: .67rem var(--mono); }
+.financing-camera button {
+  display: grid; place-items: center; width: 41px; height: 38px; padding: 0;
+  border: 0; background: transparent; color: #e4f2fa;
+}
+.financing-camera button:last-child { border-top: 1px solid var(--control-border); }
+.financing-camera button:hover:not(:disabled) { background: var(--accent-fill); color: var(--accent); }
+.financing-camera button:disabled { opacity: .5; cursor: default; }
+.financing-camera-hint {
+  pointer-events: none; top: 14px; left: 14px; padding: 7px 9px; color: #bacfdf; font: .68rem var(--mono);
+}
+.financing-camera-hint i { display: inline-block; vertical-align: .16em; width: 3px; height: 3px; margin: 0 4px; border-radius: 50%; background: #77b7c9; }
+.financing-touch-hint { display: none; }
+.financing-no-graph { min-height: 145px; padding: 20px; justify-content: center; color: var(--muted); }
+.financing-map-note { padding: 10px 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; line-height: 1.45; }
+.financing-network, .financing-inspector { scroll-margin-top: 12px; }
+.financing-network:focus-visible, .financing-inspector:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.financing-inspector-body { min-width: 0; padding: 14px; max-height: var(--stage-height); overflow: auto; scrollbar-color: #456079 transparent; scrollbar-width: thin; }
 .financing-inspector h3 { font: 650 1.22rem/1.17 var(--display); overflow-wrap: anywhere; }
 .financing-overview-copy, .financing-aliases, .financing-context p { margin-top: 8px; color: var(--muted); font-size: .84rem; line-height: 1.55; }
+.financing-disclosure[data-selected="true"] { border-color: var(--instrument); }
 .financing-aliases { color: #c1dfea; }
 .financing-subheading { margin: 16px 0 0; color: #c0d5eb; font: 550 .83rem var(--mono); }
 .financing-options, .financing-disclosures, .financing-context-sites { list-style: none; margin: 10px 0 0; padding: 0; }
-.financing-options li + li { margin-top: 5px; }
+.financing-options li + li { border-top: 1px solid var(--line); }
 .financing-options button {
   display: grid; gap: 4px; width: 100%; min-height: 46px; text-align: left; padding: 8px 9px;
-  border: 1px solid #34475d; border-left: 2px solid var(--instrument, #5985a3);
-  border-radius: 6px; background: #142235; overflow-wrap: anywhere;
+  border: 1px solid transparent; border-left: 2px solid var(--instrument, transparent);
+  border-radius: var(--control-radius); background: transparent; overflow-wrap: anywhere;
 }
-.financing-options button:hover { background: #203953; border-color: var(--instrument, #70c4e0); }
+.financing-options button:hover { background: var(--layer); border-color: var(--instrument, var(--control-border)); }
 .financing-options button span { color: #e3f1fe; font-size: .86rem; font-weight: 760; }
 .financing-options button small { color: var(--instrument, var(--muted)); font-size: .74rem; }
 .financing-options button svg, .financing-parties svg { vertical-align: -.17em; }
@@ -140,7 +208,7 @@
 .financing-edge-meta { margin-top: 7px; color: var(--instrument); font: 500 .77rem var(--mono); }
 .financing-case-links, .financing-links { display: flex; flex-wrap: wrap; gap: 4px 11px; margin-top: 8px; }
 .financing-case-links button { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; border: 1px solid #40576e; border-radius: 5px; background: #16283a; color: #c7edff; font-size: .76rem; }
-.financing-disclosure { padding: 11px; margin-top: 8px; border: 1px solid #354a61; border-left: 2px solid var(--instrument); border-radius: 6px; background: #0c1624; }
+.financing-disclosure { padding: 11px; margin-top: 8px; border: 1px solid var(--border); border-left: 2px solid var(--instrument); border-radius: var(--control-radius); background: var(--field); }
 .financing-disclosure p { color: #b8cada; font-size: .82rem; line-height: 1.5; margin-top: 6px; }
 .financing-disclosure .financing-disclosure-title { color: var(--instrument); font-weight: 750; margin: 0; }
 .financing-value { display: block; margin-top: 4px; color: #edf8ff; font: 640 1.25rem/1.25 var(--display); }
@@ -155,21 +223,49 @@
 .financing-context-entry p { margin: 3px 0; }
 .financing-context-sites small { display: block; color: var(--muted); font-size: .7rem; }
 
-@keyframes financing-pulse {
-  from { stroke-width: 6; }
-  to { stroke-width: 2; }
+@keyframes financing-selection {
+  from { outline-offset: 8px; }
+  to { outline-offset: 3px; }
 }
-@media (max-width: 880px) {
+@media (pointer: coarse) {
+  .financing-desktop-hint { display: none; }
+  .financing-touch-hint { display: inline; }
+  .financing-camera { display: flex; }
+  .financing-camera button { width: 42px; height: 42px; }
+  .financing-camera button:last-child { border: 0; border-left: 1px solid var(--control-border); }
+  .financing-camera output { min-width: 30px; }
+  .financing-camera-hint { top: auto; bottom: 12px; }
+}
+@media (max-width: 980px) {
   .financing-workspace { grid-template-columns: minmax(0, 1fr); }
   .financing-inspector-body { max-height: none; }
+  .financing-return { display: inline-flex; }
 }
-@media (max-width: 500px) {
-  .financing-page { padding: 10px; }
-  .financing-hero { padding: 15px; }
-  .financing-controls label { flex-basis: 135px; }
-  .financing-kind-controls button { min-height: 38px; }
-  .financing-graph > svg { min-height: 285px; }
-  .financing-zoom button { width: 40px; height: 40px; }
+@media (max-width: 700px) {
+  .financing-map-actions button, .financing-map-actions a { min-width: 36px; min-height: 36px; padding-inline: 6px; }
+  .financing-map-actions span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .financing-page { padding: 14px var(--page-gutter); }
+  .financing-hero { gap: 11px; margin-bottom: 12px; }
+  .financing-hero p { font-size: .81rem; }
+  .financing-counts { gap: 8px 14px; }
+  .financing-counts dd { font-size: 1.18rem; }
+  .financing-controls { gap: 8px; padding: 8px; }
+  .financing-controls label { flex-basis: 42%; }
+  .financing-controls select { min-height: 36px; font-size: .79rem; }
+  .financing-kind-controls { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 4px; min-width: 0; }
+  .financing-kind-controls button { min-height: 32px; padding-inline: 6px; font-size: .68rem; }
+  .financing-kind-controls button:first-child { grid-row: span 2; }
+  .financing-workspace { --stage-height: clamp(410px, 55dvh, 590px); }
+  .financing-workspace:fullscreen { padding: 7px; }
+  .financing-camera { top: 8px; right: 8px; }
+  .financing-camera button { width: 37px; }
+  .financing-camera-hint { left: 8px; }
+}
+@media (max-width: 365px) {
+  .financing-kind-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .financing-kind-controls button:first-child { grid-row: auto; grid-column: span 2; }
 }
 @media (prefers-reduced-motion: reduce) {
   .financing-page *, .financing-page *::before { animation: none !important; transition: none !important; }

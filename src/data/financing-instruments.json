@@ -3,6 +3,7 @@
     "concurrent private placement",
     "concurrent private placement agreement",
     "conditional equity purchase commitment",
+    "conditional equity purchase right",
     "conditional warrant",
     "customer warrant",
     "equity investment",
@@ -22,12 +23,14 @@
     "cloud purchase commitment",
     "cloud service commitments",
     "cloud services agreement",
+    "cloud services payments",
     "cloud statements of work",
     "colocation agreement",
     "compute capacity",
     "compute purchase commitment",
     "data center development agreement",
     "data center development partnership",
+    "data center lease",
     "GPU infrastructure services",
     "GPU services",
     "incremental cloud commitment",
@@ -41,9 +44,13 @@
     "purchase commitment",
     "recognized arrangement revenue",
     "reserved cloud orders",
-    "revenue share"
+    "residual capacity purchase obligation",
+    "revenue share",
+    "software purchase commitment",
+    "technology license agreement"
   ],
   "credit": [
+    "compensation for lease guarantees",
     "conditional convertible financing",
     "conditional financing availability",
     "convertible bond",
@@ -59,14 +66,17 @@
     "loan repayment through billing offsets",
     "option for additional credit support",
     "potential investment",
+    "restricted lease deposit",
     "secured working-capital loan"
   ],
   "supply": [
     "AI systems manufacturing partnership",
+    "custom silicon supply agreement",
     "equipment lease payments",
     "GPU deployment agreement",
     "GPU purchase commitment",
     "power purchase agreement",
-    "semiconductor manufacturing partnership"
+    "semiconductor manufacturing partnership",
+    "supplier purchases"
   ]
 }

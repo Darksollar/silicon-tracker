@@ -46,6 +46,14 @@ interface BuildoutCompany {
 }
 
 interface BuildoutMilestone {
+  delivery?: {
+    stage: string;
+    evidence: 'Reported' | 'Announced';
+    unknown: string;
+    contractedITMW?: number;
+    acceptedITMW?: number;
+    measure?: { bucket: string; value: string; scope: string };
+  };
   id: string;
   stage: string;
   title: string;
@@ -82,6 +90,14 @@ const importedSeries = new Map<string, BuildoutMetric>([
   ['aws-q', 'cloud-revenue'],
 ]);
 
+// These consolidated results share calendar quarters. Microsoft names the same
+// windows by its June-ending fiscal year. Other issuers need their own date review.
+for (const company of ['alphabet', 'amazon', 'meta', 'microsoft']) {
+  importedSeries.set(company + '-quarterly-consolidated-revenue', 'revenue');
+  importedSeries.set(company + '-quarterly-operating-income', 'operating-income');
+  importedSeries.set(company + '-quarterly-operating-cash-flow', 'operating-cash-flow');
+}
+
 function isoDate(year: number, month: number, day: number) {
   return new Date(Date.UTC(year, month, day)).toISOString().slice(0, 10);
 }
@@ -115,7 +131,8 @@ export function buildoutComparisonRows(rows: BuildoutObservation[]) {
 export function buildoutObservations(series: MetricSeries[]) {
   const observations = series.flatMap(entry => {
     const metric = importedSeries.get(entry.id);
-    if (!metric) return [];
+    if (!metric || entry.cadence !== 'quarterly' || entry.unit !== 'US$ bn') return [];
+    if ((entry.calendar === 'fiscal') !== (entry.company === 'microsoft')) return [];
     return entry.points.flatMap((point): BuildoutObservation[] => {
       if (!point.quarter || (point.evidenceType !== 'reported' && point.evidenceType !== 'derived')) return [];
       const month = entry.calendar === 'fiscal' ? (point.quarter - 1) * 3 - 6 : (point.quarter - 1) * 3;
@@ -133,10 +150,10 @@ export function buildoutObservations(series: MetricSeries[]) {
         definition: entry.definition,
         evidenceType: point.evidenceType,
         formula: point.derivationNote,
-        inputs: point.comparisonSourceUrl ? [
+        inputs: point.inputs ?? (point.comparisonSourceUrl ? [
           { label: 'Current cumulative filing', sourceDate: point.sourceDate, sourceUrl: point.sourceUrl },
           { label: 'Previous cumulative filing', sourceDate: point.comparisonSourceDate, sourceUrl: point.comparisonSourceUrl },
-        ] : undefined,
+        ] : undefined),
       }];
     });
   });
@@ -158,7 +175,11 @@ export function buildoutObservations(series: MetricSeries[]) {
       definition: 'Operating cash flow less cash capex, before finance lease principal payments. Capex basis: ' + capex.definition,
       evidenceType: 'derived',
       locator: undefined,
-      formula: 'Quarterly operating cash flow minus the quarterly cash capex input.',
+      formula: [
+        'Quarterly operating cash flow minus the quarterly cash capex input.',
+        row.formula && 'Operating cash flow: ' + row.formula,
+        capex.formula && 'Cash capex: ' + capex.formula,
+      ].filter(Boolean).join(' '),
       inputs: [
         { label: 'Quarterly operating cash flow', value: row.value, sourceDate: row.sourceDate, sourceUrl: row.sourceUrl },
         ...row.inputs?.map(input => ({ ...input, label: 'Operating cash flow · ' + input.label })) ?? [],

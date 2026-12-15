@@ -791,7 +791,7 @@ export const traces: SupplyTrace[] = [
   },
   {
     id: 'arizona-apple', name: 'TSMC Arizona to Apple', mainSite: 'phoenix',
-    summary: 'The most complete U.S.-bound logic chain in the public record: wafer materials and equipment feed Fab 21, wafers move to Amkor’s planned Peoria packaging campus, and finished chips go to Apple. Several handoffs remain company-level rather than lot-level.',
+    summary: 'TSMC produces chips for Apple at Fab 21. Amkor plans to package chips in Peoria. The agreements leave the path of individual wafer lots undisclosed.',
     relationships: ['tsmc-award-asml', 'tsmc-award-shinetsu', 'tsmc-award-sumco', 'tsmc-award-applied', 'tsmc-apple-arizona', 'tsmc-amkor-10yr', 'amkor-apple-arizona', 'asml-tsmc'],
     stages: [
       { label: 'Silicon wafers', shortLabel: 'Silicon', site: 'shinetsu-shirakawa', symbol: 'materials', detail: 'Shin-Etsu Handotai and SUMCO received TSMC 2026 supplier awards. Fab 21’s actual wafer-supplier allocation is undisclosed.' },

@@ -1,0 +1,10 @@
+section.claim-proof {
+  display: grid; gap: 6px; margin-block: 8px; padding: 12px; min-width: 0;
+  background: var(--field); color: var(--muted); border: 1px solid var(--border);
+  border-radius: 10px; font-weight: 400; font-size: .8rem; line-height: 1.5;
+  overflow-wrap: anywhere; text-align: left;
+}
+section.claim-proof > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; }
+section.claim-proof b { color: var(--text); text-transform: capitalize; }
+section.claim-proof a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; margin: 0; }
+section.claim-proof .claim-operands { flex-direction: column; border-top: 1px solid var(--border); padding-top: 6px; }

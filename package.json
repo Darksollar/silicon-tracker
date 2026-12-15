@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "sec": "node scripts/sec-update.mjs",
     "check": "node scripts/validate-research-data.mjs && tsc --noEmit",
     "build": "node scripts/validate-research-data.mjs && tsc --noEmit && vite build"
   },

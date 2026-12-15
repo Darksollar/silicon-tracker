@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import EvidencePanel from './EvidencePanel';
 import { useId, useState } from 'react';
 import estimatesJson from '../data/third-party-estimates.json';
 import type { ThirdPartyEstimate } from '../data/research-schema';
@@ -106,6 +106,7 @@ export default function ThirdPartyEstimates({ companyId }: { companyId: string }
   );
   const selected = observations.find(row => row.id === selectedId) ?? observations[0];
   const chartRows = observations.filter(hasChart);
+  if (!rows.length) return null;
 
   return <section className="research-panel memory-signals" aria-labelledby={id}>
     <div className="research-panel-title"><h2 id={id}>Independent estimates</h2><span>{rows.length} estimates</span></div>
@@ -132,15 +133,11 @@ export default function ThirdPartyEstimates({ companyId }: { companyId: string }
           {selected.range && selected.value !== null && <small>Point estimate {amount(selected.value)} {selected.unit}</small>}
         </div>
         <div className="memory-signal-scope">
-          <p><strong>Publisher</strong> {selected.publisher}</p>
-          <p><strong>Scope</strong> {selected.scope}</p>
           <p><strong>Methodology / definition</strong> {selected.methodology}</p>
           {selected.facilitySourceEvidence && <p><strong>Facility attribution</strong> {selected.facilitySourceEvidence}</p>}
         </div>
-        <div className="memory-signal-footer">
-          <span>Published · <time dateTime={selected.sourceDate}>{sourceDateLabel(selected.sourceDate)}</time></span>
-          <a href={selected.sourceUrl} target="_blank" rel="noreferrer">Source <ArrowUpRight size={13} aria-hidden="true" /></a>
-        </div>
+        <EvidencePanel period={selected.period} scope={selected.scope} category={evidenceLabel(selected)}
+          publisher={selected.publisher} sourceDate={selected.sourceDate} sourceUrl={selected.sourceUrl} />
       </article>
     </div> : <p className="coverage-message">No independently sourced estimates have been added for this company.</p>}
   </section>;

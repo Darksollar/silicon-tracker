@@ -1,0 +1,55 @@
+.pipeline-stages {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  border-top: 1px solid var(--border);
+  background: var(--border);
+}
+
+.pipeline-stages button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 18px clamp(10px, 2vw, 30px);
+  border: 0;
+  background: var(--field);
+  font-size: .85rem;
+  font-weight: 650;
+  text-align: left;
+}
+
+.pipeline-stages button:first-child { color: var(--accent); }
+.pipeline-stages button:disabled { color: var(--quiet); cursor: default; }
+.pipeline-stages button:enabled:hover { background: var(--layer); }
+.pipeline-stages button[aria-pressed="true"] { background: var(--accent-fill); box-shadow: inset 0 -3px currentColor; }
+.pipeline-stages button:focus-visible { outline-offset: -3px; }
+.pipeline-stages strong {
+  font: 630 clamp(1.6rem, 2.5vw, 2.2rem)/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.pipeline-card h2 a { color: inherit; text-decoration: none; }
+.pipeline-card h2 a svg, .pipeline-card h2 a:hover { color: var(--accent); }
+.pipeline-card h2 a:hover { text-decoration: underline; text-underline-offset: .15em; }
+
+.pipeline-page[data-record="true"] { --pipeline-width: 850px; }
+.pipeline-back { max-width: var(--pipeline-width); margin: 0 auto 16px; }
+.pipeline-page[data-record="true"] .pipeline-grid { grid-template-columns: minmax(0, 1fr); }
+.pipeline-page[data-record="true"] .pipeline-card { padding: clamp(16px, 4vw, 36px); }
+.pipeline-card h1 { font: 650 var(--page-title)/1.08 var(--display); letter-spacing: -.04em; overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .pipeline-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pipeline-stages button { padding: 12px; font-size: .8rem; }
+}
+
+@media (max-width: 420px) {
+  .pipeline-stages button { padding: 10px 6px; font-size: .75rem; overflow-wrap: anywhere; }
+}
+
+.pipeline-back { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.pipeline-capacities h2 { font-size: 1rem; }
+@media (min-width: 711px) {
+  .pipeline-intro .pipeline-asof { padding: 10px 12px; background: var(--field); border-radius: var(--control-radius); }
+}

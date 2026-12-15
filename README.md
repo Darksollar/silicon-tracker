@@ -1,6 +1,21 @@
 # Silicon Tracker
 
-An interactive, full-screen globe and dashboard for exploring assets, suppliers, manufacturing processes, products, and deployments in the semiconductor and AI infrastructure supply chain. The current dataset covers the wafer-to-watt chain: silicon wafers, photoresists, lithography, deposition, etch, inspection, foundry, DRAM/HBM, ABF substrates, advanced packaging, accelerators, AI servers, optical networking, cooling, data centers, gas turbines, nuclear generation and grid capacity.
+[Explore the atlas](https://silicon-tracker-two.vercel.app/) · [Follow a supply chain](https://silicon-tracker-two.vercel.app/?chain=hbm4-rubin) · [Investigate cash coverage](https://silicon-tracker-two.vercel.app/?view=investigate&question=cash)
+
+Silicon Tracker maps the AI supply chain from wafer production to operating data centers. Follow a chip through manufacturing, check what a company spent and see which announced projects have reached operation.
+
+[![Silicon Tracker infrastructure atlas](public/social-preview.jpg)](https://silicon-tracker-two.vercel.app/)
+
+## Explore the data
+
+- **Atlas and Assets** — Select a marker or search by company and place with Ctrl/⌘ K. Choose **Compare** in the inspector to put two facilities side by side. Copy the comparison link to reopen their profiles and sources.
+- **Companies, Memory and Buildout** — Inspect a quarter, check its filing or compare price trends with company disclosures.
+- **Financing and Pipeline** — Follow a disclosed relationship, filter projects by stage and open a project title for a shareable record.
+- **Investigate** — Test a question, adjust the evidence cutoff and download your findings as Markdown.
+
+Built with React, TypeScript, Canvas 2D, D3 Geo and Vite. Research data ships with the application. Browsing requires no API key.
+
+See [the project guide](PROJECT.md) for research walkthroughs, evidence limits and active priorities.
 
 ## Run it
 
@@ -10,10 +25,13 @@ Use Node.js 20.19+ or 22.12+.
 npm ci
 npm run dev
 npm run check
+node --test scripts/tests/*.test.mjs
 npm run build
 ```
 
-Serve `dist/` at the root of any static web host.
+Serve `dist/` at the root of any static web host. If the public domain changes, update the social image URL in `index.html`, the domain on `public/social-preview.jpg` and the links above.
+
+See the [SEC filing review workflow](PROJECT.md#review-new-sec-filings) to scan for updates and approve individual observations.
 
 ## Project structure
 
@@ -39,11 +57,15 @@ Example route states include `?site=icheon`, `?view=locations`, `?layer=memory`,
 
 ## Cartography and rendering
 
-Natural Earth geography is provided by World Atlas. Both projections use D3 and Canvas 2D. Scroll over the map to zoom, or focus the map and use the plus and minus keys. Numbered map badges open a list of nearby assets with their layer types. A lightweight outline draws first and during camera motion. A higher-resolution layer is fetched asynchronously and rendered when the camera rests. Photos are local WebP assets. The asset directory, chain controls and ledger are keyboard operable, and map camera transitions honor reduced motion.
+Natural Earth geography is provided by World Atlas. Both projections use D3 and Canvas 2D. With the map focused, use the scroll wheel or the plus and minus keys to zoom. Numbered map badges open a list of nearby assets with their layer types. A lightweight outline draws first and during camera motion. A higher-resolution layer is fetched asynchronously and rendered when the camera rests. Photos are local WebP assets. The asset directory, chain controls and ledger are keyboard operable, and map camera transitions honor reduced motion.
 
 ## Corporate research
 
 `src/data/corporations.ts` ties companies to their mapped assets and stores dated local observations. `src/data/series.json` holds historical records with a source URL per period, and an additional comparison document for figures derived from year-to-date reports. Corp values, site observations, nominal capacity, financial proxies and industry benchmarks have explicit scopes. Quarter labels follow either the reporting fiscal year or calendar year, as recorded in the series metadata. Application routes include `?view=research&company=asml` and the inspector's Metrics tab links to the related corporation.
+
+In **Companies**, choose a chart period to see the dated disclosure and any supporting calculation.
+
+Open **Memory** at `?view=memory` for the interactive DDR4 and DDR5 time series, paired SSD price bars, HBM timeline and manufacturer capacity commitments. The [price register](src/data/memory-prices.json) keeps reconstructed RAM estimates separate from named SSD quotes.
 
 Open the **Corporate Buildout** tab or go to `?view=buildout`. Compare actual reporting windows, inspect sourced financial observations and guidance, and follow documented project milestones into the Pipeline and Atlas. The comparison permalink records the companies, metric, dates, observation, and selected project. CSV exports include the sources and calculation inputs for the selected financial window or deployment timeline. See the [buildout audit and quarterly update notes](docs/audits/2026-11-29-corporate-ai-buildout.md) for coverage and update instructions.
 
@@ -53,8 +75,7 @@ Open **Financing relationships** in Corporate Buildout to inspect reciprocal inv
 
 Open **Circular Financing** or go to `?view=circular-financing` for the interactive network. Select an organization or line to see the original parties and records, and use the case and instrument filters to isolate a relationship. Participant details link to company disclosures, facilities, and deployment evidence where available. See [Circular Financing data and updates](docs/circular-financing.md).
 
-The [research audit](SILICON-TRACKER-RESEARCH-AUDIT.md) describes how the additions were checked, what changed, and which sources still disagree.
-The [December 1 handoff](HANDOFF-2026-12-01-REVISION-1.1.md) lists the current data files, verification commands, and open research leads.
+The [research audit](docs/audits/2026-12-01-research.md) describes how the additions were checked, what changed, and which sources still disagree.
 
 The **Independent estimates** panel charts observations from `src/data/third-party-estimates.json`. Open `?view=research&company=nvidia` for AI training GPU forecasts or `?view=research&company=sk-hynix` for HBM revenue share, bit-output share and Cheongju P&T6 capacity. Each observation shows its publisher, publication date, period, scope, unit and methodology. Optional chart metadata groups comparable calendar periods from the same publisher. Dated revisions can share a chart period. The estimate validator runs with `npm run check`, and its regression tests run with `node --test scripts/tests/third-party-estimates.test.mjs`. See the [November 29 estimate audit](docs/audits/2026-11-29-third-party-estimates.md) for the sources and corrections.
 
@@ -64,4 +85,4 @@ The dataset distinguishes reported figures, reported agreements, management guid
 
 ## Current coverage
 
-The reviewed dataset contains more than 200 mapped assets, 100 corporation profiles, 58 source-backed relationships, six end-to-end traces and 35 historical series. It includes current disclosures through late November 2026 for TSMC, ASML, SK hynix, Micron, NVIDIA, AMD, Broadcom, Alphabet, Amazon, Microsoft, Meta, Oracle, CoreWeave, GE Vernova, Constellation Energy and PJM. The dataset is a research aid, not investment advice.
+The [December 13 local review](docs/audits/2026-12-13-evidence-and-comparisons.md) reconciles the earlier handoffs with the working data. The atlas covers 224 assets, 217 relationships and six traces. Companies covers 104 profiles with 878 historical series and 4,283 observations. Corporate Buildout includes eight aligned quarters of consolidated results for Alphabet, Amazon, Meta and Microsoft. Source dates and scope vary by record. The dataset is a research aid, not investment advice.

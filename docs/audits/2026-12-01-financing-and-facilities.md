@@ -1,6 +1,6 @@
 # Financing and facility evidence integration
 
-This note records the initial import. The [follow-up research audit](../../SILICON-TRACKER-RESEARCH-AUDIT.md) records later source reconciliation and corrections.
+This note records the initial import. The [follow-up research audit](2026-12-01-research.md) records later source reconciliation and corrections.
 
 Reviewed December 1, 2026. The two research collections supplied different kinds of evidence. Commercial and financing records are available in **Corporate Buildout → Financing relationships**. Named facilities and physical milestones appear in the Pipeline, Atlas or deployment timelines according to the available location and status evidence.
 

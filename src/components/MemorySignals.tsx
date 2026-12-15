@@ -1,4 +1,5 @@
-import { ArrowUpRight, Cpu, Handshake, MemoryStick } from 'lucide-react';
+import EvidencePanel from './EvidencePanel';
+import { Cpu, Handshake, MemoryStick } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import memorySignalsJson from '../data/memory-signals.json';
 import type { MemorySignal } from '../data/research-schema';
@@ -32,15 +33,14 @@ export function MemorySignals() {
             <div className="memory-signal-metric">
               {signal.metric ? <><strong>{signal.metric.qualifier ?? ''}{signal.metric.value}{signal.metric.unit}</strong><span>{signal.metric.label}</span></> : <><Cpu size={15} aria-hidden="true" /><span>No numeric output capacity disclosed</span></>}
             </div>
-            <p className="memory-signal-period"><strong>Period</strong>{signal.period}</p>
             <p className="memory-signal-summary">{signal.summary}</p>
             <div className="memory-signal-scope">
               <span className={signal.hbmSpecific ? 'scope-tag hbm' : signal.scopeLevel === 'company-wide' ? 'scope-tag portfolio' : 'scope-tag evidence'}>{signal.hbmSpecific ? 'HBM-specific' : signal.scopeLevel === 'company-wide' ? 'Company-wide · not HBM-specific' : 'Not HBM-specific'}</span>
               <span className="scope-tag evidence">{signal.evidenceType}</span>
-              <p><strong>Scope</strong> {signal.scope}</p>
               <p><strong>Product scope</strong> {signal.productScope}</p>
             </div>
-            <div className="memory-signal-footer"><span>Source · {signal.sourceDate}</span><a href={signal.sourceUrl} target="_blank" rel="noreferrer">Primary disclosure <ArrowUpRight size={13} aria-hidden="true" /></a></div>
+            <EvidencePanel period={signal.period} scope={signal.scope} category={signal.evidenceType}
+              publisher={signal.companyName} sourceDate={signal.sourceDate} sourceUrl={signal.sourceUrl} />
           </li>
         ))}
       </ul>

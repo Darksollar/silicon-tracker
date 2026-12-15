@@ -12,6 +12,9 @@ interface Props {
   traces: SupplyTrace[];
   selected: string | null;
   active: boolean;
+  automatic: boolean;
+  hidden: boolean;
+  onToggleLinks: () => void;
   onToggle: () => void;
   onTrace: (trace: SupplyTrace | null) => void;
   onStage: (stage: SupplyTrace['stages'][number]) => void;
@@ -22,10 +25,10 @@ interface Props {
   onEndpoint: (site: Facility) => void;
 }
 
-export function TraceRail({ trace, traces, selected, active, onToggle, onTrace, onStage, sites, connections, focused, onConnection, onEndpoint }: Props) {
+export function TraceRail({ automatic, hidden, onToggleLinks, trace, traces, selected, active, onToggle, onTrace, onStage, sites, connections, focused, onConnection, onEndpoint }: Props) {
   const siteLinks = connections.filter(edge => edge.scope === 'site').length;
   return (
-    <section className="trace-rail" data-map-overlay data-active={active} aria-label="Supply-chain trace">
+    <section className="trace-rail" data-active={active} aria-label="Supply-chain trace">
       <div className="trace-head">
         <div className="trace-title"><Route size={17} aria-hidden="true" /><div>
           <label htmlFor="trace-select">Supply-chain trace</label>
@@ -34,6 +37,12 @@ export function TraceRail({ trace, traces, selected, active, onToggle, onTrace, 
             {traces.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
           </select>
         </div></div>
+        {automatic && connections.length > 0 && <div className="map-key asset-link-key">
+          {!hidden && siteLinks > 0 && <span><i className="site-route" />Site or zone <b>{siteLinks}</b></span>}
+          {!hidden && connections.length > siteLinks && <span><i className="context-route" />Context <b>{connections.length - siteLinks}</b></span>}
+          <button className="trace-toggle" onClick={onToggleLinks}>{hidden ? 'Show links' : 'Hide links'}</button>
+        </div>}
+        {trace && <button className="trace-toggle" onClick={onToggle}>{active ? 'Hide routes' : 'Show routes'}</button>}
         {active && connections.length > 0 && <div className="trace-connection">
           <label htmlFor="trace-connection">Mapped relationship</label>
           <select id="trace-connection" value={focused?.id ?? ''} onChange={event => onConnection(event.target.value || null)}>
@@ -41,7 +50,6 @@ export function TraceRail({ trace, traces, selected, active, onToggle, onTrace, 
             {connections.map(({ id, from, to }) => <option key={id} value={id}>{from.name} → {to.name}</option>)}
           </select>
         </div>}
-        {trace && <button className="trace-toggle" aria-pressed={active} onClick={onToggle}>{active ? 'Hide routes' : 'Show routes'}</button>}
       </div>
       {active && <div className="trace-details">
         <div className="map-key" aria-label="Map link key">
@@ -50,8 +58,8 @@ export function TraceRail({ trace, traces, selected, active, onToggle, onTrace, 
           {!focused && <><span><i className="route-pin route-pin-from" aria-hidden="true" /> From</span><span><i className="route-pin" aria-hidden="true" /> To</span></>}
         </div>
         {focused && <div className="trace-endpoints" data-scope={focused.scope}>
-          <button type="button" onClick={() => onEndpoint(focused.from)}><span>From</span> {focused.from.name}</button>
-          <button type="button" onClick={() => onEndpoint(focused.to)}><span>To</span> {focused.to.name}</button>
+          <button type="button" onClick={() => 'organization' in focused.from && onEndpoint(focused.from)}><span>From</span> {focused.from.name}</button>
+          <button type="button" onClick={() => 'organization' in focused.to && onEndpoint(focused.to)}><span>To</span> {focused.to.name}</button>
         </div>}
       </div>}
       {trace && <ol className="trace-stages">

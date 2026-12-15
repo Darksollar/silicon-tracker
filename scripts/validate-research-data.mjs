@@ -6,6 +6,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const series = JSON.parse(readFileSync(resolve(root, 'src/data/series.json'), 'utf8'));
 const estimates = JSON.parse(readFileSync(resolve(root, 'src/data/third-party-estimates.json'), 'utf8'));
 const hbmEvents = JSON.parse(readFileSync(resolve(root, 'src/data/hbm-disclosures.json'), 'utf8'));
+const priceMarkets = JSON.parse(readFileSync(resolve(root, 'src/data/memory-prices.json'), 'utf8'));
 const memorySignals = JSON.parse(readFileSync(resolve(root, 'src/data/memory-signals.json'), 'utf8'));
 const projects = JSON.parse(readFileSync(resolve(root, 'src/data/data-center-projects.json'), 'utf8'));
 const spendingDisclosures = JSON.parse(readFileSync(resolve(root, 'src/data/spending-disclosures.json'), 'utf8'));
@@ -61,6 +62,17 @@ for (const metric of series) {
     if ('source' in point || 'comparisonSource' in point) errors.push(label + ' uses a legacy source field.');
     if (point.evidenceType === 'derived') {
       derivedCount += 1;
+      if (['alphabet-cash-capex-q', 'meta-cash-capex-q', 'micron-capex-q', 'micron-rev-q'].includes(metric.id)) {
+        const inputs = point.inputs;
+        if (!Array.isArray(inputs) || inputs.length !== 2 || inputs.some((input, i) => {
+          const filing = i ? point.comparisonSourceUrl : point.sourceUrl;
+          return !input?.label || !Number.isFinite(input.value) || !validUrl(input.sourceUrl) ||
+            input.sourceDate !== (i ? point.comparisonSourceDate : point.sourceDate) ||
+            input.sourceUrl.slice(0, input.sourceUrl.lastIndexOf('/')) !== filing?.slice(0, filing.lastIndexOf('/'));
+        }) || Math.abs(inputs[0].value - inputs[1].value - point.value) > 1e-6) {
+          errors.push(label + ' needs two dated cumulative filing inputs that reconcile to the standalone quarter.');
+        }
+      }
       if (!point.derivationNote || !point.comparisonSourceUrl || !validDate(point.comparisonSourceDate)) {
         errors.push(label + ' is derived but lacks a formula or dated input source.');
       }
@@ -227,6 +239,26 @@ for (const row of buildoutCases) {
   for (const event of row.events ?? []) {
     if (!event.id || buildoutEventIds.has(event.id) || !event.title || !event.detail || !event.publisher ||
       !(projectStatuses.has(event.stage) || ['revised', 'contracted'].includes(event.stage))) errors.push('Incomplete or duplicate buildout event: ' + event.id);
+    if (row.events.some(item => item.delivery)) {
+      const d = event.delivery;
+      if (!d?.stage || !d.unknown || !['Reported', 'Announced'].includes(d.evidence) ||
+        (d.measure && (!d.measure.bucket || !d.measure.value || !d.measure.scope)) ||
+        (d.measure?.bucket === 'Operation' && (event.stage !== 'operating' || d.evidence !== 'Reported'))) {
+        errors.push('Incomplete or inconsistent delivery milestone: ' + event.id);
+      }
+    }
+    const { contractedITMW, acceptedITMW, measure } = event.delivery ?? {};
+    if (contractedITMW !== undefined && (!Number.isFinite(contractedITMW) || contractedITMW <= 0 || event.stage !== 'contracted' ||
+      row.events.filter(item => item.delivery?.contractedITMW !== undefined).length !== 1)) {
+      errors.push('Expected one positive contracted IT load per delivery comparison: ' + event.id);
+    }
+    if (acceptedITMW !== undefined) {
+      const contract = row.events.find(item => item.sourceDate <= event.sourceDate && item.delivery?.contractedITMW);
+      if (!contract || measure?.bucket !== 'Operation' || !Number.isFinite(acceptedITMW) || acceptedITMW <= 0 ||
+        acceptedITMW > contract.delivery.contractedITMW || measure.value !== acceptedITMW + ' MW') {
+        errors.push('Accepted IT load must match the operating figure and a disclosed project contract: ' + event.id);
+      }
+    }
     buildoutEventIds.add(event.id);
     if (!validDate(event.sourceDate) || !validUrl(event.sourceUrl) || (event.eventDate && (!validDate(event.eventDate) || event.eventDate > event.sourceDate))) {
       errors.push(event.id + ' has an invalid buildout milestone date or source.');
@@ -286,10 +318,35 @@ for (const [party, entry] of Object.entries(financingSites)) {
   }
 }
 
+let quoteCount = 0;
+const priceTypes = new Map([['ram', 'estimate'], ['ssd', 'reported']]);
+for (const market of priceMarkets) {
+  const { id, products, observations, sourceDate } = market;
+  if (!priceTypes.has(id) || market.evidenceType !== priceTypes.get(id) ||
+    !validDate(sourceDate) || !validUrl(market.url) || !market.publisher || !market.method || !market.label || !market.unit ||
+    !products.length || products.some(name => !name) || new Set(products).size !== products.length || observations.length < 2) {
+    errors.push('Invalid retail price market or source: ' + id);
+  }
+  priceTypes.delete(id);
+  let previous = '';
+  for (const { month, through, prices } of observations) {
+    const end = month + '-' + String(through ?? 1).padStart(2, '0');
+    if (!validDate(end) || month <= previous || end > sourceDate ||
+      (through !== undefined && !Number.isInteger(through)) ||
+      prices.length !== products.length || prices.some(value => !Number.isFinite(value) || value <= 0)) {
+      errors.push('Invalid retail prices or period: ' + id + ' ' + month);
+    }
+    previous = month;
+    quoteCount += prices.length;
+  }
+}
+if (priceTypes.size) errors.push('Missing retail price markets: ' + [...priceTypes.keys()].join(', '));
+
 if (errors.length) {
   process.stderr.write(errors.slice(0, 40).join('\n') + '\n');
   process.exitCode = 1;
 } else {
+  process.stdout.write('Validated ' + quoteCount + ' retail prices across ' + priceMarkets.length + ' markets.\n');
   process.stdout.write('Validated ' + series.length + ' series, ' + observationCount + ' observations (' + derivedCount + ' derived), ' + estimates.length + ' independent estimates, ' + hbmEvents.length + ' HBM milestones, ' + memorySignals.length + ' memory signals, and ' + projects.length + ' data-center projects.\n');
   process.stdout.write('Validated ' + buildoutRoster.length + ' buildout companies, ' + buildoutFinancials.length + ' supplemental financial observations, ' + contextIds.size + ' company context records, and ' + buildoutEventIds.size + ' deployment events.\n');
   process.stdout.write('Validated ' + financingCases.size + ' financing cases and ' + financingTransactions.size + ' transaction records.\n');

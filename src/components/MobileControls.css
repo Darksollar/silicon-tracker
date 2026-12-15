@@ -1,0 +1,14 @@
+@media (max-width: 885px) {
+  .desk-actions .open-search { width: 42px; justify-content: center; }
+  .main-nav a { min-height: 40px; }
+}
+@media (max-width: 589px) {
+  :root { --header-height: 140px; }
+  .header-inner { padding-block: 6px 3px; gap: 2px 6px; }
+}
+@media (min-width: 590px) and (max-width: 885px) {
+  :root { --header-height: 104px; }
+  .header-inner { padding-block: 7px; gap: 3px 8px; }
+  .main-nav { display: flex; flex-wrap: wrap; }
+  .main-nav a { flex: 1 0 auto; justify-content: center; padding-inline: 3px; font-size: .77rem; }
+}

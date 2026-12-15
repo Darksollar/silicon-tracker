@@ -1,3 +1,7 @@
+import { fabConnections } from './fab-connections';
+import { hardwareConnections } from './hardware-connections';
+import { cloudConnections } from './cloud-connections';
+import { networkConnections } from './network-connections';
 import { globalFacilities, globalProfiles } from './global-assets';
 import { extraManufacturingFacilities, extraManufacturingProfiles } from './extra-manufacturing-assets';
 import { extraInfrastructureFacilities, extraInfrastructureProfiles } from './extra-infrastructure-assets';
@@ -21,7 +25,8 @@ const resolvedProfiles = mergeAssetProfiles({ ...globalProfiles, ...extraManufac
 
 const dataset: AtlasDataset = {
   id: 'atlas-research-2026-11',
-  profiles: resolvedProfiles, relationships, traces,
+  profiles: resolvedProfiles, traces,
+  relationships: [...relationships, ...fabConnections, ...hardwareConnections, ...cloudConnections, ...networkConnections],
   mode: 'preview',
   facilities: [
     ...globalFacilities,

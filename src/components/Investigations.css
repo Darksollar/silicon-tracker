@@ -1,0 +1,71 @@
+.inquiries { max-width: 1260px; margin: auto; padding: var(--page-gutter); }
+.inquiry-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.inquiries > h1 { font: 650 clamp(1.7rem, 3vw, 2.8rem)/1.14 var(--display); letter-spacing: -.035em; max-width: 36ch; margin: 24px 0 14px; overflow-wrap: anywhere; }
+.inquiries > p, .notebook p, .inquiry-options button { color: var(--muted); line-height: 1.6; }
+.inquiry-options, .inquiry-grid { display: grid; gap: 20px; margin-top: 26px; grid-template-columns: repeat(auto-fit,minmax(min(100%,310px),1fr)); }
+.inquiry-options button {
+  --art: var(--accent);
+  --inset: clamp(18px, 1.8vw, 28px);
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 var(--inset) var(--inset);
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  overflow: hidden;
+  font-size: .94rem;
+}
+.inquiry-options [data-topic="ram"] { --art: #80caff; }
+.inquiry-options [data-topic="cash"] { --art: #c5abff; }
+.topic-art {
+  width: calc(100% + 2 * var(--inset));
+  margin: 0 calc(-1 * var(--inset)) 6px;
+  height: clamp(88px, 8vw, 122px);
+  color: var(--art);
+  background: radial-gradient(ellipse at center, color-mix(in srgb, currentColor 18%, transparent), transparent 75%), var(--field);
+  border-bottom: 1px solid var(--line);
+}
+.inquiry-options button :is(.company-kicker, b) { color: var(--art); }
+.inquiry-options button:hover { border-color: var(--art); }
+.inquiry-options strong { font: 600 clamp(1.35rem,1.8vw,1.65rem)/1.2 var(--display); letter-spacing: -.025em; color: var(--text); overflow-wrap: anywhere; max-width: 100%; text-wrap: balance; }
+.inquiry-options small { margin-top: auto; font: .79rem var(--mono); }
+.inquiry-options b, .notebook a { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); }
+.inquiry-grid { grid-template-columns: minmax(0,1fr) minmax(300px,30%); align-items: start; }
+.notebook { display: grid; gap: 12px; padding: 20px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); font-size: .88rem; }
+.notebook h2 { font: 600 1.35rem var(--display); }
+.note-progress { display: flex; gap: 5px; }
+.note-progress button { border: none; flex: 1; background: linear-gradient(var(--control-border),var(--control-border)) center / 100% 4px no-repeat; height: 24px; }
+.note-progress button[aria-current], .note-progress button:hover { background-image: linear-gradient(var(--accent),var(--accent)); }
+.inquiries textarea { display: block; background: var(--field); color: var(--text); padding: 12px; width: 100%; resize: vertical; font: inherit; line-height: 1.5; min-height: 118px; border-radius: 8px; border: 1px solid var(--control-border); }
+.inquiries > textarea { margin: 20px 0 8px; font: 600 1.4rem var(--display); }
+.notebook small { color: var(--quiet); }
+.notebook .inquiry-top button:last-child { background: var(--accent); color: var(--field); margin-left: auto; }
+@media(max-width: 925px) { .inquiry-grid { grid-template-columns: minmax(0,1fr); } }
+@media(max-width: 700px) { .inquiry-options { grid-template-columns: minmax(0,1fr); } }
+.inquiry-top .share-trigger { margin-left: auto; background: var(--accent-fill); color: var(--accent); }
+.share-dialog { margin: auto; width: min(460px,92vw); padding: 24px; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 16px; }
+.share-dialog::backdrop { background: #02090ecc; }
+.share-dialog h2 { font: 600 1.5rem var(--display); }
+.share-dialog p, .inquiries .shared-notice { margin: 14px 0; font-size: .88rem; line-height: 1.55; color: var(--muted); }
+.share-dialog input { width: 100%; padding: 12px; color: var(--text); background: var(--field); border: 1px solid var(--control-border); border-radius: 8px; }
+.share-dialog .button:last-child { background: var(--accent); color: var(--field); }
+
+.note-heading { display: flex; align-items: center; gap: 8px; justify-content: space-between; flex-wrap: wrap; }
+.inquiry-grid > [tabindex] { scroll-margin-top: 16px; }
+.inquiries textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 926px) {
+  .inquiries .inquiry-jump { display: none; }
+}
+@media (max-width: 925px) {
+  .inquiry-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .inquiry-actions .button { margin: 0; padding-inline: 6px; }
+  .inquiries textarea, .inquiries select, .share-dialog input { font-size: 1rem; }
+  .inquiries .iq-controls :is(button, select) { min-height: 42px; }
+}
+@media (max-width: 620px) {
+  .inquiry-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .notebook { padding: 14px; }
+}
