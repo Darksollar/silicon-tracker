@@ -22,7 +22,7 @@ The December 13 follow-up reconciled the 44 missing calculations in the [earlier
 - Extend matched SSD and RAM histories where original sources support the comparison. Keep component, contract and retail prices separate.
 - Follow projects into operation before analyzing local jobs and electricity use. Reconcile the conflicting Orion solar capacities before aggregation.
 
-The [December 13 audit](docs/audits/2026-12-13-evidence-and-comparisons.md) records the earlier data review. Dated audits document particular checks. Files in [the archive](docs/archive/) preserve historical decisions and superseded instructions. For current counts and behavior, check the data and run the [verification commands](README.md#run-it). Public deployment parity remains unverified.
+The [December 13 audit](docs/audits/2026-12-13-evidence-and-comparisons.md) records the earlier data review. Dated audits document particular checks. For current counts and behavior, check the data and run the [verification commands](README.md#run-it).
 
 ## Guided investigations
 

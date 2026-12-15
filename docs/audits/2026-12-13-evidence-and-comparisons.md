@@ -1,6 +1,6 @@
 # Evidence and comparison review
 
-December 13, 2026 · Local working tree including changes after `476757a`. Each observation has its own reporting period and source date.
+December 13, 2026 · Local review. Each observation has its own reporting period and source date.
 
 ## Which documents still apply?
 
@@ -8,9 +8,9 @@ December 13, 2026 · Local working tree including changes after `476757a`. Each 
 | --- | --- |
 | November 25 blueprint | The outline file was absent from this checkout. The review used the four objectives in the supplied brief. |
 | November 29 TODO and [estimate audit](2026-11-29-third-party-estimates.md) | The 33 independent estimates remain separate. Counts of 35 historical series, 50 projects and 14 spending disclosures predate the current datasets. The full source audit remains open. |
-| [Buildout plan](../archive/corporate-ai-buildout.md) and [November 29 audit](2026-11-29-corporate-ai-buildout.md) | The two identical plan copies were consolidated in the archive. Screening, comparisons, guidance, deployment timelines and CSV already exist. Company profiles had deeper consolidated history than Buildout. |
-| December 1 [research audit](2026-12-01-research.md), [revision 1.1](../archive/HANDOFF-2026-12-01-REVISION-1.1.md) and [network handoff](../archive/handoffnew.md) | The 66 and 88 financing records reflect successive stages. Both views now use the combined register. The Orion solar portfolio discrepancy remains open. |
-| [December 2 overview](../archive/Current_Status_New.md) and [network guide](../circular-financing.md) | The overview matches the core counts. Its memory section predates the retail price panel. |
+| Buildout plan and [November 29 audit](2026-11-29-corporate-ai-buildout.md) | Screening, comparisons, guidance, deployment timelines and CSV already exist. Company profiles had deeper consolidated history than Buildout. |
+| December 1 [research audit](2026-12-01-research.md), revision 1.1 and network handoff | The 66 and 88 financing records reflect successive stages. Both views now use the combined register. The Orion solar portfolio discrepancy remains open. |
+| December 2 overview and [network guide](../circular-financing.md) | The overview matches the core counts. Its memory section predates the retail price panel. |
 
 The local data contains 224 assets, 59 relationships, six traces, 104 companies, 878 series and 4,283 points including 671 derived. Pipeline contains 58 projects. There are 21 spending disclosures. The financing graph groups 120 records in 41 cases into 92 directed links among 45 participants. A path through the graph cannot establish the use of specific funds.
 
